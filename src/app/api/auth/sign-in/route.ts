@@ -20,6 +20,9 @@ export async function POST(request: Request) {
 
     const supabase = await createAuthClient();
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error && (error.status === 0 || (error.status ?? 0) >= 500)) {
+      throw new HttpError('INTERNAL', 'Sign-in is unavailable right now. Try again shortly.');
+    }
     if (error || !data.user) throw new HttpError('UNAUTHENTICATED', 'Invalid email or password.'); // never reveal which part
     const session = await loadSession(data.user.id);
     if (!session) {

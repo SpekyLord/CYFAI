@@ -60,11 +60,11 @@ export default function DocumentsPage() {
       const docTargets: Target[] = list.map((d) => ({ key: `d:${d.documentId}`, kind: 'org_document', id: d.documentId, label: `Document: ${d.originalFilename}` }));
       let planTargets: Target[] = [];
       try {
-        const plans = await data.listPlans(orgId);
-        const details = await Promise.all(plans.slice(0, 10).map((p) => data.getPlan(orgId, p.planId)));
-        planTargets = details.flatMap((p) => p.versions.map((v) => ({
-          key: `p:${v.versionId}`, kind: 'plan_version' as const, id: v.versionId, label: `Plan: ${p.purpose} · version ${v.version}`,
-        })));
+        const versions = await data.listPlanVersions(orgId);
+        planTargets = versions.map((v) => ({
+          key: `p:${v.versionId}`, kind: 'plan_version' as const, id: v.versionId,
+          label: `Plan: ${v.purpose} · version ${v.version}`,
+        }));
       } catch { /* plan versions are optional for the tamper check */ }
       setTargets([...docTargets, ...planTargets]);
       setListError(null);
@@ -85,7 +85,8 @@ export default function DocumentsPage() {
     try {
       await data.uploadDocument(orgId, kind, file);
       setFile(null);
-      (document.getElementById('upload-file') as HTMLInputElement | null)?.form?.reset();
+      const fileInput = document.getElementById('upload-file') as HTMLInputElement | null;
+      if (fileInput) fileInput.value = '';
       await load();
     } catch (e) {
       setUploadError(errText(e, 'Could not upload the file.'));
@@ -109,6 +110,7 @@ export default function DocumentsPage() {
     event.preventDefault();
     const target = targets.find((t) => t.key === targetKey);
     if (!orgId || !target || !candidate) return;
+    if (tooBig(candidate)) { setCheckError(FILE_ERRORS.REQUEST_TOO_LARGE); return; }
     setChecking(true);
     setCheckError(null);
     setResult(null);
@@ -181,14 +183,14 @@ export default function DocumentsPage() {
         <form onSubmit={check} className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <div>
             <label htmlFor="chk-target" className={labelCls}>Recorded item</label>
-            <select id="chk-target" required value={targetKey} onChange={(e) => setTargetKey(e.target.value)} className={`${inputCls} mt-2`}>
+            <select id="chk-target" required value={targetKey} onChange={(e) => { setTargetKey(e.target.value); setResult(null); setCheckError(null); }} disabled={checking} className={`${inputCls} mt-2`}>
               <option value="">Choose…</option>
               {targets.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
             </select>
           </div>
           <div>
             <label htmlFor="chk-file" className={labelCls}>File to compare</label>
-            <input id="chk-file" type="file" required onChange={(e) => { setCandidate(e.target.files?.[0] ?? null); setResult(null); }} className="mt-2 block w-full text-sm" />
+            <input id="chk-file" type="file" required disabled={checking} onChange={(e) => { setCandidate(e.target.files?.[0] ?? null); setResult(null); }} className="mt-2 block w-full text-sm" />
           </div>
           <button type="submit" disabled={checking || !candidate || !targetKey} className={btnPrimary}>{checking ? 'Checking…' : 'Check file'}</button>
         </form>

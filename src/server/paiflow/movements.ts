@@ -54,7 +54,7 @@ function parseQuery(url: URL) {
 }
 
 function toDto(row: MoneyMovementRow): MoneyMovementDTO {
-  // Anything that is not a 64-hex Stellar hash (e.g. a CYFER audit hash) is dropped.
+  // Anything that is not a 64-hex Stellar hash (e.g. a CYFAI audit hash) is dropped.
   const stellarTxHash = row.stellarTxHash && STELLAR_HASH.test(row.stellarTxHash) ? row.stellarTxHash : null;
   return {
     at: row.at,

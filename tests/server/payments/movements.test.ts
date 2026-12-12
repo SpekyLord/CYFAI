@@ -58,7 +58,7 @@ describe("money movements handler", () => {
     expect(h.sdkCalls()).toBe(0);
   });
 
-  it("never shows a CYFER audit hash as a Stellar hash", async () => {
+  it("never shows a CYFAI audit hash as a Stellar hash", async () => {
     const h = makeHarness();
     const audit = row({ stellarTxHash: "AUDIT-not-stellar" as never });
     const { page } = await moneyMovementsHandler(h.deps, port(ok([audit])), req(), { orgId: ORG });

@@ -1,9 +1,9 @@
-# CLAUDE.md — CYFER for SMEs
+# CLAUDE.md — CYFAI for SMEs
 
 ## Current direction (read first)
 
-- **Source of truth:** [`docs/PRD.MD`](docs/PRD.MD), "CYFER for SMEs — Escrow, Budget Tracking and Verified Payouts". It supersedes every instruction from the earlier edition below.
-- **Pitch:** Paiflow moves the money. CYFER proves what was approved and what was paid. CYFER never holds funds or keys.
+- **Source of truth:** [`docs/PRD.MD`](docs/PRD.MD), "CYFAI for SMEs — Escrow, Budget Tracking and Verified Payouts". It supersedes every instruction from the earlier edition below.
+- **Pitch:** Paiflow moves the money. CYFAI proves what was approved and what was paid. CYFAI never holds funds or keys.
 - **Audience:** SME owners, finance staff, partners, suppliers and customers. Government use is a future direction only.
 - **MVP:** one budget plan on Stellar Testnet (XLM) through Paiflow: hashed plan, approval by every designated approver, one Freighter-signed `On Receive → Split` (Operations 50% / Payroll 30% / Supplies 20%), per-envelope payout verification (Planned / Approved / Pending / Verified distribution), wallet page, document tamper check. The protected payment (`time_before`, escrow), receipt page and SME landing copy are Should; USDC and more escrow examples are Nice. See PRD §L.1 for the MVP / should / stretch / future scope tiers, and never promote optional features into the MVP.
 - **Money tools:** Split (budget envelopes, MVP), Pay (fixed payee, stretch), Protected payment (should). Recipients and shares are fixed per deployment, so a new payee or envelope change means a new flow and a fresh approval.
@@ -26,7 +26,7 @@ Everything below this line is **historical** guidance for the inherited earlier 
 
 ## Historical: Earlier Edition Project Overview
 
-The earlier edition of CYFER was a document transparency app: an organisation publishes tamper-proof documents after unanimous approval, and anyone can verify a copy against the recorded hash. Its audience, deadline and demo flow are obsolete.
+The earlier edition of CYFAI was a document transparency app: an organisation publishes tamper-proof documents after unanimous approval, and anyone can verify a copy against the recorded hash. Its audience, deadline and demo flow are obsolete.
 
 ## Tech Stack
 

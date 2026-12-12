@@ -308,7 +308,7 @@ Every task lists requirement IDs, a deliverable, owned paths, dependencies or ha
   - **Depends on:** HO-05, C-04.
   - **Acceptance (mocked):**
     - A Horizon failure gives "unavailable".
-    - No CYFER audit hash appears in `history`.
+    - No CYFAI audit hash appears in `history`.
     - Unverified payouts are excluded from totals.
   - **Evidence:** test output.
 
@@ -551,7 +551,7 @@ const op = useOperatorConsole();
     - There is no release-early call.
     - After the deadline the deal shows "Deadline reached; refund pending (polled)", never "Refunded".
     - The PAYOUT to the payer is verified some minutes later.
-    - If funded via the hosted page, it is labelled "funded via Paiflow hosted page, not CYFER checkout".
+    - If funded via the hosted page, it is labelled "funded via Paiflow hosted page, not CYFAI checkout".
   - [ ] **T-11:** the payee session's release attempt gets 403, with no Paiflow call.
 - **Evidence:**
   - UUIDs and deadlines
@@ -602,7 +602,7 @@ const op = useOperatorConsole();
 | 13:25 | F-12 wiring | Payment routes use Francis's `getAuthUserId` + `loadSession` and `limit()` (commit after `c622dc5`). Full suite: 18 files, 275 tests; build and `check:bundle` pass. Not yet exercised against the real Supabase project or Paiflow. | Mocked | — |
 | 13:40 | CR to Francis | `getLatestAttempt(scope)` added to `src/server/db/financial-core.ts` + `financial.ts` (`b3d4d12`), approved by the user in chat: read-only query of the plan's newest attempt, needed because `getOpenAttempt` skips terminal attempts and `getPaymentContext` needs a member. No SQL or migration. Francis may move or reshape it. | Mocked | User (in chat) |
 | 13:40 | C-12 | `reconcilePlan` (`26b98ea`), `POST …/evidence/refresh` returning Francis's F-17 plan detail (`8ba9622`), and the opt-in worker in `src/instrumentation.ts` (`3f11cc7`). **B-06 choice (a):** a lease-guarded 30 s interval on the demo server process when `CYFER_RECONCILER=1`; per-process caveats in `reconcile-runner.ts`. Read-only toward Paiflow (0 prepare/submit calls asserted); two runners never double-process (lease test); ≥ 15 s between member refreshes. Envelope payouts stay `awaiting_events` until B-04 records the Split payout shape, and an operator review opens after 10 minutes. Not yet run against the real DB or R1. | Mocked | — |
-| 13:40 | C-13 | `GET /api/wallet/summary` (`a05f9f6`). Horizon failure, 404 or bad body → `unavailable`, never 0; no CYFER audit hash in `history`; totals verified-only; panels not summed. | Mocked | — |
+| 13:40 | C-13 | `GET /api/wallet/summary` (`a05f9f6`). Horizon failure, 404 or bad body → `unavailable`, never 0; no CYFAI audit hash in `history`; totals verified-only; panels not summed. | Mocked | — |
 | 13:40 | C-16 | `GET /api/operator/reviews`, `POST /api/operator/reviews/:reviewId` (`c97630f`). Non-operator 403; empty justification 422; on-chain confirmations need the checked Stellar hash; no outcome prepares or submits. | Mocked | — |
 | 13:40 | C-15 | Live controllers (`9c4df2e`). Swapping mock and live needs only `NEXT_PUBLIC_CYFER_FIXTURES`; a reload mid-attempt reads back the same attempt and original hash with no new prepare (REQ-REC-01 AC1, mocked); nothing in localStorage; no decision-making polling. | Mocked | — |
 | 13:40 | C-17 | Negative-path suite (`2a0038d`): 401 on every route without a session, 403 cross-origin and 413 oversize on every mutation, 0 Paiflow calls, token absent from all responses and console output. It found that `pay/prepare` skipped the body cap; fixed in `4c9c31c`. Output handed to Francis for G7. | Mocked | — |

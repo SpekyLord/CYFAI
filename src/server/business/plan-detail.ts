@@ -258,7 +258,7 @@ async function buildTimeline(db: SupabaseClient, orgId: string, planId: string, 
       kind: t.action_type as AuditActionType,
       actorRole: roleOf.get(t.actor_user_id as string) ?? 'operator',
       summary: t.description as string,
-      auditHash: t.tx_hash as string, // a CYFER audit hash, never labelled as a Stellar hash
+      auditHash: t.tx_hash as string, // a CYFAI audit hash, never labelled as a Stellar hash
     };
     if (typeof meta.planSha256 === 'string') entry.sha256 = meta.planSha256;
     if (typeof meta.originalTxHash === 'string') entry.stellarTxHash = meta.originalTxHash;

@@ -7,9 +7,9 @@ import { RouteError } from "@/server/paiflow/route-kit";
 import { readNativeBalance } from "@/server/wallet-summary/horizon";
 
 // C-13 (REQ-WAL-01): three separate panels, never summed: the wallet balance
-// (Horizon), plan roles and payment status (CYFER), and verified payouts.
+// (Horizon), plan roles and payment status (CYFAI), and verified payouts.
 // Totals come from verified evidence only. History lists Stellar hashes only;
-// CYFER audit and ledger hashes are not Stellar transactions.
+// CYFAI audit and ledger hashes are not Stellar transactions.
 export async function buildWalletSummary(
   db: Pick<FinancialDb, "getWalletContext">,
   userId: string,

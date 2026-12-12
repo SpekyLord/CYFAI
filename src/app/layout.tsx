@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CYFAI - Verified Records",
+  title: "CYFAI - Business approvals and payments",
   description:
     "Verifiable document records, unanimous approvals and verified payouts for organisations, starting with SMEs.",
 };

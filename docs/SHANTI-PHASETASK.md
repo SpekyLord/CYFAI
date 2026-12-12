@@ -51,12 +51,12 @@ Use `allowedActions` and `dashboardState` from the DTOs to decide what appears. 
 ### 2.1 Concepts to understand before clicking anything
 
 - **Three different identifiers.** The **deployment UUID** is what the app and API use. It is **not** the flow ID and **not** the Stellar contract address that starts with `C` (Paiflow Guide p4, llms.md §3).
-- **Recipients and shares are fixed at deploy time** (Dev mode is off for the event). A new payee, a changed envelope or a changed percentage means a **new deployment** and a **fresh plan approval** in CYFER (D-12).
-- **One deployment = one relationship in CYFER.** Each budget plan reserves its own Split deployment (REQ-DEP-01), so rehearsals use **separate** deployments from the live demo.
+- **Recipients and shares are fixed at deploy time** (Dev mode is off for the event). A new payee, a changed envelope or a changed percentage means a **new deployment** and a **fresh plan approval** in CYFAI (D-12).
+- **One deployment = one relationship in CYFAI.** Each budget plan reserves its own Split deployment (REQ-DEP-01), so rehearsals use **separate** deployments from the live demo.
 - **Never reuse the live demo deployment** for tests or hosted-page experiments.
   - A hosted-page payment into a Split really pays the three envelope wallets.
   - It would also mix rehearsal payouts into the live evidence.
-- **A payment must invoke the flow.** Sending XLM straight to an address or contract is **not** a deposit, and the flow will not run (llms.md On Receive). Payments go through CYFER's Sign payment button (`execute`).
+- **A payment must invoke the flow.** Sending XLM straight to an address or contract is **not** a deposit, and the flow will not run (llms.md On Receive). Payments go through CYFAI's Sign payment button (`execute`).
 - **Events lag.** The live feed and indexed payouts can lag by a minute or more. Never pay again because a payout has not appeared yet (llms.md §6, D-13).
 - **SHOULD (protected payment) only:**
   - The refund at the deadline is polled, not instant.
@@ -72,14 +72,14 @@ Use `allowedActions` and `dashboardState` from the DTOs to decide what appears. 
 | **Split D1** | Live pitch demo | Never touched before the pitch except to register it |
 
 - **The same envelope wallets in every deployment.** All three use the **same three envelope recipient wallets in the same order**: 1 Operations 5000 bps, 2 Payroll 3000 bps, 3 Supplies 2000 bps.
-- **Order matters.** The last recipient receives any rounding remainder, and CYFER checks the order.
-- **Sequential registration.** Carlos registers the deployments one at a time, because CYFER refuses an ambiguous match (Francis CL-11).
+- **Order matters.** The last recipient receives any rounding remainder, and CYFAI checks the order.
+- **Sequential registration.** Carlos registers the deployments one at a time, because CYFAI refuses an ambiguous match (Francis CL-11).
 
 ### 2.3 Part A: accounts and wallets (S-01)
 
 - [ ] Agree role assignments with Carlos and Francis (B-07, B-13). Record **public addresses only** in §2.9. Keys stay in Freighter.
 
-  | Role | Freighter account on | Used for | Needs a CYFER account |
+  | Role | Freighter account on | Used for | Needs a CYFAI account |
   |---|---|---|---|
   | **Owner / authorised signer** | Demo machine | Records the plan and signs the Split payment | Yes |
   | **Approver A** | Demo machine | Approves the plan | Yes |
@@ -92,7 +92,7 @@ Use `allowedActions` and `dashboardState` from the DTOs to decide what appears. 
 - [ ] All accounts are **distinct** Testnet accounts, each funded with Friendbot via Freighter.
   - The signer holds enough XLM for 1 XLM per rehearsal or demo payment, plus fees and reserves.
   - Every envelope wallet exists and is funded. A missing recipient makes the payment revert (`AccountMissingError`).
-- [ ] Freighter is installed in the same browser used for Paiflow and CYFER, and is set to **Stellar Testnet**.
+- [ ] Freighter is installed in the same browser used for Paiflow and CYFAI, and is set to **Stellar Testnet**.
 - [ ] Sign in to Paiflow at `https://beta.app.paiflow.xyz` with the team account ("Continue with Google").
   - The event access code comes from the organisers.
   - **Never** paste the access code into the app, these docs, commits or screenshots.
@@ -101,7 +101,7 @@ Use `allowedActions` and `dashboardState` from the DTOs to decide what appears. 
 
 This follows the Paiflow Guide p4 flow and PRD §L.3 step 2. If a label on screen differs from what is described here, **stop and confirm with Carlos**. The English preview is the final check.
 
-- [ ] Create a new flow named clearly, e.g. `CYFER budget split R1 — rehearsal` / `R2 — reload test` / `D1 — LIVE DEMO`.
+- [ ] Create a new flow named clearly, e.g. `CYFAI budget split R1 — rehearsal` / `R2 — reload test` / `D1 — LIVE DEMO`.
 - [ ] Use **On Receive** as the trigger and **Split** as the action, then connect On Receive → Split.
 - [ ] Select **native XLM** as the flow's asset. Leave the optional minimum empty.
 - [ ] Remove every unrelated example block and default recipient from the starting graph.
@@ -123,7 +123,7 @@ This follows the Paiflow Guide p4 flow and PRD §L.3 step 2. If a label on scree
   - a screenshot of the canvas
   - a screenshot of the English preview, cropped so it shows no account menus, tokens or access codes
 - [ ] Fill in the handoff record (§2.9) and tell Carlos it is ready (**HO-07**).
-- [ ] **Do not** test D1 (or R1/R2) with the hosted trigger page. Rehearsal payments go through CYFER under ⚠ AUTH (Carlos C-18).
+- [ ] **Do not** test D1 (or R1/R2) with the hosted trigger page. Rehearsal payments go through CYFAI under ⚠ AUTH (Carlos C-18).
 
 ### 2.5 Part C: developer token for the server (S-04)
 
@@ -145,7 +145,7 @@ The token is a server secret. It goes **directly** to the backend credential cus
 
 ### 2.6 Part D: registration and capability check (Carlos runs; you confirm) — S-05
 
-- [ ] Carlos registers each deployment through CYFER's operator console (C-06). The capability check must show network `testnet`, trigger `deposit`, input asset native, and execute **not** `unsupported`.
+- [ ] Carlos registers each deployment through CYFAI's operator console (C-06). The capability check must show network `testnet`, trigger `deposit`, input asset native, and execute **not** `unsupported`.
 - [ ] Confirm that the registry row shows the same UUID, recipients, **order** and bps as your handoff record.
   - Paiflow's API does **not** return recipient addresses or shares, so this two-person check is the control until the rehearsal's verified payouts prove it (Francis CL-12).
 
@@ -158,7 +158,7 @@ The token is a server secret. It goes **directly** to the backend credential cus
 
 Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the demo. If it is not done, the pitch **explains** the protected payment and refund rule with the graph (PRD §N.2).
 
-- [ ] **Roles:** a payer (client) and a payee (seller), each a distinct funded Testnet Freighter account with a CYFER account, plus the same deployer.
+- [ ] **Roles:** a payer (client) and a payee (seller), each a distinct funded Testnet Freighter account with a CYFAI account, plus the same deployer.
 - [ ] **Deadlines:** agree with Carlos (B-09). All times are PHT, written as ISO with the offset `+08:00`.
 
   | Deployment | Purpose | Recommended deadline |
@@ -181,7 +181,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
   - [ ] Copy the **deployment UUID** and the **condition node ID**. If the node ID is not visible, Carlos reads `operations.releaseEarly.nodeIds` and you confirm there is exactly one.
   - [ ] Add the deployment to the token selection, then hand off via §2.9.
 - [ ] **E-F1 refund rehearsal:**
-  - [ ] Fund E-F1 via CYFER before its cut-off. Use the hosted page only with authorisation, labelling every artefact "funded via Paiflow hosted page, not CYFER checkout".
+  - [ ] Fund E-F1 via CYFAI before its cut-off. Use the hosted page only with authorisation, labelling every artefact "funded via Paiflow hosted page, not CYFAI checkout".
   - [ ] **Do not** approve or release it.
   - [ ] Capture "Deadline reached; refund pending (polled)", then "Refunded to payer — verified", plus the refund hash on Stellar Expert (testnet).
   - [ ] Show it as **Recorded** with its time.
@@ -274,7 +274,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
     2. Payment status per plan, with the viewer's role (owner, approver, signer, envelope recipient). The escrow list stays empty in the MVP.
     3. Cumulative **verified** payouts.
   - **History table:** kind, amount, Stellar hash with explorer link, verification badge.
-  - **Copy:** "Stellar assets and Stellar wallets only". **Never** show a CYFER audit hash.
+  - **Copy:** "Stellar assets and Stellar wallets only". **Never** show a CYFAI audit hash.
 
 - [ ] **S-14 Budget plans list** (`/plans`)
   - **Data:** `BudgetPlanSummaryDTO[]`, showing purpose, version, total (via `fromStroops`) XLM, the dashboard badge (Planned / Approved / Pending / Verified distribution / Needs review) and approvals "k of n".
@@ -298,7 +298,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
     - **Approvals:** "k of n" with each approver's decision; `approve`/`reject` buttons for the viewer (reject needs a reason); on `STALE_VERSION`, "A newer version exists; review it first."
     - **Envelope table:** label, address, bps, expected share (from the DTO), PHP planning figure, and the payout verification badge with hash and explorer link per envelope. "{Label} paid — verified" appears only when verified.
     - **Progress:** "Payment confirmed; k of n payouts verified" or "Distribution verified".
-    - **Timeline:** `AuditTimeline`, with the CYFER audit hash labelled "CYFER audit hash (not a Stellar transaction)".
+    - **Timeline:** `AuditTimeline`, with the CYFAI audit hash labelled "CYFAI audit hash (not a Stellar transaction)".
     - **Refresh evidence** control.
 
 - [ ] **S-17 Sign payment modal and recovery controls** (signer)
@@ -331,7 +331,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
   - **Never shown:** XDR.
 
 - [ ] **S-21 Evidence display components**
-  - One shared hash component: abbreviated, copy button, screen-reader full text, kind label (Stellar tx / SHA-256 / CYFER audit hash).
+  - One shared hash component: abbreviated, copy button, screen-reader full text, kind label (Stellar tx / SHA-256 / CYFAI audit hash).
   - One verification badge (icon + text) for `pending evidence` / `verified` / `mismatch` / `needs review`.
   - Used on every screen.
 
@@ -402,19 +402,19 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
 - **Pass criteria:**
   - [ ] Full run-through timed at ≤ 3:00 in the primer order (PRD §N.1):
     1. **Problem** (0:20): budgets and payments run on chat and spreadsheets. No unsourced statistics.
-    2. **Solution** (0:25): "Paiflow moves the money. CYFER proves what was approved and what was paid."
+    2. **Solution** (0:25): "Paiflow moves the money. CYFAI proves what was approved and what was paid."
     3. **Stellar impact** (0:20): demonstrated vs potential, kept separate.
     4. **Paiflow integration** (0:25): show the Split graph (three envelopes) and, if built or explained, the protected-payment graph. Recipients are fixed per deployment, and one deployment is one relationship.
     5. **Demo** (1:30), budget flow first:
        1. The owner records the plan (hash and ledger block).
        2. The approvers approve, with payment shown refused before the last approval.
        3. The signer signs in Freighter, and Paiflow splits the payment.
-       4. CYFER verifies the transaction and each envelope payout, with hashes.
+       4. CYFAI verifies the transaction and each envelope payout, with hashes.
        5. The protected payment is shown as the add-on: Live only if G6 passed, otherwise Recorded or Explained.
        6. Tamper check: an altered document gives "no match".
   - [ ] Every step carries its honesty label from PRD §N.2 (Live / Recorded / Explained / Mocked / Future).
   - [ ] The PRD §N.3 required statements are said where relevant:
-    - "If the payer never approves, the deadline refunds the payer even if the payee delivered. CYFER's evidence helps a dispute but cannot move money. Arbitration is future work." (only if the protected payment is shown)
+    - "If the payer never approves, the deadline refunds the payer even if the payee delivered. CYFAI's evidence helps a dispute but cannot move money. Arbitration is future work." (only if the protected payment is shown)
     - "Our server can release early only to the fixed payee, and only after the payer's recorded approval. Whoever holds the deployment token or the deploying wallet is trusted; we log every release." (only if the protected payment is shown)
     - "Recipients and shares are fixed when a flow is deployed. A new payee or a changed envelope means a new flow and a fresh approval."
     - "Testnet only: this is a simulation with no real money."

@@ -183,7 +183,7 @@ describe('getPlanDetail', () => {
     expect(d.ledgerBlockId).toBe(7);
     expect(d.envelopes[1].planningPhpCentavos).toBe('500');
   });
-  it('never exposes XDR, request IDs or the word tampered; CYFER audit hashes stay in auditHash', async () => {
+  it('never exposes XDR, request IDs or the word tampered; CYFAI audit hashes stay in auditHash', async () => {
     const d = await getPlanDetail(world(), ORG, PLAN, { userId: OWNER, isOperator: false });
     const json = JSON.stringify(d);
     for (const secret of ['SECRET-PREPARED', 'SECRET-SIGNED', 'SECRET-REQ', 'SECRET-HIST']) expect(json).not.toContain(secret);

@@ -8,7 +8,7 @@
 | Scope rule | **Nothing here is promoted into the MVP.** Claude.md forbids promoting optional features. Work on an MVP-tier item below is limited to presenting data the MVP already produces. |
 | Builds on | [CARLOS-PHASETASK.md](CARLOS-PHASETASK.md) (C-01…C-18 done or blocked as recorded there) |
 
-These six modules turn CYFER's existing core (hashed records, unanimous approval, audit trail, Split payments with verified payouts) into the parts of an ERP an SME actually needs. Each section says what already exists in the code, what Carlos builds, what Francis and Shanti would need to do (as change requests), and how to know it is done.
+These six modules turn CYFAI's existing core (hashed records, unanimous approval, audit trail, Split payments with verified payouts) into the parts of an ERP an SME actually needs. Each section says what already exists in the code, what Carlos builds, what Francis and Shanti would need to do (as change requests), and how to know it is done.
 
 ---
 
@@ -80,7 +80,7 @@ These six modules turn CYFER's existing core (hashed records, unanimous approval
 
 ### ERP-DOC — Document and contract management · **MVP (tamper check) / Nice (summaries)**
 
-**Why:** this is what CYFER already does, relabelled for SMEs. The tamper check is MVP and done by Francis (F-15). The AI summary is an extra the brief does not mention; show it only if it works.
+**Why:** this is what CYFAI already does, relabelled for SMEs. The tamper check is MVP and done by Francis (F-15). The AI summary is an extra the brief does not mention; show it only if it works.
 
 - [ ] **ERP-DOC-1 Link evidence to payments (read-only)**
   - **Deliverable:** on the payment review and receipt views, list the plan's attached documents (`attachmentDocumentIds` in `CreatePlanInput`) with their `sha256` and a "verify a copy" link to the existing verify-file flow.
@@ -94,7 +94,7 @@ These six modules turn CYFER's existing core (hashed records, unanimous approval
 
 ### ERP-LOG — Receipts and expense log · **Should** (the brief's receipt page)
 
-**Why:** finance staff need a list to export. This is a read-only view of data CYFER already has.
+**Why:** finance staff need a list to export. This is a read-only view of data CYFAI already has.
 
 - [ ] **ERP-LOG-1 Read of money movements** (Carlos side built; open until CR-03 is accepted and the RPC is wired)
   - **CR to Francis:** an RPC `list_money_movements(p_org uuid, p_actor uuid, p_limit int, p_before timestamptz)`.
@@ -105,7 +105,7 @@ These six modules turn CYFER's existing core (hashed records, unanimous approval
   - **Acceptance:**
     - 401/403/404 as in the sweep.
     - Unverified rows are labelled pending and excluded from totals.
-    - No CYFER audit hash appears as a Stellar hash.
+    - No CYFAI audit hash appears as a Stellar hash.
   - **Effort:** about 2–3 h after the CR.
 - [x] **ERP-LOG-2 CSV export**
   - **Deliverable:** `GET …/money-movements.csv` (or `?format=csv`).
@@ -193,7 +193,7 @@ These six modules turn CYFER's existing core (hashed records, unanimous approval
 
 Drafted here for Francis to accept or reject. Nothing below is built.
 
-- **CR-03 (ERP-LOG-1):** `list_money_movements(p_org uuid, p_actor uuid, p_limit int, p_before timestamptz)`. Member check (NOT_MEMBER), then rows from `payment_attempts` (final status), `payout_verifications` and `paiflow_events`, joined to plans, newest first. Shape `{ at, kind, planId, planPurpose, label, amountStroops, stellarTxHash, verification }[]`. No XDR, request ids or CYFER audit hashes. Tasks that change: ERP-LOG-1 only (swap `unavailableMovementsPort` for an RPC port, add a rolled-back DB test).
+- **CR-03 (ERP-LOG-1):** `list_money_movements(p_org uuid, p_actor uuid, p_limit int, p_before timestamptz)`. Member check (NOT_MEMBER), then rows from `payment_attempts` (final status), `payout_verifications` and `paiflow_events`, joined to plans, newest first. Shape `{ at, kind, planId, planPurpose, label, amountStroops, stellarTxHash, verification }[]`. No XDR, request ids or CYFAI audit hashes. Tasks that change: ERP-LOG-1 only (swap `unavailableMovementsPort` for an RPC port, add a rolled-back DB test).
 - **CR-04 (ERP-SUP):** `suppliers` (`org_id`, `name`, `stellar_address`, `created_by`, `verified_at`, `notes`) and `supplier_documents`; writes by `owner`, reads by members. Tasks that change: wire ERP-SUP-1/2 to a route.
 - **CR-05 (ERP-DOC-2, Nice):** `POST /api/orgs/:orgId/documents/:docId/summary` behind `requireOrgMember`, cached per `sha256`, safe fallback without the AI key. Do not reuse the inherited `/api/summarize`.
 - **CR-06 (ERP-DOC-1):** none if the plan detail already exposes the attached documents (id, kind, sha256). If it does not, ask Francis to add `attachments: { documentId, kind, sha256 }[]` to `BudgetPlanDetailDTO`. Shanti builds the list and the "verify a copy" link; no new route, and the wording stays "the bytes match".

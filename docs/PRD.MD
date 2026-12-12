@@ -1,8 +1,8 @@
-# CYFER for SMEs — Escrow, Budget Tracking and Verified Payouts
+# CYFAI for SMEs — Escrow, Budget Tracking and Verified Payouts
 
-> **Paiflow moves the money. CYFER proves what was approved and what was paid.**
+> **Paiflow moves the money. CYFAI proves what was approved and what was paid.**
 
-CYFER for SMEs is the original CYFER (tamper-proof records, unanimous multi-approval, audit trail, budget transparency) built for small and medium enterprises, plus a non-custodial Stellar wallet and Paiflow-powered payments. Protected payments (escrow) are one tool inside the platform, built to prevent scams. They are not the whole product.
+CYFAI for SMEs is the original CYFAI (tamper-proof records, unanimous multi-approval, audit trail, budget transparency) built for small and medium enterprises, plus a non-custodial Stellar wallet and Paiflow-powered payments. Protected payments (escrow) are one tool inside the platform, built to prevent scams. They are not the whole product.
 
 ---
 
@@ -15,7 +15,7 @@ CYFER for SMEs is the original CYFER (tamper-proof records, unanimous multi-appr
 | Status | **Draft for team review.** Product direction is approved; technical design is proposed and is not yet implemented. |
 | Event | Paiflow × Web3 Iloilo hackathon, 25 October 2026, Stellar Testnet |
 | Repository | `SpekyLord/Paiflow-hackathon-entry`, branch `main` |
-| Replaces | The government-first "CYFER: Governance Edition" PRD. A copy of that document, unchanged apart from a superseded banner, is kept at `docs/archive/PRD.governance-original.2026-10-25.MD` for history only. |
+| Replaces | The government-first "CYFAI: Governance Edition" PRD. A copy of that document, unchanged apart from a superseded banner, is kept at `docs/archive/PRD.governance-original.2026-10-25.MD` for history only. |
 
 ### A.1 Supersession notice
 
@@ -27,7 +27,7 @@ When sources disagree, the higher source wins:
 
 1. **Paiflow platform constraints**: starter `llms.md`, starter `README.md` and `AGENTS.md`, the Paiflow Guide (updated 17 Oct 2026), and starter source code (`lib/paiflow.ts`, `lib/recovery.ts`, `lib/transaction.ts`, `lib/wallet.ts`, `lib/confirmation.ts`, `lib/http.ts`, `app/api/pay/route.ts`). The product cannot override these.
 2. **Event rules**: the Paiflow × Web3 Iloilo Event Primer (updated 23 Oct 2026). These cover pitch format, testnet-only use and credential handling.
-3. **Product decision**: the team brief "CYFER for SMEs: Escrow, Budget Tracking and Verified Payouts" (25 Oct 2026, revised edition with the Must / Should / Nice tiers). It sets audience, scope and priorities.
+3. **Product decision**: the team brief "CYFAI for SMEs: Escrow, Budget Tracking and Verified Payouts" (25 Oct 2026, revised edition with the Must / Should / Nice tiers). It sets audience, scope and priorities.
 4. **Verified current repository state**: source, schema and policies, cited by `path:line`.
 5. **Historical repository documents**: the old PRD, `docs/PHASETASK.MD`, `TESTING.md`, `UPDATE.md`, `README.md` and the files in `docs/`. These are context only. Their checkboxes and reported test results are **not** fresh verification.
 
@@ -47,13 +47,13 @@ Sources consulted for this revision: all of the above, plus the Windows Setup Gu
 
 | Term | Definition |
 |---|---|
-| Budget plan | A versioned, hashed CYFER record of a purpose, its envelopes, their shares and the total payment. It must be approved by every designated approver before the payment can be signed. |
+| Budget plan | A versioned, hashed CYFAI record of a purpose, its envelopes, their shares and the total payment. It must be approved by every designated approver before the payment can be signed. |
 | Envelope | One recipient of a budget plan: a label (for example Operations, Payroll, Supplies), a share in bps and a wallet address. Each envelope is a separate wallet. |
 | Split | The Paiflow flow `On Receive → Split`. Recipients are percentage shares that total exactly 10,000 bps, all in the same mode, with no duplicate addresses. |
 | Protected payment | The Paiflow flow `On Receive → Condition time_before → Pay payee / Pay payer`. Money is held until a condition is met, and refunded to the payer at the deadline. Also called escrow. |
-| Deal | A CYFER business record for one protected-payment relationship between one payer (for example a client, an SME or a customer) and one payee (for example a freelancer, supplier, contractor or SME). Commission is the worked example. |
+| Deal | A CYFAI business record for one protected-payment relationship between one payer (for example a client, an SME or a customer) and one payee (for example a freelancer, supplier, contractor or SME). Commission is the worked example. |
 | Terms version | An immutable, hashed snapshot of the deal terms. Any change creates a new version. |
-| Deliverable version | One submitted file. CYFER records its SHA-256, size, media type and storage key. |
+| Deliverable version | One submitted file. CYFAI records its SHA-256, size, media type and storage key. |
 | Deployment | A confirmed Paiflow deployment, identified by its UUID. It is neither the flow ID nor the `C…` contract address. Recipients, deadline, asset and held balance are fixed per deployment. |
 | Escrow graph | `On Receive → Condition time_before(at) → True: Pay full amount to seller / False: Pay full amount to buyer`. |
 | Early release | `release-early` (SDK `deployment.releaseEarly({ nodeId })`). It releases the before (True) side strictly before the deadline, through the token-authorised relayer. |
@@ -64,9 +64,9 @@ Sources consulted for this revision: all of the above, plus the Windows Setup Gu
 | Original hash | The transaction hash of the prepared envelope. It is the anchor for every recovery step. |
 | Stroops | Integer units: 1 XLM or 1 USDC = 10,000,000 stroops. Amounts are carried as decimal strings and computed with `bigint`. |
 | bps | Basis points. 10,000 bps = 100%. |
-| UCP | Unanimous Consensus Protocol, CYFER's application-level approval rule: every listed approver must approve. |
-| CYFER ledger | CYFER's own hash-linked `blockchain` table in Supabase. It is **not** Stellar and is **not** publicly anchored. |
-| Audit `tx_hash` | A SHA-256 value in the CYFER `transactions` table. It is **not** a Stellar transaction hash. |
+| UCP | Unanimous Consensus Protocol, CYFAI's application-level approval rule: every listed approver must approve. |
+| CYFAI ledger | CYFAI's own hash-linked `blockchain` table in Supabase. It is **not** Stellar and is **not** publicly anchored. |
+| Audit `tx_hash` | A SHA-256 value in the CYFAI `transactions` table. It is **not** a Stellar transaction hash. |
 | Stellar tx hash | A 64-hex hash of a Stellar network transaction. It can be checked on a Stellar explorer. |
 | Verified payout | A payout whose evidence passed every check in §H. A "confirmed transaction" alone does not qualify. |
 
@@ -80,13 +80,13 @@ Sources consulted for this revision: all of the above, plus the Windows Setup Gu
 | D-04 | One manually created deployment is reserved for exactly one active demo deal. | `llms.md` §1 and Condition; Event Primer §04 |
 | D-05 | Financial evidence is stored **server-side** in Supabase. The starter's browser storage is a teaching pattern and is insufficient here. | Guide §11; starter README "Recover" |
 | D-06 | The terms "Paid" and "Refunded" appear only after §H verification. | Guide §10; `llms.md` Execute |
-| D-07 | Release-early has **no** documented idempotency key or reconcile endpoint. CYFER must never blindly retry it and must use evidence checks with operator review instead. | `llms.md` Release early (no key documented); staging path list has no `release-early/reconcile` |
+| D-07 | Release-early has **no** documented idempotency key or reconcile endpoint. CYFAI must never blindly retry it and must use evidence checks with operator review instead. | `llms.md` Release early (no key documented); staging path list has no `release-early/reconcile` |
 | D-08 | PHP planning figures are kept separate from crypto amounts. There is no exchange rate, conversion or fiat custody. | Brief §5 and §10 |
-| D-09 | The CYFER ledger is described as an **application hash chain**, never as public-chain anchoring. | `src/lib/blockchain.ts:80-123` writes only to Supabase |
+| D-09 | The CYFAI ledger is described as an **application hash chain**, never as public-chain anchoring. | `src/lib/blockchain.ts:80-123` writes only to Supabase |
 | D-10 | A wallet becomes bound to an account only through a server-verified signed challenge. | Guide §09 requires "verified wallet ownership" |
-| D-11 | CYFER never holds funds or keys. For each payment the SME picks one money tool: **Split** (budget allocation to envelopes), **Pay** (a fixed payee such as a supplier or payroll wallet) or **Protected payment** (held until a condition). Only Split is MVP. | Brief §3 |
+| D-11 | CYFAI never holds funds or keys. For each payment the SME picks one money tool: **Split** (budget allocation to envelopes), **Pay** (a fixed payee such as a supplier or payroll wallet) or **Protected payment** (held until a condition). Only Split is MVP. | Brief §3 |
 | D-12 | Recipients, percentages, deadline and asset are fixed per deployment (Dev mode is off during the event). A new payee, a changed envelope or a new protected payment is a **new flow** with a **fresh approval**. Per-payment flow creation is Future. | Brief §4, §10; `llms.md` |
-| D-13 | A confirmed transaction and a verified payout are separate checks. A budget plan shows "Distribution verified" only when every envelope payout has passed §H. If a payment times out, CYFER checks the **original** transaction hash and never sends another payment. | Brief §4 |
+| D-13 | A confirmed transaction and a verified payout are separate checks. A budget plan shows "Distribution verified" only when every envelope payout has passed §H. If a payment times out, CYFAI checks the **original** transaction hash and never sends another payment. | Brief §4 |
 | D-14 | Interoperability means Stellar assets and Stellar wallets only. It does not mean bridging to other blockchains, and the wallet does not hold Bitcoin or Ethereum. Swaps (Soroswap) are Future. | Brief §7, §8 |
 
 ### A.6 Contradictions found and how they are resolved
@@ -94,8 +94,8 @@ Sources consulted for this revision: all of the above, plus the Windows Setup Gu
 | # | Contradiction | Resolution |
 |---|---|---|
 | C-01 | Brief: "release goes to the False branch automatically" at the deadline. Paiflow: automation is polled, and payments land 1–2 minutes after they are due. | The refund becomes **eligible** at the deadline. The PRD never promises an exact-second refund (§F, §N). |
-| C-02 | Brief §5: "CYFER stores only the public G… address". MVP needs an authenticated account bound to that wallet. | A public address is a stored identifier. Account binding needs a signed challenge (REQ-ACC-02). |
-| C-03 | Brief §7 and §9 call the hash "tamper-proof" and say "anchors it". The CYFER ledger is a Supabase table. | Use "hash recorded in CYFER's append-only application ledger". Do not claim immutability or public anchoring (§K.9). |
+| C-02 | Brief §5: "CYFAI stores only the public G… address". MVP needs an authenticated account bound to that wallet. | A public address is a stored identifier. Account binding needs a signed challenge (REQ-ACC-02). |
+| C-03 | Brief §7 and §9 call the hash "tamper-proof" and say "anchors it". The CYFAI ledger is a Supabase table. | Use "hash recorded in CYFAI's append-only application ledger". Do not claim immutability or public anchoring (§K.9). |
 | C-04 | Brief §8 lists Verification and Freighter as "Live" and the hosted page as "available". | Those are intended demo goals. Nothing is live until §M evidence exists. |
 | C-05 | Brief §3 calls the last step "publish receipt"; §9 lists the public receipt page as Should-have. | The receipt page is **Should** (REQ-RCPT-01). MVP shows verified evidence, with transaction hashes, on the authenticated budget-plan page. |
 | C-10 | PRD v2.0.0 made commission escrow the only MVP and budget plans a Should-have. The revised brief reverses this. | v2.1.0 follows the brief (D-01). Escrow requirements keep their IDs but are re-tiered to SHOULD. |
@@ -120,7 +120,7 @@ Sources consulted for this revision: all of the above, plus the Windows Setup Gu
 | Q-02 | Who plays each wallet role in the demo: owner, approvers, signer, the three envelope recipients, and (Should) payer, payee and deployer? | Team | S2, demo |
 | Q-03 | Is USDC attempted today, or XLM only? (Recommendation: XLM only.) | Team | Stretch (USDC) |
 | Q-04 | Q&A answer for "what if the payer never approves?" (proposed wording in §N.3). | Team | Pitch |
-| Q-05 | Keep the "CYFER" name with "for SMEs", or rebrand? | Team | Landing page (SHOULD) |
+| Q-05 | Keep the "CYFAI" name with "for SMEs", or rebrand? | Team | Landing page (SHOULD) |
 | Q-12 | Is the budget flow the live demo with the protected payment as the add-on? **Resolved: yes**, per the brief's recommendation (D-01). Revisit only if S7 or S8 slips. | Team | Demo order |
 | Q-06 | Does `transactions.get(txHash)` resolve a **release-early** transaction hash, or only execute hashes? | Spike against API README | REQ-PAY-01 |
 | Q-07 | Does `GET /balances` (in the staging path list) report a condition's held balance, and in what shape? | Spike | REQ-WAL-01 |
@@ -158,9 +158,9 @@ No market statistics are claimed. Any statistic used in the pitch needs a cited 
 
 ### B.3 Value proposition
 
-**One platform for records, approvals and money.** CYFER keeps the records, approvals and audit trail. Paiflow moves the money. CYFER binds each money movement to a hashed plan or document, an approval by every designated approver, and independently verified payout evidence. **CYFER never holds funds or wallet keys.**
+**One platform for records, approvals and money.** CYFAI keeps the records, approvals and audit trail. Paiflow moves the money. CYFAI binds each money movement to a hashed plan or document, an approval by every designated approver, and independently verified payout evidence. **CYFAI never holds funds or wallet keys.**
 
-| Does | CYFER (our app) | Paiflow |
+| Does | CYFAI (our app) | Paiflow |
 |---|---|---|
 | | Hashes plans and documents, runs approvals, logs every action, verifies payouts, shows the dashboard | Receives the payment on-chain, pays only fixed recipients, splits by percentage, can hold funds until a condition |
 | Does not | Hold funds or wallet keys | Decide whether a spend was a good one |
@@ -177,14 +177,14 @@ Scam protection comes from tamper detection on documents plus protected payments
 
 ### B.4 Why Paiflow is necessary
 
-Without Paiflow, CYFER is only a record and approval log. The SME would still have to move the money by hand and the payer would still have to "pay first and trust". Paiflow provides the parts CYFER cannot provide itself:
+Without Paiflow, CYFAI is only a record and approval log. The SME would still have to move the money by hand and the payer would still have to "pay first and trust". Paiflow provides the parts CYFAI cannot provide itself:
 
 - on-chain receipt of the payment and fixed-percentage splitting to envelopes
 - recipients fixed at deploy time
 - on-chain holding of a deposit, with a deadline-driven fallback to the payer (protected payment)
 - token-authorised early release (protected payment)
 
-The core experience (pay, split, hold, release or refund) **is** the Paiflow flow. CYFER supplies approval, evidence and verification around it.
+The core experience (pay, split, hold, release or refund) **is** the Paiflow flow. CYFAI supplies approval, evidence and verification around it.
 
 ### B.5 Goals and measurable demo outcomes
 
@@ -192,7 +192,7 @@ MVP goals (the brief's "Must have"):
 
 | ID | Outcome | Evidence required |
 |---|---|---|
-| G-01 | One budget plan (Operations 50%, Payroll 30%, Supplies 20%) recorded, hashed and added to the CYFER ledger | Plan SHA-256; ledger block; audit entry |
+| G-01 | One budget plan (Operations 50%, Payroll 30%, Supplies 20%) recorded, hashed and added to the CYFAI ledger | Plan SHA-256; ledger block; audit entry |
 | G-02 | Every designated approver approves, and the payment cannot be signed before then | Approval rows referencing the plan hash; a refused signing attempt before full approval |
 | G-03 | The authorised wallet signs one Split payment in Freighter on Testnet, using the team's own deployment | Deployment UUID; deposit Stellar tx hash; SUCCESS status for that hash |
 | G-04 | Each envelope payout is verified and the dashboard shows Planned, Approved, Pending or Verified distribution | PAYOUT evidence per envelope at the expected share (§H.5); payout tx hashes |
@@ -226,8 +226,8 @@ SHOULD goals:
 
 1. **Recipients and shares are fixed at deploy time.** Dev mode is off for the event, so a new payee, a new split or a new protected payment needs a new flow. For budgets, a change to envelopes means a new deployment and a fresh approval. The demo covers one budget plan and one protected payment. Per-payment flow creation is Future.
 2. **One protected-payment deployment shares one balance and one deadline.** It is one payer-payee relationship, not one escrow per order.
-3. **The refund is time-based only.** A payer who never approves is refunded at the deadline, **even if the payee delivered**. CYFER evidence can support a dispute but cannot move money. Multisig arbitration is Future.
-4. **Release relies on trusted authority.** Whoever holds the deployment token can trigger an early release to the payee only, and the deploying wallet can also release the before side. CYFER's route checks narrow who can ask, but they do not remove that authority. Every release is logged in the audit trail.
+3. **The refund is time-based only.** A payer who never approves is refunded at the deadline, **even if the payee delivered**. CYFAI evidence can support a dispute but cannot move money. Multisig arbitration is Future.
+4. **Release relies on trusted authority.** Whoever holds the deployment token can trigger an early release to the payee only, and the deploying wallet can also release the before side. CYFAI's route checks narrow who can ask, but they do not remove that authority. Every release is logged in the audit trail.
 5. **Automation is polled.** After-side release and indexed events can lag by a minute or more.
 6. **Testnet only.** Balances have no real-money value; say "simulation" and never claim real-fund handling.
 7. **A hash proves byte equality only.** It does not prove quality, authorship or truthful delivery.
@@ -254,7 +254,7 @@ All facts below were read from source on 2026-10-25. Nothing was built, run or t
 | Admin guard | Client-side redirect when the token is missing | `src/app/(admin)/admin/layout.tsx:12-18` |
 | DB clients | Browser client uses the anon key; server client uses the service role (bypasses RLS) | `src/lib/supabase.ts:6`, `src/lib/supabase.ts:18` |
 | Hashing | SHA-256 over file bytes or strings using Web Crypto | `src/lib/hash.ts:8`, `:19`, `:42` |
-| CYFER ledger | Reads latest block, then inserts the next `id`; hash = SHA-256(id, ms timestamp, sorted-key JSON, prev hash, random nonce) | `src/lib/blockchain.ts:40-49`, `:80-123` |
+| CYFAI ledger | Reads latest block, then inserts the next `id`; hash = SHA-256(id, ms timestamp, sorted-key JSON, prev hash, random nonce) | `src/lib/blockchain.ts:40-49`, `:80-123` |
 | Ledger replicas | Best-effort upsert to two more Supabase projects using **anon** keys; failures only logged | `src/lib/blockchain.ts:129-149`, `src/lib/nodes.ts:16-40` |
 | Chain validation | Recomputes every block hash and checks linkage | `src/lib/blockchain.ts:157-211` |
 | Audit log | `tx_hash` = SHA-256 of fields **plus `Date.now()`, which is not stored**, linked to the latest row by `created_at` | `src/lib/audit.ts:20-56`, `:27`, `:34` |
@@ -324,7 +324,7 @@ None was re-run for this PRD, and none relates to SME features. No SME feature e
 | SME owner | Account + organisation membership `owner` | Organisation, budget plans, SME documents | Create budget plans and envelopes, link a Split deployment, upload documents, sign the budget payment (when their bound wallet is the authorised signer) | Count their own approval as everyone's |
 | Designated approver (co-owner or finance) | Organisation membership `approver` | Their approval rows | Approve or reject a specific plan version | Edit plans; sign payments on the owner's behalf |
 | Authorised signer | Account + verified wallet = the wallet registered as payer for the plan | Payment attempts | Sign one Split payment in Freighter after the plan is fully approved | Sign before every approver has approved; change envelopes |
-| Envelope recipient | A funded Stellar address registered in the plan; an account is optional | Nothing in CYFER | Receive the planned share; be named in the plan and its receipt | Change shares or addresses |
+| Envelope recipient | A funded Stellar address registered in the plan; an account is optional | Nothing in CYFAI | Receive the planned share; be named in the plan and its receipt | Change shares or addresses |
 | Payer in a protected payment (client, SME or customer; "buyer" in the graph) | Account + verified wallet = deployment's False-branch recipient | Their deal participation, approvals | Create a deal (as initiator), accept terms, fund the protected payment, approve or reject a deliverable version, request release | Release without a valid approval; change recipients |
 | Payee in a protected payment (freelancer, supplier, contractor or SME; "seller" in the graph) | Account + verified wallet = True-branch recipient | Deliverable versions | Accept terms, upload deliverables, view held state | Approve their own deliverable; request release |
 | Operator | Server-side role (`operator`) in an allowlist, never self-assigned | Deployment registry, recovery queue | Register and reserve deployments, review uncertain attempts, mark evidence after manual chain review (with justification) | Sign any transaction for a user; create replacement payments; read private deliverable contents unless needed for review |
@@ -341,11 +341,11 @@ None was re-run for this PRD, and none relates to SME features. No SME feature e
 
 | Mechanism | What it proves | Where |
 |---|---|---|
-| **Application approval** (CYFER UCP for budget plans, payer approval for protected payments) | A logged-in CYFER user clicked approve on a specific version. It moves no money. | CYFER database + ledger |
-| **Wallet signature** (Freighter) | The holder of a Stellar key authorised **this exact transaction** (a budget payment or a deposit) or signed a binding challenge. | Stellar network / CYFER verifier |
+| **Application approval** (CYFAI UCP for budget plans, payer approval for protected payments) | A logged-in CYFAI user clicked approve on a specific version. It moves no money. | CYFAI database + ledger |
+| **Wallet signature** (Freighter) | The holder of a Stellar key authorised **this exact transaction** (a budget payment or a deposit) or signed a binding challenge. | Stellar network / CYFAI verifier |
 | **On-chain multisig** | Threshold signers approved release through the contract. This is **not used** in the MVP; v1 has no multisig-approval endpoint. | Paiflow contract (Future) |
 
-Release-early (protected payment) requires **no** customer signature. The payer's CYFER approval is the only guard before CYFER's server calls it, which is why REQ-APR-01 and REQ-REL-01 are strict. A Split payment has no release step: the payer's wallet signature plus the all-approver gate (REQ-BUD-02, enforced in the prepare route) are the controls.
+Release-early (protected payment) requires **no** customer signature. The payer's CYFAI approval is the only guard before CYFAI's server calls it, which is why REQ-APR-01 and REQ-REL-01 are strict. A Split payment has no release step: the payer's wallet signature plus the all-approver gate (REQ-BUD-02, enforced in the prepare route) are the controls.
 
 ---
 
@@ -365,7 +365,7 @@ Requirement IDs and subsection numbers are kept stable from v2.0.0; the priority
 
 **REQ-ACC-01 — Authenticated accounts (MVP)**
 - *Rationale:* Release decisions need an identified actor.
-- *Story:* As an owner, approver, payer or payee, I sign in so CYFER can tie my actions to me.
+- *Story:* As an owner, approver, payer or payee, I sign in so CYFAI can tie my actions to me.
 - *Preconditions:* Supabase Auth is configured.
 - *Behaviour:* Email-and-password sign-in through Supabase Auth. Server routes validate the session token on every request. Roles come from server-side tables, never from `user_metadata`.
 - *Failure / recovery:* Expired session returns 401 and the user re-authenticates. Financial records are unaffected.
@@ -377,7 +377,7 @@ Requirement IDs and subsection numbers are kept stable from v2.0.0; the priority
 
 **REQ-ACC-02 — Verified wallet binding (MVP)**
 - *Rationale:* A connected wallet does not prove account ownership (C-02).
-- *Story:* As a user, I prove I control my G-address so CYFER can match me to the deployment's recipient.
+- *Story:* As a user, I prove I control my G-address so CYFAI can match me to the deployment's recipient.
 - *Preconditions:* Signed in; Freighter installed and on Testnet.
 - *Behaviour:*
   1. The server issues a single-use challenge (random nonce, user ID, origin, purpose `wallet-binding`, expiry ≤ 5 min) and stores it.
@@ -399,7 +399,7 @@ Requirement IDs and subsection numbers are kept stable from v2.0.0; the priority
 - *Preconditions:* A confirmed Paiflow deployment exists, created manually by the deployer: `On Receive → Split` with the three envelopes for budget plans, or the D-03 graph for protected payments.
 - *Behaviour:*
   - The operator records the deployment UUID, network `testnet`, input asset, template (`budget_split` or `commission_escrow`), graph snapshot hash, and either the Split recipients with their bps (Split) or condition `nodeId`, deadline `at`, payee address and payer address (protected payment).
-  - On budget-plan creation, CYFER requires the plan's envelopes to equal the registered recipients and bps exactly (REQ-BUD-01). On deal creation, CYFER requires an exact match (asset, payee wallet, payer wallet, deadline) to an **unreserved** deployment. Either way it then creates a reservation guarded by a partial unique index (one active reservation per deployment).
+  - On budget-plan creation, CYFAI requires the plan's envelopes to equal the registered recipients and bps exactly (REQ-BUD-01). On deal creation, CYFAI requires an exact match (asset, payee wallet, payer wallet, deadline) to an **unreserved** deployment. Either way it then creates a reservation guarded by a partial unique index (one active reservation per deployment).
   - Server checks `capabilities.get()`: `network === 'testnet'`, `triggerType === 'deposit'`, `inputAsset` matches, `operations.execute` is not `unsupported`, and for protected payments `operations.releaseEarly` is not `unsupported`.
 - *Failure / recovery:*
   - No match: deal creation is refused with "No prepared escrow matches these parties and deadline. Ask the operator."
@@ -419,7 +419,7 @@ Requirement IDs and subsection numbers are kept stable from v2.0.0; the priority
 - *Preconditions:* Both parties have accounts and verified wallets; a matching deployment is available.
 - *Behaviour:*
   - Terms are canonical JSON: title, description, deliverable description, amount in stroops, asset, deadline (ISO with timezone, equal to the deployment `at`), seller and buyer addresses, deployment UUID, template.
-  - CYFER computes SHA-256 over the canonical bytes, stores `terms_version` v1, appends a ledger block and an audit entry.
+  - CYFAI computes SHA-256 over the canonical bytes, stores `terms_version` v1, appends a ledger block and an audit entry.
   - The seller must accept that exact `terms_hash` before funding is allowed.
 - *Failure / recovery:* Validation errors return 422. A ledger or audit failure rolls back the deal (single DB transaction or RPC).
 - *Acceptance:*
@@ -475,13 +475,13 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
 - *Rationale:* The brief's records are hashed SME documents (contracts, invoices, budget plans, receipts), and the tamper check is a Must-have.
 - *Story:* As an owner, I upload an SME document so its SHA-256 is recorded and anyone with access can later check a file against it.
 - *Preconditions:* Caller is an organisation member; the document kind is `contract`, `invoice`, `receipt`, `plan_attachment` or `other`.
-- *Behaviour:* Same size limit, type allowlist, server-side hashing and **private** bucket as REQ-DLV-01. CYFER creates the `org_documents` row (§I.6), appends a ledger block and an audit entry. A budget plan (REQ-BUD-01) is itself hashed from its canonical JSON and may reference attached documents.
+- *Behaviour:* Same size limit, type allowlist, server-side hashing and **private** bucket as REQ-DLV-01. CYFAI creates the `org_documents` row (§I.6), appends a ledger block and an audit entry. A budget plan (REQ-BUD-01) is itself hashed from its canonical JSON and may reference attached documents.
 - *Acceptance:*
   - AC1: The same bytes produce the same hash, and the file cannot be fetched without membership or a short-lived signed URL.
   - AC2: A ledger or audit failure leaves no document row.
 
 **REQ-DLV-01 — Submit deliverable (SHOULD, protected payment)**
-- *Story:* As the payee (for example a freelancer), I upload my deliverable and CYFER records its hash.
+- *Story:* As the payee (for example a freelancer), I upload my deliverable and CYFAI records its hash.
 - *Preconditions:* Caller is the seller; deal `funded_held` (or `funded_unindexed`); deadline in the future.
 - *Behaviour:*
   - Enforce a size limit (proposed 10 MB) and a type allowlist (PDF, PNG, JPEG, ZIP, TXT, DOCX) **before** buffering the whole body where possible.
@@ -494,7 +494,7 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
   - AC3: A new upload creates version n+1 and does not alter n.
 
 **REQ-DLV-02 — Verify a file against a recorded document or deliverable (MVP)**
-- *Behaviour:* An organisation member uploads a candidate file against a specific recorded SME document (REQ-DOC-01) or budget-plan version; a deal participant does the same against a specific deliverable version (SHOULD). CYFER hashes it and compares the result with the **selected** record, not every document in the system. This is the demo's tamper check.
+- *Behaviour:* An organisation member uploads a candidate file against a specific recorded SME document (REQ-DOC-01) or budget-plan version; a deal participant does the same against a specific deliverable version (SHOULD). CYFAI hashes it and compares the result with the **selected** record, not every document in the system. This is the demo's tamper check.
 - *Display:*
   - Match: "Matches deliverable v{n} recorded {time}. This confirms the bytes are identical. It does not confirm quality, authorship or that delivery was truthful."
   - Non-match: "Does not match deliverable v{n}. The file differs from what was recorded. This alone does not prove tampering."
@@ -545,9 +545,9 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
 **REQ-REF-01 — After-side refund tracking (SHOULD)**
 - *Behaviour:*
   - At `deadline` (no verified release), the deal moves to `awaiting_refund`, displayed as "Deadline reached. Paiflow's automation should refund the client; this is polled and may take several minutes."
-  - CYFER polls events with bounded cadence (§G.6) for a PAYOUT to the buyer address for the deal amount.
+  - CYFAI polls events with bounded cadence (§G.6) for a PAYOUT to the buyer address for the deal amount.
   - On §H verification the deal becomes `refunded_verified`.
-  - CYFER never calls release-early after the deadline and never "triggers" the refund. A missing refund past a threshold (proposed 30 min) raises an operator alert.
+  - CYFAI never calls release-early after the deadline and never "triggers" the refund. A missing refund past a threshold (proposed 30 min) raises an operator alert.
 - *Acceptance:*
   - AC1: "Refunded" never shows before verification.
   - AC2: The UI states that the refund applies even if the seller delivered.
@@ -589,7 +589,7 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
   **Three separate panels:** wallet balance, funds held in escrow (from verified deal state or Q-07; empty until protected payments exist), and cumulative verified payouts.
 - *Acceptance:*
   - AC1: No panel sums across them.
-  - AC2: The CYFER audit `tx_hash` is never shown as a Stellar hash.
+  - AC2: The CYFAI audit `tx_hash` is never shown as a Stellar hash.
   - AC3: A balance read failure shows "unavailable", never zero.
 
 ### E.12 Budget plans and envelopes (MVP, the primary demo flow)
@@ -598,7 +598,7 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
 - *Preconditions:* An organisation exists; a manually deployed `On Receive → Split` deployment on XLM with three percentage recipients: Operations 5000 bps (owner's operating wallet), Payroll 3000 bps (payroll wallet), Supplies 2000 bps (supplier wallet); distinct funded addresses; all recipients in the same mode; total exactly 10,000.
 - *Behaviour:*
   - The owner records a plan version (purpose, envelopes with labels, bps, recipient addresses, optional PHP planning figures in integer centavos, total payment in stroops).
-  - CYFER checks the envelopes **equal** the deployment's registered recipients and bps. Any mismatch blocks the plan, because recipients cannot change per payment.
+  - CYFAI checks the envelopes **equal** the deployment's registered recipients and bps. Any mismatch blocks the plan, because recipients cannot change per payment.
   - Hash, ledger block and audit entry are recorded.
 - *Acceptance:*
   - AC1: bps ≠ 10,000, duplicate addresses or a mismatch with the deployment are refused.
@@ -619,7 +619,7 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
 **REQ-BUD-03 — Budget payment and distribution verification (MVP)**
 - *Behaviour:*
   - The authorised signer's bound wallet pays through REQ-ESC-01 mechanics against the Split deployment: one payment is signed in Freighter and Paiflow splits it on-chain.
-  - CYFER verifies the **original** transaction first, then each recipient's payout, and shows the result next to the plan. A confirmed transaction and a verified payout are separate checks. If the payment times out, CYFER checks the original transaction hash and never sends another payment (D-13).
+  - CYFAI verifies the **original** transaction first, then each recipient's payout, and shows the result next to the plan. A confirmed transaction and a verified payout are separate checks. If the payment times out, CYFAI checks the original transaction hash and never sends another payment (D-13).
   - Dashboard states: **Planned → Approved → Pending → Verified distribution** (or `mismatch`), mapped in §F.5.
   - Each recipient's payout is verified (§H.5) at its expected share, with remainder rounding to the last recipient per contract rules.
 - *Acceptance:*
@@ -637,7 +637,7 @@ The prepare → sign → submit → confirm mechanics below are **MVP** because 
 **REQ-TPL-01 — Supplier deposit and contractor milestone templates (STRETCH)**
 - *Behaviour:* The same escrow mechanics (REQ-DEAL, REQ-ESC, REQ-DLV-01, REQ-APR-01, REQ-REL-01) on a **separate** reserved deployment per relationship, with preset wording and evidence:
 
-| Template | Payer → payee | Released when | Evidence in CYFER |
+| Template | Payer → payee | Released when | Evidence in CYFAI |
 |---|---|---|---|
 | Supplier deposit | SME → supplier | The SME confirms the goods arrived | Purchase order and delivery receipt hashes |
 | Contractor milestone | SME → contractor | The approvers sign off the work | Deliverable hash and approval log |
@@ -767,7 +767,7 @@ Guards: payment is refused unless the plan is `approved` for its current hash; a
 
 ### G.1 Database/network boundary
 
-A successful database write proves only that CYFER recorded something. It does **not** prove that a payment happened.
+A successful database write proves only that CYFAI recorded something. It does **not** prove that a payment happened.
 
 A lost HTTP response, timeout or 502 does **not** prove that nothing was broadcast. Submission may have reached the network.
 
@@ -781,7 +781,7 @@ The `execute` window is about 180 seconds. Preparation, signing, persistence and
 
 - Per-deal serialisation uses `SELECT … FOR UPDATE` on the deal row (or `pg_advisory_xact_lock(hashtext(deal_id))`) inside a Postgres function called through RPC.
 - State transitions use conditional updates (`UPDATE … WHERE state = $expected`), and zero affected rows returns 409.
-- CYFER ledger and audit appends happen inside the same transaction as the state change (§I.11).
+- CYFAI ledger and audit appends happen inside the same transaction as the state change (§I.11).
 
 ### G.4 Deposit recovery
 
@@ -951,9 +951,9 @@ Legacy `budget_data.allocated_amount DECIMAL` is summed client-side with `Number
 
 Reuse `transactions`, but add `deal_id`, `org_id`, `actor_user_id`, `hash_input jsonb` (every field hashed, including the timestamp actually used) and new `action_type` values: `deal_create`, `terms_accept`, `fund_prepare`, `fund_submit`, `deliver`, `approve`, `release_request`, `release_result`, `payout_verified`, `refund_verified`, `operator_review`.
 
-Rename the UI label to "CYFER audit hash" to distinguish it from Stellar hashes.
+Rename the UI label to "CYFAI audit hash" to distinguish it from Stellar hashes.
 
-### I.11 CYFER ledger integrity fix
+### I.11 CYFAI ledger integrity fix
 
 Today `addBlock` reads the latest block and then inserts (`src/lib/blockchain.ts:84-113`), and audit linkage reads the latest by `created_at` (`src/lib/audit.ts:27`). Both race under concurrency.
 
@@ -1046,7 +1046,7 @@ Shared rules for every screen:
    - `PAIFLOW_BASE_URL`, `PAIFLOW_DEPLOYMENT_ID` (or the registry) and `PAIFLOW_API_TOKEN` live in server env only.
    - Never use the `NEXT_PUBLIC_` prefix. The SDK is imported only from a `server-only` module.
    - Never return or log the token. A build-time bundle check (starter `scripts/check-browser-bundle.mjs` pattern) confirms no token-shaped string reaches the client.
-2. **Wallet-only signing.** CYFER never receives secret keys or seed phrases. The server never signs user transactions.
+2. **Wallet-only signing.** CYFAI never receives secret keys or seed phrases. The server never signs user transactions.
 3. **Authenticated ownership checks.** Every route checks session, participant or role, wallet binding and deal state server-side. The client-side admin guard (`src/app/(admin)/admin/layout.tsx:12-18`) is a convenience, not a control.
 4. **Budget-payment gate and release authority.** The Split payment's prepare route is the MVP gate: it refuses unless the plan is `approved` for its current hash and the caller's session wallet is the authorised signer, and it never calls Paiflow otherwise. The release route (protected payments, SHOULD) is the most privileged operation. It requires a valid version-bound approval, a lock, a single attempt and an audit entry. The deployer wallet and any token holder can still release, so the token is held by one named owner (Q-01), rotated after the event, and its exposure is treated as an incident.
 5. **Replay, duplicate and rate limits.**
@@ -1068,7 +1068,7 @@ Shared rules for every screen:
    - Receipts may show: deal or plan title (opt-in), template, terms hash or plan hash, envelope labels and shares, deliverable hash, deadline, deposit / payout / release / refund Stellar hashes, verification states, timestamps.
    - Receipts never show: emails, credentials, signed or prepared XDR, private files, internal user IDs, request IDs.
 9. **Honest integrity claims.**
-   - The CYFER ledger is an application hash chain in a database the team controls; operators with database access could rewrite it.
+   - The CYFAI ledger is an application hash chain in a database the team controls; operators with database access could rewrite it.
    - Do not call it "immutable" or "anchored on Stellar".
    - Existing audit hashes cannot be recomputed, because the `Date.now()` input is not stored (`src/lib/audit.ts:34`); fix per §I.10.
 10. **Safe diagnostic logging.** Log codes, request IDs, deal IDs and hashes only. Never log tokens, signed envelopes, recovery records, file contents or full addresses with emails.
@@ -1093,7 +1093,7 @@ Shared rules for every screen:
 |---|---|---|---|---|
 | Server-only Paiflow module, Freighter signing, own Split deployment (three envelopes, XLM) | ✔ | | | |
 | Wallet binding, wallet page (XLM balance, payment status) | ✔ | | | |
-| Budget plan recorded, hashed and added to the CYFER chain | ✔ | | | |
+| Budget plan recorded, hashed and added to the CYFAI chain | ✔ | | | |
 | Unanimous approval by every designated approver before the payment can be signed | ✔ | | | |
 | Verification of the original transaction, then each envelope payout, with Planned / Approved / Pending / Verified distribution | ✔ | | | |
 | Payment recovery from server-side evidence | ✔ | | | |
@@ -1245,7 +1245,7 @@ Three minutes for pitch and demo, then two minutes of Q&A. Order per the primer:
 | Segment | ≈ Time | Content |
 |---|---|---|
 | Problem | 0:20 | SME budgets and payments run on chat and spreadsheets, with no proof of who approved or what was paid. No statistics unless sourced. |
-| Solution | 0:25 | "Paiflow moves the money. CYFER proves what was approved and what was paid." Hashed plan → every approver approves → Freighter-signed payment → Paiflow splits it → verified envelope payouts. |
+| Solution | 0:25 | "Paiflow moves the money. CYFAI proves what was approved and what was paid." Hashed plan → every approver approves → Freighter-signed payment → Paiflow splits it → verified envelope payouts. |
 | Stellar impact | 0:20 | **Demonstrated:** testnet payments, on-chain splitting and holding, verified payouts with hashes. **Potential (not demonstrated):** real SME adoption, stable-asset invoicing. |
 | Paiflow integration | 0:25 | Show the Split graph (three envelopes) and the protected-payment graph (On Receive → time_before → Pay payee / Pay payer). Explain that recipients are fixed per deployment and one deployment is one relationship. |
 | Demo | 1:30 | Brief §9's seven steps, shown in the order of N.2 |
@@ -1253,10 +1253,10 @@ Three minutes for pitch and demo, then two minutes of Q&A. Order per the primer:
 Demo script (budget flow first, protected payment as the add-on):
 
 1. Problem: budgets and payments run on chat and spreadsheets.
-2. The owner records a budget plan; CYFER hashes it and adds it to the chain.
+2. The owner records a budget plan; CYFAI hashes it and adds it to the chain.
 3. Every approver approves; show that payment cannot proceed before then.
 4. The authorised signer connects the wallet and signs the payment in Freighter; Paiflow splits it.
-5. CYFER verifies the transaction and each envelope payout, with transaction hashes.
+5. CYFAI verifies the transaction and each envelope payout, with transaction hashes.
 6. Protected payment (SHOULD): fund a held payment, then show the release and the refund rule.
 7. Tamper check: alter a document and show the mismatch.
 
@@ -1277,7 +1277,7 @@ Demo script (budget flow first, protected payment as the add-on):
 
 ### N.3 Required statements
 
-- "If the payer never approves, the deadline refunds the payer even if the payee delivered. CYFER's evidence helps a dispute but cannot move money. Arbitration is future work." (Q-04)
+- "If the payer never approves, the deadline refunds the payer even if the payee delivered. CYFAI's evidence helps a dispute but cannot move money. Arbitration is future work." (Q-04)
 - "Our server can release early only to the fixed payee, and only after the payer's recorded approval. Whoever holds the deployment token or the deploying wallet is trusted; we log every release."
 - "Recipients and shares are fixed when a flow is deployed. A new payee or a changed envelope means a new flow and a fresh approval."
 - "Testnet only: this is a simulation with no real money."
@@ -1293,7 +1293,7 @@ See §A.8 (Q-01 to Q-12). Q-01, Q-02 and Q-09 block the live demo; Q-06, Q-08, Q
 
 ## O. Interoperability: XLM, USDC and beyond
 
-Each Paiflow flow is deployed for **one input asset**. Supporting both XLM and USDC means two deployments behind one CYFER interface, not one flow that accepts either.
+Each Paiflow flow is deployed for **one input asset**. Supporting both XLM and USDC means two deployments behind one CYFAI interface, not one flow that accepts either.
 
 | | XLM (native) | USDC |
 |---|---|---|
@@ -1302,23 +1302,23 @@ Each Paiflow flow is deployed for **one input asset**. Supporting both XLM and U
 | Starter support | Yes (fixed 1 XLM example) | Needs our own integration |
 | Best for | Demo reliability | SME pricing stability (a stable unit for invoices) |
 
-How it is presented: the user picks a currency when creating a plan or payment, and CYFER routes it to the matching deployment and shows amounts in that asset. All amounts are integer stroop strings handled with `bigint`, never floats (1 token = 10,000,000 stroops).
+How it is presented: the user picks a currency when creating a plan or payment, and CYFAI routes it to the matching deployment and shows amounts in that asset. All amounts are integer stroop strings handled with `bigint`, never floats (1 token = 10,000,000 stroops).
 
 Plan for today: build XLM end to end first. Add USDC as a second deployment only if time allows, and check every wallet's trustline and balance before demoing, because a missing trustline reverts the whole payment. A Swap block (Soroswap) is Future work: it adds slippage, and a failed swap reverts the payment.
 
 | What is interoperable | Status |
 |---|---|
 | Assets: XLM and USDC; other Stellar assets can be set by code and issuer in a flow | XLM demo, USDC if time allows, others future |
-| Wallets: any Stellar wallet that signs with the network passphrase CYFER returns; Freighter is the tested one | Freighter live (once S4 and S7 pass) |
-| Payment entry points: CYFER's checkout, plus Paiflow's hosted payment page and QR, so a payer needs no CYFER account | Hosted page available (Paiflow-provided) |
-| Verification: any transaction hash can be checked on a Stellar explorer; CYFER's verify page checks hashes | Planned (REQ-PAY-01, REQ-DLV-02) |
+| Wallets: any Stellar wallet that signs with the network passphrase CYFAI returns; Freighter is the tested one | Freighter live (once S4 and S7 pass) |
+| Payment entry points: CYFAI's checkout, plus Paiflow's hosted payment page and QR, so a payer needs no CYFAI account | Hosted page available (Paiflow-provided) |
+| Verification: any transaction hash can be checked on a Stellar explorer; CYFAI's verify page checks hashes | Planned (REQ-PAY-01, REQ-DLV-02) |
 | Integrations: Paiflow SDK and HTTP API let other systems create payments and read events | Via SDK |
 
 "Live" and "available" in this table are intended demo states. Nothing is live until §M evidence exists (C-04). Interoperability does not mean bridging to other blockchains, and the PRD never claims it.
 
 ## P. Scale-up to government (future direction)
 
-CYFER for SMEs is the original CYFER without the government audience. Because the engine is general, returning to public use is mostly configuration plus legal requirements.
+CYFAI for SMEs is the original CYFAI without the government audience. Because the engine is general, returning to public use is mostly configuration plus legal requirements.
 
 | In the SME version | In a government version |
 |---|---|

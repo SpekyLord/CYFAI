@@ -1,7 +1,7 @@
 import type { StellarTxHash, IsoUtc } from "@/contracts/dto";
 import type { VerificationState } from "@/contracts/states";
 
-// ERP-LOG: the expense log of money movements CYFER has evidence for. This
+// ERP-LOG: the expense log of money movements CYFAI has evidence for. This
 // is a read-only list, not a general ledger (no double entry, no accounts).
 export interface MoneyMovementRow {
   at: IsoUtc;
@@ -11,7 +11,7 @@ export interface MoneyMovementRow {
   /** Envelope label for a payout; null for the whole-plan payment. */
   label: string | null;
   amountStroops: string;
-  /** Stellar transaction hash only. CYFER audit/ledger hashes never go here. */
+  /** Stellar transaction hash only. CYFAI audit/ledger hashes never go here. */
   stellarTxHash: StellarTxHash | null;
   verification: VerificationState;
 }

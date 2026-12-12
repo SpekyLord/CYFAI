@@ -1,6 +1,6 @@
 // Browser-visible DTOs (FRANCIS-PHASETASK §3.4). Authoritative definitions; types only.
 // Hash field names never mix kinds: stellarTxHash (explorer-checkable), sha256 (files, plans, terms),
-// auditHash (CYFER transactions.tx_hash, NOT Stellar), ledgerBlockHash (CYFER application ledger, NOT Stellar).
+// auditHash (CYFAI transactions.tx_hash, NOT Stellar), ledgerBlockHash (CYFAI application ledger, NOT Stellar).
 // Money is `…Stroops: string`; PHP planning figures are integer centavos in a SEPARATE field (D-08).
 
 import type {

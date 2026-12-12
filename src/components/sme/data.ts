@@ -7,7 +7,7 @@
 
 import type {
   BudgetPlanDetailDTO, BudgetPlanSummaryDTO, CreatePlanInput, OrgDocumentDTO, OrgDocumentKind,
-  SessionDTO, SplitDeploymentDTO, VerifyFileResultDTO,
+  SessionDTO, SplitDeploymentDTO, VerifyFileResultDTO, PlanVersionIndexDTO,
 } from '@/contracts/dto';
 import type { ApprovePlanRequest, DocumentDownloadResponse, RejectPlanRequest, SignInRequest } from '@/contracts/api';
 import { apiRequest } from '@/client/http';
@@ -76,4 +76,17 @@ export async function verifyFile(
   form.set('target', JSON.stringify(target));
   form.set('file', file);
   return apiRequest<VerifyFileResultDTO>(`${orgPath(orgId)}/verify-file`, { form });
+}
+
+export async function listPlanVersions(orgId: string): Promise<PlanVersionIndexDTO[]> {
+  if (FIXTURE) {
+    const plans = await listPlans(orgId);
+    const details = await Promise.all(plans.map((plan) => getPlan(orgId, plan.planId)));
+    return details.flatMap((plan) => plan.versions.map((version) => ({
+      versionId: version.versionId, planId: plan.planId, version: version.version,
+      purpose: plan.purpose, planSha256: version.planSha256,
+      createdAt: version.createdAt, superseded: version.superseded,
+    })));
+  }
+  return business.listPlanVersions(orgId);
 }

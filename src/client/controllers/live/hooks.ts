@@ -15,7 +15,7 @@ import { createLiveBinding, createLiveEvidence, createLiveFreighter, isSettled, 
 import { createLivePayment } from "./payment-machine";
 import { livePorts, toSafeError } from "./ports";
 
-// Live §3.7 hooks (C-15). They call only CYFER routes and Freighter; the
+// Live §3.7 hooks (C-15). They call only CYFAI routes and Freighter; the
 // server decides every financial state. No polling loop makes decisions:
 // auto-refresh only asks the server for a read-only reconciliation pass.
 

@@ -1,7 +1,7 @@
 'use client';
 
 // S-21 evidence display components. Used on every SME screen so wording stays consistent.
-// Hash kinds are never mixed: Stellar tx (explorer-checkable), SHA-256 (files, plans), CYFER audit hash (not Stellar).
+// Hash kinds are never mixed: Stellar tx (explorer-checkable), SHA-256 (files, plans), CYFAI audit hash (not Stellar).
 
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clock, Copy, ExternalLink, Check, ShieldAlert, FlaskConical } from 'lucide-react';

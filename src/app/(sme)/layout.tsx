@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { FileText, LayoutDashboard, LogOut, ShieldCheck, WalletCards } from 'lucide-react';
 import { SessionProvider, useSession } from '@/components/sme/session';
@@ -15,7 +16,6 @@ function Shell({ children }: { children: React.ReactNode }) {
     { href: '/wallet', label: 'Wallet', icon: WalletCards },
     ...(session.isOperator ? [{ href: '/operator', label: 'Operator', icon: ShieldCheck }] : []),
   ];
-  const initial = (session.displayName.trim()[0] ?? 'C').toUpperCase();
 
   return (
     <div className="min-h-screen bg-[#d4d4d2] p-0 text-[#10261a] sm:p-5 lg:p-12">
@@ -24,7 +24,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <FixtureBanner />
         <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 pb-2 pt-5 md:px-8 md:pt-6">
           <Link href="/plans" className={`flex min-w-0 items-center gap-3 rounded-full ${focusRing}`}>
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#134223] text-sm font-semibold text-[#b5ee71]" aria-hidden>{initial}</span>
+            <Image src="/cyfai-logo.png" alt="CYFAI" width={76} height={76} priority className="h-14 w-16 shrink-0 object-contain" />
             <span className="min-w-0">
               <span className="block truncate text-xl font-medium tracking-[-0.02em] md:text-2xl">Hello, {session.displayName}</span>
               <span className="block truncate text-[11px] text-[#6a7a6e]">

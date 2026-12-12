@@ -171,7 +171,7 @@ describe("signPrepared", () => {
 });
 
 describe("signChallenge", () => {
-  const message = "CYFER wallet binding challenge (fixture)";
+  const message = "CYFAI wallet binding challenge (fixture)";
   // SEP-53 signature produced by the test key, as Freighter would.
   const signature = Buffer.from(keypair.signMessage(message));
 

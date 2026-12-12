@@ -15,7 +15,7 @@ const context = {
   history: [
     { kind: "budget_payment" as const, refId: "p", amountStroops: "10000000", stellarTxHash: hash, verification: "verified" as const, at: "t" },
     { kind: "envelope_payout" as const, refId: "p", amountStroops: "5000000", stellarTxHash: "d".repeat(64), verification: "awaiting_events" as const, at: "t" },
-    // A CYFER audit hash is not a Stellar transaction and must not appear.
+    // A CYFAI audit hash is not a Stellar transaction and must not appear.
     { kind: "budget_payment" as const, refId: "p", amountStroops: "1", stellarTxHash: "AUDIT-not-stellar", verification: "verified" as const, at: "t" },
   ],
   verifiedTotals: { receivedStroops: "5000000", refundedStroops: "0" },

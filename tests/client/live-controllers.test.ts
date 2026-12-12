@@ -35,7 +35,7 @@ function ports(patch: Partial<Record<string, unknown>> = {}) {
     checkPlanPayment: vi.fn(async () => view({ finalStatus: "SUCCESS", state: "success" })),
     resubmitPlanPayment: vi.fn(async () => view()),
     refreshPlanEvidence: vi.fn(async () => planDetailFixture("payment_confirmed", { partial: true })),
-    challenge: vi.fn(async () => ({ challengeId: "ch", message: "CYFER binding", expiresAt: "t" })),
+    challenge: vi.fn(async () => ({ challengeId: "ch", message: "CYFAI binding", expiresAt: "t" })),
     bind: vi.fn(async () => ({ address: bound, verifiedAt: "now" })),
     freighter,
     ...patch,
@@ -151,7 +151,7 @@ describe("live useWalletBinding and useFreighter", () => {
     expect(m.getSnapshot().phase).toBe("idle");
     await m.bind();
     expect(p.challenge).toHaveBeenCalledWith(bound);
-    expect(p.freighter.signChallenge).toHaveBeenCalledWith("CYFER binding", bound);
+    expect(p.freighter.signChallenge).toHaveBeenCalledWith("CYFAI binding", bound);
     expect(p.bind).toHaveBeenCalledWith({ challengeId: "ch", address: bound, signedMessage: "c2lnbmF0dXJl", signerAddress: bound });
     expect(m.getSnapshot()).toMatchObject({ phase: "bound", binding: { address: bound } });
   });
