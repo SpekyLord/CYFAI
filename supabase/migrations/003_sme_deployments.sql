@@ -1,4 +1,4 @@
--- CYFER for SMEs: 003 Paiflow deployment registry and reservations
+-- CYFAI for SMEs: 003 Paiflow deployment registry and reservations
 -- DRAFT (F-06). NOT APPLIED. No credential columns: the Paiflow token stays in server env.
 -- Registry recipients/bps are operator-attested (CL-12) and confirmed only by verified payouts.
 

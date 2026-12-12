@@ -1,4 +1,4 @@
--- CYFER for SMEs: 004 budget plans, versions, envelopes, approvals
+-- CYFAI for SMEs: 004 budget plans, versions, envelopes, approvals
 -- DRAFT (F-08b). NOT APPLIED. Plan identity (budget_plans) is separate from content (budget_plan_versions, CL-13).
 -- Envelopes and approvals key on the version, so an edit voids prior approvals by construction.
 -- The legacy budget_data / approvals tables are NOT reused.

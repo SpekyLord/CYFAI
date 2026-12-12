@@ -384,7 +384,7 @@ test('append_evidence waits for the chain-tail advisory lock (both DB sessions r
     await second.connect();
     await second.query('begin');
     secondInTransaction = true;
-    await q("select pg_advisory_lock(hashtext('cyfer_chain_tail'))");
+    await q("select pg_advisory_lock(hashtext('cyfai_chain_tail'))");
     lockHeld = true;
     const { pid } = (await second.query('select pg_backend_pid() pid')).rows[0];
     append = second.query("select public.append_evidence('plan_create', '{}'::jsonb, null, '{}'::jsonb, 'F-21 lock probe') result");
@@ -397,12 +397,12 @@ test('append_evidence waits for the chain-tail advisory lock (both DB sessions r
       if (settled) break;
     }
     assert(waiting, 'append_evidence blocks on the chain-tail advisory lock');
-    await q("select pg_advisory_unlock(hashtext('cyfer_chain_tail'))");
+    await q("select pg_advisory_unlock(hashtext('cyfai_chain_tail'))");
     lockHeld = false;
     const written = (await append).rows[0].result;
     assert(written.ledgerBlockId && written.auditHash, 'append completes after lock release');
   } finally {
-    if (lockHeld) await q("select pg_advisory_unlock(hashtext('cyfer_chain_tail'))").catch(() => {});
+    if (lockHeld) await q("select pg_advisory_unlock(hashtext('cyfai_chain_tail'))").catch(() => {});
     if (secondInTransaction) await second.query('rollback').catch(() => {});
     await second.end().catch(() => {});
   }

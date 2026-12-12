@@ -17,10 +17,10 @@ export function readEnvLocal(): Record<string, string> {
   );
 }
 
-// `pg` is not a project dependency; CYFER_PG_DIR points at a directory where it is installed.
+// `pg` is not a project dependency; CYFAI_PG_DIR points at a directory where it is installed.
 export async function connectPg(): Promise<Pg> {
-  const dir = process.env.CYFER_PG_DIR;
-  if (!dir) throw new Error("Set CYFER_PG_DIR to a directory containing node_modules/pg");
+  const dir = process.env.CYFAI_PG_DIR;
+  if (!dir) throw new Error("Set CYFAI_PG_DIR to a directory containing node_modules/pg");
   const { Client } = createRequire(join(resolve(dir), "package.json"))("pg");
   const client = new Client({ connectionString: readEnvLocal().SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
   await client.connect();
@@ -36,13 +36,13 @@ const param = (v: unknown) => (v !== null && typeof v === "object" ? JSON.string
 
 // Each call runs under a savepoint, so an SQL error does not abort the surrounding test transaction.
 async function guarded<T>(pg: Pg, run: () => Promise<T>): Promise<T> {
-  await pg.query("savepoint cyfer_call");
+  await pg.query("savepoint cyfai_call");
   try {
     const result = await run();
-    await pg.query("release savepoint cyfer_call");
+    await pg.query("release savepoint cyfai_call");
     return result;
   } catch (e) {
-    await pg.query("rollback to savepoint cyfer_call");
+    await pg.query("rollback to savepoint cyfai_call");
     throw e;
   }
 }

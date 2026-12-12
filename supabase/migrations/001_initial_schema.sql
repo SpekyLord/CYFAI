@@ -1,6 +1,6 @@
--- CYFER: Initial Database Schema Migration
+-- CYFAI: Initial Database Schema Migration
 -- Version: 001
--- Description: Creates all tables for the CYFER platform
+-- Description: Creates all tables for the CYFAI platform
 
 -- Enable UUID extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -118,7 +118,7 @@ CREATE INDEX idx_budget_uploaded_by ON budget_data(uploaded_by);
 -- =====================================================
 -- Comments for documentation
 -- =====================================================
-COMMENT ON TABLE users IS 'Admin accounts for the CYFER platform';
+COMMENT ON TABLE users IS 'Admin accounts for the CYFAI platform';
 COMMENT ON TABLE documents IS 'Government documents with blockchain verification';
 COMMENT ON TABLE blockchain IS 'Custom blockchain for tamper-proof document tracking';
 COMMENT ON TABLE approvals IS 'UCP (Unanimous Consensus Protocol) approval records';

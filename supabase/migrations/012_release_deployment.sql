@@ -1,5 +1,5 @@
--- CYFER for SMEs: 012 release a finished plan's deployment for reuse (operator only, audited)
--- A Paiflow flow keeps accepting deposits, but CYFER reserves one flow per plan so a deposit can always be tied to one
+-- CYFAI for SMEs: 012 release a finished plan's deployment for reuse (operator only, audited)
+-- A Paiflow flow keeps accepting deposits, but CYFAI reserves one flow per plan so a deposit can always be tied to one
 -- plan (D-12). Once a plan has reached `distribution_verified` its evidence is complete (payment, receipt and every envelope
 -- verified against the chain), so its reservation may be closed and the flow offered to the next plan. The old plan keeps its
 -- attempt, hashes and verifications untouched; this function never edits evidence. It appends an audit row.

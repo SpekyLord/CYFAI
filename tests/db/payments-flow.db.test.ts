@@ -1,7 +1,7 @@
 // Level: DB (cyfai-sme-dev). Runs Carlos's REAL route handlers, reconcile pass and event ingestion against the REAL
 // SQL functions (migrations 002-010) through Francis's createFinancialDb. Only Paiflow is faked. Every test runs in a
 // transaction that is ALWAYS rolled back, so nothing is left in the database.
-// Run: CYFER_PG_DIR=<dir with node_modules/pg> npm run test:db
+// Run: CYFAI_PG_DIR=<dir with node_modules/pg> npm run test:db
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash, randomUUID } from "node:crypto";
 import { Account, Keypair, Networks, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
@@ -85,7 +85,7 @@ type Fixture = Awaited<ReturnType<typeof fixture>>;
 // Fake Paiflow: prepare returns a real Testnet envelope from the signer's account.
 function fakePaiflow(f: Fixture, opts: { submit?: () => Promise<unknown>; status?: string; events?: unknown[] } = {}) {
   const tx = new TransactionBuilder(new Account(f.signer.publicKey(), "1"), { fee: "100", networkPassphrase: Networks.TESTNET })
-    .addOperation(Operation.manageData({ name: "cyfer", value: "flow" }))
+    .addOperation(Operation.manageData({ name: "cyfai", value: "flow" }))
     .setTimeout(180)
     .build();
   const xdr = tx.toXDR();
@@ -217,7 +217,7 @@ describe("payments against the real SQL", () => {
     const params = { orgId: f.orgId, planId: f.planId };
     const prepared = await run(() => preparePaymentHandler(d, post({}), params));
     const other = new TransactionBuilder(new Account(f.signer.publicKey(), "1"), { fee: "100", networkPassphrase: Networks.TESTNET })
-      .addOperation(Operation.manageData({ name: "cyfer", value: "changed" }))
+      .addOperation(Operation.manageData({ name: "cyfai", value: "changed" }))
       .setTimeout(180)
       .build();
     other.sign(f.signer);

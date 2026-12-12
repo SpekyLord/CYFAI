@@ -4,7 +4,7 @@ Everything below was run on **Stellar Testnet** on 25 Oct 2026. Say "Testnet" ea
 
 ## Before you start (2 minutes)
 - App running: `source ~/tools/use-node22.sh`, then `npm run dev` (http://localhost:3000). Do not use `npm run build` while it runs.
-- Two tabs signed in: **owner** (`owner@cyfer-demo.test`) and, if you want to show approvals, **approver1**. Passwords are in `.env.local` as `DEMO_*_PASSWORD` (never show that file).
+- Two tabs signed in: **owner** (`owner@cyfai-demo.test`) and, if you want to show approvals, **approver1**. Passwords are in `.env.local` as `DEMO_*_PASSWORD` (never show that file).
 - Freighter on **Test Net**, **Customer** wallet selected (only needed if someone asks to see signing).
 - Open in advance: the plan page `http://localhost:3000/plans/791d24d4-4eb9-4c70-837e-105669671577`, and the Stellar Expert page for the payment: `https://stellar.expert/explorer/testnet/tx/46bf63cdfc88275a156aa13ba8cc9913db9c646d7f6b2bf2b4ddbefeea8c848b`.
 - **Fallback if Wi-Fi or the app fails:** screenshots of the plan page (Distribution verified, 3 of 3) and of the Stellar Expert page. Say plainly that these are screenshots of the recorded run.

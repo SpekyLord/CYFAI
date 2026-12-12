@@ -54,11 +54,11 @@ Both need `.env.local` for the dedicated test project. Neither sends a Testnet t
 - **DB (rolled back):** `npm run test:db` runs Carlos's real handlers, reconcile pass and event ingestion against the real SQL functions, with only Paiflow faked. Every test runs in a transaction that is rolled back, so nothing is left behind. It needs `SUPABASE_DB_URL` and the `pg` package in a separate folder (it is not a project dependency):
 
   ```bash
-  npm install --prefix ../cyfer-pg pg@8
+  npm install --prefix ../cyfai-pg pg@8
   ```
 
   ```bash
-  CYFER_PG_DIR=../cyfer-pg npm run test:db
+  CYFAI_PG_DIR=../cyfai-pg npm run test:db
   ```
 
 - **Local live:** start `npm run dev`, then run `node tests/live/payments-smoke.live.mjs http://localhost:3000`. It signs in as the F-18 demo accounts (passwords from `.env.local`) and probes every Carlos route. It refuses any host other than localhost. Without `PAIFLOW_API_TOKEN` nothing can reach Paiflow, and a registration attempt is refused with 503 before anything is written.

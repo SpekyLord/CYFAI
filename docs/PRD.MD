@@ -15,7 +15,6 @@ CYFAI for SMEs is the original CYFAI (tamper-proof records, unanimous multi-appr
 | Status | **Draft for team review.** Product direction is approved; technical design is proposed and is not yet implemented. |
 | Event | Paiflow × Web3 Iloilo hackathon, 25 October 2026, Stellar Testnet |
 | Repository | `SpekyLord/Paiflow-hackathon-entry`, branch `main` |
-| Replaces | The government-first "CYFAI: Governance Edition" PRD. A copy of that document, unchanged apart from a superseded banner, is kept at `docs/archive/PRD.governance-original.2026-10-25.MD` for history only. |
 
 ### A.1 Supersession notice
 
@@ -29,7 +28,6 @@ When sources disagree, the higher source wins:
 2. **Event rules**: the Paiflow × Web3 Iloilo Event Primer (updated 23 Oct 2026). These cover pitch format, testnet-only use and credential handling.
 3. **Product decision**: the team brief "CYFAI for SMEs: Escrow, Budget Tracking and Verified Payouts" (25 Oct 2026, revised edition with the Must / Should / Nice tiers). It sets audience, scope and priorities.
 4. **Verified current repository state**: source, schema and policies, cited by `path:line`.
-5. **Historical repository documents**: the old PRD, `docs/PHASETASK.MD`, `TESTING.md`, `UPDATE.md`, `README.md` and the files in `docs/`. These are context only. Their checkboxes and reported test results are **not** fresh verification.
 
 Sources consulted for this revision: all of the above, plus the Windows Setup Guide (23 Oct 2026), the starter's `docs/staging-verification-2026-10-12.json` and Supabase RLS/Storage documentation. **Not available:** the Paiflow SDK README, the SDK method reference, the HTTP API README and OpenAPI were not fetched; `@paiflow/sdk` is not installed locally. Statements about SDK method shapes therefore rely on `llms.md` and the Paiflow Guide. The Supabase MCP connection failed, so the live database was **not** inspected.
 
@@ -250,7 +248,7 @@ All facts below were read from source on 2026-10-25. Nothing was built, run or t
 | Scripts | `dev`, `build`, `start`, `lint`. There is **no `test` script**. | `package.json:5-10` |
 | Paiflow / Stellar | **No** Paiflow SDK, Freighter API or Stellar SDK dependency | `package.json:11-20` |
 | Auth | Bearer Supabase access token checked with `auth.getUser()`, then role `admin`/`super_admin` read from `users` with the service role | `src/lib/auth.ts:12-64` |
-| Token storage | Access token kept in `localStorage` (`cyfer_token`) | `src/app/(admin)/login/page.tsx:39-40` |
+| Token storage | Access token kept in `localStorage` (`cyfai_token`) | `src/app/(admin)/login/page.tsx:39-40` |
 | Admin guard | Client-side redirect when the token is missing | `src/app/(admin)/admin/layout.tsx:12-18` |
 | DB clients | Browser client uses the anon key; server client uses the service role (bypasses RLS) | `src/lib/supabase.ts:6`, `src/lib/supabase.ts:18` |
 | Hashing | SHA-256 over file bytes or strings using Web Crypto | `src/lib/hash.ts:8`, `:19`, `:42` |
@@ -267,7 +265,6 @@ All facts below were read from source on 2026-10-25. Nothing was built, run or t
 | Verify | Public, no size limit; matches by `file_hash` regardless of status; writes an audit row on every call; non-match text says "may have been tampered" | `src/app/api/verify/route.ts:13-35`, `:63-68`, `:72-84` |
 | Search | User input interpolated into a PostgREST `.or()` filter | `src/app/api/documents/route.ts:46` |
 | Schema | Six tables. `approvals.document_id NOT NULL`. No `budget_id`. `budget_data` has no `status`; amounts are `DECIMAL(15,2)`. | `supabase/migrations/001_initial_schema.sql:66-75`, `:104-112` |
-| RLS | `budget_data` readable by anyone and writable by **any** authenticated user; users, approvals and all documents readable by any authenticated user | `supabase/policies/001_rls_policies.sql:18-20`, `:44-51`, `:81-83`, `:118-125` |
 | Types | `BudgetData.allocated_amount: number`; `Transaction.tx_hash` | `src/lib/types.ts:86-107` |
 | Scripts | `test-supabase.ts` **writes** a ledger block and may call the Anthropic API | `test-supabase.ts:145-154`, `:190-191` |
 
@@ -308,7 +305,6 @@ Treat these as **unverified**:
 - "Build verified … 29 routes"
 - "All tests passing (`test-supabase.ts`)"
 - "Tests passed" in `TESTING.md`
-- "Supabase … live and all tests passing" in `docs/SUPABASE_SETUP.md`
 - the "3 independent nodes" consensus claims in `README.md`
 
 None was re-run for this PRD, and none relates to SME features. No SME feature exists yet.
@@ -970,7 +966,6 @@ Proposed fix: a Postgres function that locks the chain tail (`pg_advisory_xact_l
 3. Drop or stop using the `budget_data` "Admins can manage" `FOR ALL authenticated` policy for any SME data.
 4. All financial tables: RLS on; no anon access; writes only via server or RPC.
 5. Data backfill: none. The SME features start empty.
-6. Never run seeds (`supabase/seeds/*`, `scripts/seed-demo-data.js`) or `test-supabase.ts` against a shared database without explicit approval.
 
 ### I.14 Endpoint contracts [PROPOSED]
 
@@ -1063,7 +1058,6 @@ Shared rules for every screen:
    - The inherited `documents` bucket uses public URLs (`src/app/api/documents/route.ts:149-151`) and must not be used for deliverables.
 7. **RLS and tenant isolation.**
    - New tables are scoped by participant or org membership.
-   - The inherited policies that allow any authenticated user to write `budget_data` (`supabase/policies/001_rls_policies.sql:123-125`) or read all users and approvals (`:18-20`, `:81-83`) are **gaps** and must not cover SME data.
 8. **Public data.**
    - Receipts may show: deal or plan title (opt-in), template, terms hash or plan hash, envelope labels and shares, deliverable hash, deadline, deposit / payout / release / refund Stellar hashes, verification states, timestamps.
    - Receipts never show: emails, credentials, signed or prepared XDR, private files, internal user IDs, request IDs.
@@ -1170,7 +1164,6 @@ Shared rules for every screen:
 | Documents portal, `/api/documents`, `/api/summarize`, `src/lib/ai.ts` | Remove from SME navigation (not in brief scope). Keep code until the team decides; remove the public AI cost path if unused. |
 | `src/lib/nodes.ts` multi-node replicas, `/blockchain` explorer "consensus" claims | Do not present as SME features. Remove or relabel as an application ledger viewer. |
 | `prototype/` static mockups | Historical design reference only |
-| `supabase/seeds/*`, `scripts/seed-demo-data.js`, `test-supabase.ts` | Do not run against shared DB without approval; government demo data is irrelevant |
 | Government copy ("Where your taxes went", SDG 16, LGU roles) | Replace in SME screens |
 
 ---

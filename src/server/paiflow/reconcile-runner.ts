@@ -5,7 +5,7 @@ import { isPaiflowConfigured } from "@/server/paiflow/config";
 import { reconcilePlan } from "@/server/paiflow/reconcile";
 
 // C-12 / B-06 choice (a): a lease-guarded interval on the demo server process,
-// started from src/instrumentation.ts when CYFER_RECONCILER=1. With no browser
+// started from src/instrumentation.ts when CYFAI_RECONCILER=1. With no browser
 // open, paid plans still move toward verified evidence.
 // Caveats: per process only (each process runs its own timer, and the DB
 // leases stop two of them working on one plan); it stops when the process
@@ -32,14 +32,14 @@ export async function runReconcileSweep(deps: PaymentDeps, holder: string) {
   return { plans: scopes.length, ran };
 }
 
-type WorkerGlobal = typeof globalThis & { __cyferReconciler?: ReturnType<typeof setInterval> };
+type WorkerGlobal = typeof globalThis & { __cyfaiReconciler?: ReturnType<typeof setInterval> };
 
 export function startReconcileWorker(): boolean {
   const g = globalThis as WorkerGlobal;
-  if (g.__cyferReconciler || !isPaiflowConfigured()) return false; // once per process; needs Paiflow
+  if (g.__cyfaiReconciler || !isPaiflowConfigured()) return false; // once per process; needs Paiflow
   const holder = `worker:${process.pid}:${randomUUID()}`;
   let running = false;
-  g.__cyferReconciler = setInterval(async () => {
+  g.__cyfaiReconciler = setInterval(async () => {
     if (running) return; // never overlap sweeps
     running = true;
     try {
@@ -50,7 +50,7 @@ export function startReconcileWorker(): boolean {
       running = false;
     }
   }, SWEEP_INTERVAL_MS);
-  g.__cyferReconciler.unref?.();
+  g.__cyfaiReconciler.unref?.();
   console.info("[reconcile] background worker started");
   return true;
 }

@@ -133,7 +133,7 @@ The token is a server secret. It goes **directly** to the backend credential cus
   - **(a)** Carlos signs in to Paiflow on his own machine and creates the token himself. This is preferred: the secret never moves.
   - **(b)** You create it while Carlos is at the keyboard and pastes it straight into his server `.env.local` as `PAIFLOW_API_TOKEN`.
 - [ ] In Paiflow, open **Developer API → Create developer token**:
-  - label `cyfer-demo-server`
+  - label `cyfai-demo-server`
   - expiry: shortly after the event
   - permission **Read and operate**
   - select the confirmed deployments (R1, and R2/D1 once they exist)
@@ -244,7 +244,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
 
 **Working mode:**
 
-- Start against fixtures by setting `NEXT_PUBLIC_CYFER_FIXTURES=1` in your own `.env.local`.
+- Start against fixtures by setting `NEXT_PUBLIC_CYFAI_FIXTURES=1` in your own `.env.local`.
 - Show a persistent "FIXTURE DATA — not Testnet" banner whenever `getControllerMode() === 'fixture'`.
 - Switch to live mode in S-19.
 
@@ -382,7 +382,7 @@ Start this **only after the MVP gate G5 passes**. It never blocks the MVP or the
 - **Owner:** Shanti.
 - **Prerequisites:** G3, HO-10, HO-11; S-10…S-18, S-20 and S-21 built.
 - **Pass criteria:**
-  - [ ] `NEXT_PUBLIC_CYFER_FIXTURES` unset; `npm run build` and `npm run lint` pass.
+  - [ ] `NEXT_PUBLIC_CYFAI_FIXTURES` unset; `npm run build` and `npm run lint` pass.
   - [ ] Carlos's bundle check finds no `[FIXTURE]` marker in the production build (C-17).
   - [ ] With a real signed-in owner on Split R1:
     - the plan page loads from `GET …/budget-plans/:planId`

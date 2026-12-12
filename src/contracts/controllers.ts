@@ -109,5 +109,5 @@ export interface ControllerHooks {
   useOperatorConsole(): UseOperatorConsole;
 }
 
-/** Fixture mode only when NEXT_PUBLIC_CYFER_FIXTURES === '1' AND NODE_ENV !== 'production'. */
+/** Fixture mode only when NEXT_PUBLIC_CYFAI_FIXTURES === '1' AND NODE_ENV !== 'production'. */
 export type ControllerMode = 'live' | 'fixture';

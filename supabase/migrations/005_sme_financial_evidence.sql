@@ -1,4 +1,4 @@
--- CYFER for SMEs: 005 financial evidence tables (consumed by Carlos through src/server/db/financial.ts)
+-- CYFAI for SMEs: 005 financial evidence tables (consumed by Carlos through src/server/db/financial.ts)
 -- DRAFT (F-07). NOT APPLIED. COLUMN SET IS PROVISIONAL until HO-04 (Carlos's recorded event payload shapes, B-04):
 -- paiflow_events.data stays generic jsonb and payout_verifications.checks stays jsonb so nothing here depends on a
 -- guessed Split payout payload.

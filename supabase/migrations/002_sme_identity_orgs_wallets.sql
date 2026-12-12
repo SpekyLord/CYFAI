@@ -1,4 +1,4 @@
--- CYFER for SMEs: 002 identity, organisations, wallet bindings
+-- CYFAI for SMEs: 002 identity, organisations, wallet bindings
 -- DRAFT (F-05). NOT APPLIED. Applying needs explicit team authorisation (F-19).
 -- Only creates new objects; inherited tables are untouched. Roles come from these tables, never user_metadata.
 -- All RPCs return jsonb: {"ok":true,"value":...} or {"ok":false,"code":"<ErrorCode>"} (maps to DbResult).

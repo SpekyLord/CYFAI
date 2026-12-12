@@ -1,4 +1,4 @@
--- CYFER for SMEs: 006 SME documents (tamper-check records) and the private storage bucket
+-- CYFAI for SMEs: 006 SME documents (tamper-check records) and the private storage bucket
 -- DRAFT (F-08c). NOT APPLIED. Writes are server-only. The bucket has NO object policies: the server uses the
 -- service role and short-lived signed URLs. Storage keys look like orgs/{orgId}/docs/{uuid} (no user filename).
 

@@ -15,10 +15,10 @@ const key = env.SUPABASE_SERVICE_ROLE_KEY;
 if (!/^https:\/\/ycptnrpuljnuomxqrsqn\.supabase\.co\/?$/.test(url)) { console.error('Refusing: not the dedicated project cyfai-sme-dev.'); process.exit(1); }
 
 const ACCOUNTS = [
-  { key: 'owner', email: 'owner@cyfer-demo.test', name: 'Demo Owner', pw: env.DEMO_OWNER_PASSWORD, org: 'owner', operator: false },
-  { key: 'approver1', email: 'approver1@cyfer-demo.test', name: 'Demo Approver 1', pw: env.DEMO_APPROVER1_PASSWORD, org: 'approver', operator: false },
-  { key: 'approver2', email: 'approver2@cyfer-demo.test', name: 'Demo Approver 2', pw: env.DEMO_APPROVER2_PASSWORD, org: 'approver', operator: false },
-  { key: 'operator', email: 'operator@cyfer-demo.test', name: 'Demo Operator', pw: env.DEMO_OPERATOR_PASSWORD, org: null, operator: true },
+  { key: 'owner', email: 'owner@cyfai-demo.test', name: 'Demo Owner', pw: env.DEMO_OWNER_PASSWORD, org: 'owner', operator: false },
+  { key: 'approver1', email: 'approver1@cyfai-demo.test', name: 'Demo Approver 1', pw: env.DEMO_APPROVER1_PASSWORD, org: 'approver', operator: false },
+  { key: 'approver2', email: 'approver2@cyfai-demo.test', name: 'Demo Approver 2', pw: env.DEMO_APPROVER2_PASSWORD, org: 'approver', operator: false },
+  { key: 'operator', email: 'operator@cyfai-demo.test', name: 'Demo Operator', pw: env.DEMO_OPERATOR_PASSWORD, org: null, operator: true },
 ];
 const pws = ACCOUNTS.map((a) => a.pw);
 if (pws.some((p) => !p || p.length < 12)) { console.error('Each DEMO_*_PASSWORD must be set and at least 12 characters.'); process.exit(1); }

@@ -1,4 +1,4 @@
--- CYFER for SMEs: 011 create_budget_plan: clear refusal for the loser of a deployment race
+-- CYFAI for SMEs: 011 create_budget_plan: clear refusal for the loser of a deployment race
 -- Found by tests/db/concurrency-guards.db.mjs: with two plans racing for one deployment, the safe outcome already held
 -- (one winner, one active reservation) but the loser got the misleading code VALIDATION. CREATE OR REPLACE keeps the grants.
 

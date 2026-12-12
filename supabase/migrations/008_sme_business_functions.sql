@@ -1,4 +1,4 @@
--- CYFER for SMEs: 008 business RPCs (F-10): create_budget_plan, create_plan_version, decide_budget_plan, record_org_document
+-- CYFAI for SMEs: 008 business RPCs (F-10): create_budget_plan, create_plan_version, decide_budget_plan, record_org_document
 -- DRAFT. NOT APPLIED. The financial persistence RPCs (F-11, §3.6) are a separate file written after HO-04.
 -- Every function locks the plan/org row, validates, changes state and calls append_evidence() in ONE transaction.
 -- Results are jsonb: {"ok":true,"value":...} | {"ok":false,"code":"<ErrorCode>"}.

@@ -13,7 +13,7 @@ import type { ApprovePlanRequest, DocumentDownloadResponse, RejectPlanRequest, S
 import { apiRequest } from '@/client/http';
 import * as business from '@/client/api/business';
 
-const FIXTURE = process.env.NEXT_PUBLIC_CYFER_FIXTURES === '1' && process.env.NODE_ENV !== 'production';
+const FIXTURE = process.env.NEXT_PUBLIC_CYFAI_FIXTURES === '1' && process.env.NODE_ENV !== 'production';
 const orgPath = (orgId: string) => `/api/orgs/${encodeURIComponent(orgId)}`;
 
 export async function signIn(input: SignInRequest): Promise<SessionDTO> {

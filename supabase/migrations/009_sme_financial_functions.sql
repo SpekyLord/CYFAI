@@ -1,4 +1,4 @@
--- CYFER for SMEs: 009 financial persistence RPCs (F-11, FRANCIS-PHASETASK §3.6, MVP part)
+-- CYFAI for SMEs: 009 financial persistence RPCs (F-11, FRANCIS-PHASETASK §3.6, MVP part)
 -- DRAFT. NOT APPLIED. Syntax and behaviour unverified until applied to the dedicated project (F-19, needs authorisation).
 -- Wrapped one-to-one by src/server/db/financial.ts. All functions: SECURITY DEFINER, search_path '', executable by
 -- service_role only. Results are jsonb: {"ok":true,"value":...} | {"ok":false,"code":"<ErrorCode>"}.

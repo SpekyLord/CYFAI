@@ -22,7 +22,7 @@ const ORDER = [
   'migrations/009_sme_financial_functions.sql',
   'apply/99_verify_readonly.sql',
 ];
-const state = join(tmpdir(), 'cyfer-apply-progress.txt');
+const state = join(tmpdir(), 'cyfai-apply-progress.txt');
 const arg = process.argv[2];
 if (arg === '--reset') { if (existsSync(state)) rmSync(state); console.log('Progress reset.'); process.exit(0); }
 

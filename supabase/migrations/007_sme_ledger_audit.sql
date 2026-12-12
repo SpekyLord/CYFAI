@@ -1,7 +1,7 @@
--- CYFER for SMEs: 007 ledger and audit concurrency fix + append_evidence()
+-- CYFAI for SMEs: 007 ledger and audit concurrency fix + append_evidence()
 -- DRAFT (F-09). NOT APPLIED. Additive only: inherited rows are untouched.
--- The `blockchain` table is a CYFER application hash chain in a database the team controls. It is NOT Stellar and
--- NOT public anchoring. `transactions.tx_hash` is a "CYFER audit hash", never a Stellar transaction hash.
+-- The `blockchain` table is a CYFAI application hash chain in a database the team controls. It is NOT Stellar and
+-- NOT public anchoring. `transactions.tx_hash` is a "CYFAI audit hash", never a Stellar transaction hash.
 --
 -- Inherited blocks were hashed in JS (Date.now() style input that was not stored). SME blocks store the exact
 -- hash input string in blockchain.hash_input, so sha256(hash_input) = hash is recomputable. The SME chain validator
@@ -61,7 +61,7 @@ declare
   v_audit_input  jsonb;
   v_audit_hash   text;
 begin
-  perform pg_advisory_xact_lock(hashtext('cyfer_chain_tail'));
+  perform pg_advisory_xact_lock(hashtext('cyfai_chain_tail'));
 
   -- ledger block
   select * into v_prev_block from public.blockchain order by id desc limit 1;

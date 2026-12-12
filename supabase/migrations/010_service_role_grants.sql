@@ -1,4 +1,4 @@
--- CYFER for SMEs: 010 explicit grants for service_role
+-- CYFAI for SMEs: 010 explicit grants for service_role
 -- On a project created with "Automatically expose new tables" OFF, new tables get no default privileges, so the server's
 -- service_role client was denied direct table reads (guards, session loading, attempt reads) and provisioning writes.
 -- Least privilege: read everywhere; write only where server code or provisioning writes a table directly.

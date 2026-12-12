@@ -24,7 +24,7 @@ function bytesToBase64(bytes: Uint8Array) {
 }
 
 export function FreighterSpike() {
-  const [email, setEmail] = useState("owner@cyfer-demo.test");
+  const [email, setEmail] = useState("owner@cyfai-demo.test");
   const [password, setPassword] = useState("");
   const [steps, setSteps] = useState<Step[]>([]);
   const [busy, setBusy] = useState(false);

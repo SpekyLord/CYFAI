@@ -27,7 +27,7 @@ function setup() {
 
 afterEach(() => {
   vi.unstubAllEnvs();
-  delete (globalThis as { __cyferReconciler?: unknown }).__cyferReconciler;
+  delete (globalThis as { __cyfaiReconciler?: unknown }).__cyfaiReconciler;
 });
 
 describe("runReconcileSweep", () => {
@@ -66,6 +66,6 @@ describe("startReconcileWorker", () => {
     vi.stubEnv("PAIFLOW_API_TOKEN", `pfd_${"a".repeat(64)}`);
     expect(startReconcileWorker()).toBe(true);
     expect(startReconcileWorker()).toBe(false);
-    clearInterval((globalThis as { __cyferReconciler?: ReturnType<typeof setInterval> }).__cyferReconciler);
+    clearInterval((globalThis as { __cyfaiReconciler?: ReturnType<typeof setInterval> }).__cyfaiReconciler);
   });
 });

@@ -141,12 +141,12 @@ describe("operator fixtures", () => {
 describe("controller mode", () => {
   it("is fixture only with the flag outside production", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("NEXT_PUBLIC_CYFER_FIXTURES", "1");
+    vi.stubEnv("NEXT_PUBLIC_CYFAI_FIXTURES", "1");
     expect(getControllerMode()).toBe("fixture");
     vi.stubEnv("NODE_ENV", "production");
     expect(getControllerMode()).toBe("live");
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("NEXT_PUBLIC_CYFER_FIXTURES", "");
+    vi.stubEnv("NEXT_PUBLIC_CYFAI_FIXTURES", "");
     expect(getControllerMode()).toBe("live");
   });
 });

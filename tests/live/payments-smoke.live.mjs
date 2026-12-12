@@ -55,7 +55,7 @@ for (const [name, path, body] of MUTATIONS)
   check(`401 without session: ${name}`, (await call('POST', path(org, plan), { body })).status === 401);
 
 // 2. Owner.
-const owner = await signIn('owner@cyfer-demo.test', env.DEMO_OWNER_PASSWORD);
+const owner = await signIn('owner@cyfai-demo.test', env.DEMO_OWNER_PASSWORD);
 check('owner signs in', owner.res.status === 200 && owner.cookie.length > 0, `status ${owner.res.status}`);
 const me = await call('GET', '/api/auth/me', { cookie: owner.cookie });
 const ownerOrg = me.json?.data?.orgs?.[0]?.orgId;
@@ -86,7 +86,7 @@ const otherOrg = await call('POST', `${planPath(randomUUID(), plan)}/pay/prepare
 check('another organisation is refused', [403, 404].includes(otherOrg.status), String(otherOrg.status));
 
 // 3. Operator.
-const operator = await signIn('operator@cyfer-demo.test', env.DEMO_OPERATOR_PASSWORD);
+const operator = await signIn('operator@cyfai-demo.test', env.DEMO_OPERATOR_PASSWORD);
 check('operator signs in', operator.res.status === 200, `status ${operator.res.status}`);
 const deployments = await call('GET', '/api/operator/deployments', { cookie: operator.cookie });
 check('operator lists deployments', deployments.status === 200 && Array.isArray(deployments.json?.data));

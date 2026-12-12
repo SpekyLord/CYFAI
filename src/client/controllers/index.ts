@@ -15,7 +15,7 @@ import * as mock from "./mock/hooks";
 // written inline (not via getControllerMode) so production builds can drop
 // the fixture branch.
 const hooks: ControllerHooks =
-  process.env.NEXT_PUBLIC_CYFER_FIXTURES === "1" && process.env.NODE_ENV !== "production"
+  process.env.NEXT_PUBLIC_CYFAI_FIXTURES === "1" && process.env.NODE_ENV !== "production"
     ? mock
     : live;
 
@@ -45,7 +45,7 @@ export function useBudgetVsActual(orgId: string, planId: string, opts?: { auto?:
 export function useMoneyMovements(orgId: string): UseMoneyMovements {
   const [store] = useState(() =>
     createMovementsStore(
-      process.env.NEXT_PUBLIC_CYFER_FIXTURES === "1" && process.env.NODE_ENV !== "production"
+      process.env.NEXT_PUBLIC_CYFAI_FIXTURES === "1" && process.env.NODE_ENV !== "production"
         ? async () => moneyMovementsFixture()
         : (before) => listMoneyMovements(orgId, { before }),
       toSafeError,
