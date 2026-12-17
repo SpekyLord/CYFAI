@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ApiClientError } from '@/client/http';
+import { apiRequest, ApiClientError } from '@/client/http';
 import * as data from '@/components/sme/data';
 import { ErrorNotice, FixtureBanner, TestnetChip, btnPrimary, inputCls, labelCls } from '@/components/sme/evidence';
 
@@ -22,6 +22,9 @@ function message(e: unknown): string {
 
 export default function SignInPage() {
   const router = useRouter();
+  const [creating, setCreating] = useState(false);
+  const [name, setName] = useState('');
+  const [notice, setNotice] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -32,10 +35,19 @@ export default function SignInPage() {
     setBusy(true);
     setError(null);
     try {
-      await data.signIn({ email, password });
-      router.replace('/plans');
+      if (creating) {
+        const result = await apiRequest<{ signedIn: boolean }>('/api/auth/sign-up', { body: { name, email, password } });
+        if (!result.signedIn) {
+          setNotice('Check your email to confirm your account, then sign in.');
+          setCreating(false); setBusy(false); return;
+        }
+        router.replace('/organisation');
+      } else {
+        await data.signIn({ email, password });
+        router.replace('/plans');
+      }
     } catch (e) {
-      setError(message(e));
+      setError(creating && e instanceof ApiClientError ? e.safe.message : message(e));
       setBusy(false);
     }
   }
@@ -48,20 +60,23 @@ export default function SignInPage() {
           <Image src="/cyfai-logo.png" alt="CYFAI" width={128} height={128} priority className="h-24 w-28 object-contain" />
           <TestnetChip />
         </div>
-        <h1 className="font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30]">Sign in</h1>
-        <p className="mt-2 text-sm leading-6 text-[#5f7167]">Use the account your organisation gave you. Testnet — simulation, no real money.</p>
+        <h1 className="font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30]">{creating ? 'Create your account' : 'Sign in'}</h1>
+        <p className="mt-2 text-sm leading-6 text-[#5f7167]">{creating ? 'Create a workspace or join your team with an invitation code.' : 'Sign in to your business workspace.'}</p>
+        {notice && <p role="status" className="mt-3 text-sm text-[#174b3d]">{notice}</p>}
         <form onSubmit={submit} className="mt-6 space-y-5 rounded-xl border border-[#e2e9e2] bg-white p-6">
+          {creating && <div><label htmlFor="name" className={labelCls}>Full name</label><input id="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={`${inputCls} mt-2`} /></div>}
           <div>
             <label htmlFor="email" className={labelCls}>Email</label>
             <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} mt-2`} />
           </div>
           <div>
             <label htmlFor="password" className={labelCls}>Password</label>
-            <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputCls} mt-2`} />
+            <input id="password" type="password" autoComplete={creating ? "new-password" : "current-password"} minLength={creating ? 12 : undefined} required value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputCls} mt-2`} />
           </div>
           <div aria-live="polite">{error && <ErrorNotice message={error} />}</div>
-          <button type="submit" disabled={busy} className={`${btnPrimary} w-full`}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <button type="submit" disabled={busy} className={`${btnPrimary} w-full`}>{busy ? 'Please wait…' : creating ? 'Create account' : 'Sign in'}</button>
         </form>
+        <button type="button" className="mt-4 text-sm font-semibold text-[#174b3d] underline" disabled={busy} onClick={() => { setCreating(!creating); setError(null); setNotice(''); }}>{creating ? 'Already have an account? Sign in' : 'New to CYFAI? Create an account'}</button>
       </main>
     </div>
   );

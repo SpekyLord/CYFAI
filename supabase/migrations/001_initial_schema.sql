@@ -124,3 +124,13 @@ COMMENT ON TABLE blockchain IS 'Custom blockchain for tamper-proof document trac
 COMMENT ON TABLE approvals IS 'UCP (Unanimous Consensus Protocol) approval records';
 COMMENT ON TABLE transactions IS 'Audit trail of all platform actions';
 COMMENT ON TABLE budget_data IS 'Municipality budget data for transparency dashboard';
+
+-- Lock application tables before exposing the initial schema.
+alter table public.users        enable row level security;
+alter table public.documents    enable row level security;
+alter table public.blockchain   enable row level security;
+alter table public.approvals    enable row level security;
+alter table public.transactions enable row level security;
+alter table public.budget_data  enable row level security;
+revoke all on public.users, public.documents, public.blockchain, public.approvals,
+              public.transactions, public.budget_data from anon, authenticated;

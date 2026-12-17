@@ -16,7 +16,7 @@ export async function GET(_request: Request, ctx: Ctx) {
     const { orgId } = await ctx.params;
     const me = await requireOrgRole(orgId, ['owner', 'approver', 'member']);
     limit('request', me.userId);
-    return listPlanSummaries(getServiceClient(), me.orgId);
+    return listPlanSummaries(getServiceClient(), me.orgId, me.userId);
   });
 }
 

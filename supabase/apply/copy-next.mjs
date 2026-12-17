@@ -19,7 +19,8 @@ const ORDER = [
   'migrations/006_sme_documents.sql',
   'migrations/007_sme_ledger_audit.sql',
   'migrations/008_sme_business_functions.sql',
-  'migrations/009_sme_financial_functions.sql',
+  'migrations/009_sme_financial_functions.sql', 'migrations/010_service_role_grants.sql',
+  'migrations/011_fix_create_plan_race.sql', 'migrations/012_release_deployment.sql', 'migrations/20261217140715_restrict_service_role_writes.sql', 'migrations/20261217141813_organisation_onboarding.sql', 'migrations/20261217142243_guarded_plan_revision.sql', 'migrations/20261217142509_scope_payment_deployments.sql', 'migrations/20261217142749_enforce_scoped_plan_creation.sql', 'migrations/20261217154908_cancel_expired_unsigned_plan.sql',
   'apply/99_verify_readonly.sql',
 ];
 const state = join(tmpdir(), 'cyfai-apply-progress.txt');

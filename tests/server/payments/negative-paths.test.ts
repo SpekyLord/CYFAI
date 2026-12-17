@@ -130,7 +130,7 @@ describe("the Paiflow token never leaves the server", () => {
     const responses = [];
     for (const [, handler, body] of MUTATIONS) {
       const recipients = [0, 1, 2].map((i) => ({ position: i, address: `G${"ABC"[i].repeat(54)}2`, bps: [5000, 3000, 2000][i], label: null }));
-      const payload = handler === registerDeploymentHandler ? { deploymentId: PLAN, template: "budget_split", splitRecipients: recipients } : body;
+      const payload = handler === registerDeploymentHandler ? { orgId: PLAN, deploymentId: PLAN, template: "budget_split", splitRecipients: recipients } : body;
       responses.push(await respond(() => handler(h.deps, jsonRequest("/x", payload))).then((r) => r.text()));
     }
     for (const [, handler] of READS) responses.push(await respond(() => handler(h.deps, jsonRequest("/x", {}))).then((r) => r.text()));

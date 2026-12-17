@@ -16,7 +16,7 @@ const modules = import.meta.glob('/src/app/api/**/route.ts') as Record<string, (
 const rel = (path: string) => path.replace('/src/app/api/', '').replace('/route.ts', '');
 
 // Public on purpose.
-const PUBLIC_BY_DESIGN = ['auth/sign-in', 'auth/sign-out'];
+const PUBLIC_BY_DESIGN = ['auth/sign-in', 'auth/sign-out', 'auth/sign-up'];
 
 // Routes that must answer 401 without a session.
 const MUST_BE_401 = [/^orgs(\/|$)/, /^operator\//, /^wallet\//, /^auth\/me$/, /^integration\/status$/, /^deals(\/|$)/, /^receipts(\/|$)/];

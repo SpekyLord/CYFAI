@@ -23,8 +23,8 @@ export const listPlans = (orgId: string) => apiRequest<BudgetPlanSummaryDTO[]>(`
 export const createPlan = (orgId: string, input: CreatePlanInput) =>
   apiRequest<BudgetPlanDetailDTO>(`${org(orgId)}/budget-plans`, { method: 'POST', body: input });
 export const getPlan = (orgId: string, planId: string) => apiRequest<BudgetPlanDetailDTO>(plan(orgId, planId));
-export const createPlanVersion = (orgId: string, planId: string, input: CreatePlanInput) =>
-  apiRequest<BudgetPlanDetailDTO>(`${plan(orgId, planId)}/versions`, { method: 'POST', body: input });
+export const createPlanVersion = (orgId: string, planId: string, input: CreatePlanInput, expectedVersionId: string) =>
+  apiRequest<BudgetPlanDetailDTO>(`${plan(orgId, planId)}/versions`, { method: 'POST', body: { ...input, expectedVersionId } });
 export const approvePlan = (orgId: string, planId: string, input: ApprovePlanRequest) =>
   apiRequest<BudgetPlanDetailDTO>(`${plan(orgId, planId)}/approve`, { method: 'POST', body: input });
 export const rejectPlan = (orgId: string, planId: string, input: RejectPlanRequest) =>

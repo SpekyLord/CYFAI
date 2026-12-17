@@ -64,3 +64,12 @@ export async function loadSession(userId: string): Promise<SessionDTO | null> {
     })),
   };
 }
+
+/** A verified Auth user can acquire a normal profile without any privileged role. */
+export async function ensureProfile(userId: string, displayName: string): Promise<void> {
+  const name = displayName.trim().slice(0, 120) || 'New member';
+  const { error } = await getServiceClient().from('profiles').upsert(
+    { user_id: userId, display_name: name }, { onConflict: 'user_id', ignoreDuplicates: true },
+  );
+  if (error) throw new Error('Profile setup failed');
+}

@@ -65,6 +65,9 @@
   --s-10: 72px;
   --s-11: 96px;
 
+  --font-ui: "Inter Tight Variable";
+  --font-display: "Newsreader Variable";
+  --font-code: "JetBrains Mono Variable";
   --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display), Georgia, serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;

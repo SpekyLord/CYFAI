@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 const { Client } = createRequire(join(resolve(process.argv[2]), 'package.json'))('pg');
 const env = Object.fromEntries(readFileSync(join(import.meta.dirname, '..', '..', '.env.local'), 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
-const connect = async () => { const c = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } }); await c.connect(); return c; };
+const connect = async () => { const c = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: ['127.0.0.1', 'localhost'].includes(new URL(env.SUPABASE_DB_URL).hostname) ? false : { rejectUnauthorized: false } }); await c.connect(); return c; };
 
 const addr = (c, n = 0) => `G${c.repeat(52)}${String.fromCharCode(65 + (n % 26))}${String.fromCharCode(66 + Math.floor(n / 26) % 25)}2`;
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex');

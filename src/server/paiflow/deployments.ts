@@ -42,11 +42,12 @@ export async function registerDeploymentHandler(deps: PaymentDeps, request: Requ
   const deploymentId = typeof body.deploymentId === "string" && UUID.test(body.deploymentId) ? body.deploymentId : fail("VALIDATION", "Invalid deployment UUID.");
   if (body.template !== "budget_split") fail("VALIDATION", "Only budget_split deployments are part of the MVP.");
   const splitRecipients = parseRecipients(body.splitRecipients);
+  const orgId = typeof body.orgId === "string" && UUID.test(body.orgId) ? body.orgId : fail("VALIDATION", "Enter the organisation UUID.");
 
   // CL-11: exactly one available Split may match; register sequentially.
   const existing = await deps.db.listDeployments();
   if (existing.some((d) => d.deploymentId === deploymentId)) fail("STATE_CONFLICT", "This deployment is already registered.");
-  if (existing.some((d) => d.template === "budget_split" && d.status === "available"))
+  if (existing.some((d) => d.orgId === orgId && d.template === "budget_split" && d.status === "available"))
     fail("AMBIGUOUS_DEPLOYMENT_MATCH", "Another Split deployment is still available. Reserve or retire it first.");
 
   const { data: caps } = await callPaiflow(() => deps.paiflow(deploymentId).capabilities.get());
@@ -68,6 +69,7 @@ export async function registerDeploymentHandler(deps: PaymentDeps, request: Requ
   const result = await deps.db.registerDeployment({
     operatorUserId: session.userId,
     deploymentId,
+    orgId,
     template: "budget_split",
     network: "testnet",
     asset: { kind: "native" },

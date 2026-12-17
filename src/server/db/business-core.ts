@@ -8,6 +8,7 @@ const KNOWN_CODES = new Set<string>(Object.keys(ERROR_HTTP_STATUS));
 const isCode = (v: unknown): v is ErrorCode => typeof v === 'string' && KNOWN_CODES.has(v);
 
 export interface PlanRpcInput {
+  requireOrgScope?: boolean;
   purpose: string;
   totalStroops: string;
   signerUserId: string;
@@ -62,8 +63,8 @@ export function createBusinessDb(client: SupabaseClient) {
     createBudgetPlan: (actorUserId: string, orgId: string, input: PlanRpcInput) =>
       rpc<PlanWriteResult>('create_budget_plan', { p_actor: actorUserId, p_org: orgId, p_input: input }),
 
-    createPlanVersion: (actorUserId: string, orgId: string, planId: string, input: PlanRpcInput) =>
-      rpc<PlanWriteResult>('create_plan_version', { p_actor: actorUserId, p_org: orgId, p_plan: planId, p_input: input }),
+    createPlanVersion: (actorUserId: string, orgId: string, planId: string, input: PlanRpcInput, expectedVersionId: string) =>
+      rpc<PlanWriteResult>('create_plan_version_checked', { p_actor: actorUserId, p_org: orgId, p_plan: planId, p_input: input, p_expected: expectedVersionId }),
 
     decideBudgetPlan: (i: {
       actorUserId: string; planId: string; versionId: string; planSha256: string;

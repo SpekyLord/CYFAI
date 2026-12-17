@@ -4,6 +4,7 @@
 // Usage: node tests/live/payments-smoke.live.mjs [http://localhost:3000]
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { Keypair } from '@stellar/stellar-sdk';
 
 const BASE = process.argv[2] ?? 'http://localhost:3000';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error('Smoke test runs against localhost only.');
@@ -85,6 +86,56 @@ check('413 for an oversized submit body', big.status === 413, String(big.status)
 const otherOrg = await call('POST', `${planPath(randomUUID(), plan)}/pay/prepare`, { cookie: owner.cookie });
 check('another organisation is refused', [403, 404].includes(otherOrg.status), String(otherOrg.status));
 
+// Test real private storage and file evidence on the local database only.
+if (['127.0.0.1', 'localhost'].includes(new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname) && ownerOrg) {
+  // Ephemeral local-only wallet signature, no funds or on-chain transaction.
+  const approver = await signIn('approver1@cyfai-demo.test', env.DEMO_APPROVER1_PASSWORD);
+  check('approver signs in', approver.res.status === 200);
+  const approverMe = await call('GET', '/api/auth/me', { cookie: approver.cookie });
+  if (approverMe.json?.data && !approverMe.json.data.binding) {
+    const key = Keypair.random();
+    const address = key.publicKey();
+    const challenge = await call('POST', '/api/wallet/challenge', { cookie: approver.cookie, body: { address } });
+    const proof = challenge.json?.data;
+    check('wallet challenge is issued', challenge.status === 200 && Boolean(proof?.message));
+    if (proof?.message) {
+      const body = { challengeId: proof.challengeId, address, signerAddress: address, signedMessage: Buffer.from(key.signMessage(proof.message)).toString('base64') };
+      const bound = await call('POST', '/api/wallet/bind', { cookie: approver.cookie, body });
+      check('wallet signature binds the public address', bound.status === 200 && bound.json?.data?.address === address, `${bound.status} ${bound.json?.error?.code ?? ''}`);
+      const replay = await call('POST', '/api/wallet/bind', { cookie: approver.cookie, body });
+      check('consumed wallet challenge cannot be replayed', replay.json?.error?.code === 'CHALLENGE_INVALID');
+      const unbound = await call('POST', '/api/wallet/unbind', { cookie: approver.cookie, body: {} });
+      check('temporary wallet is unbound', unbound.status === 200);
+    }
+  }
+  await call('POST', '/api/auth/sign-out', { cookie: approver.cookie });
+  const fileText = `CYFAI local verification sample ${randomUUID()}`;
+  const path = `/api/orgs/${ownerOrg}`;
+  async function uploadForm(endpoint, fields, content) {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(fields)) form.set(key, value);
+    form.set('file', new Blob([content], { type: 'text/plain' }), 'local-verification.txt');
+    const response = await fetch(`${BASE}${endpoint}`, { method: 'POST', headers: { origin: BASE, cookie: owner.cookie }, body: form });
+    return { status: response.status, json: await response.json() };
+  }
+  const uploaded = await uploadForm(`${path}/documents`, { kind: 'receipt' }, fileText);
+  const id = uploaded.json?.data?.documentId;
+  check('local document is uploaded and recorded', uploaded.status === 201 && Boolean(id), String(uploaded.status));
+  if (id) {
+    const listed = await call('GET', `${path}/documents`, { cookie: owner.cookie });
+    check('uploaded document appears in organisation records', listed.json?.data?.some((d) => d.documentId === id));
+    const target = JSON.stringify({ kind: 'org_document', id });
+    const matching = await uploadForm(`${path}/verify-file`, { target }, fileText);
+    check('file verification recognizes identical bytes', matching.status === 200 && matching.json?.data?.match === true);
+    const mismatch = await uploadForm(`${path}/verify-file`, { target }, `${fileText} changed`);
+    check('file verification recognizes changed bytes', mismatch.status === 200 && mismatch.json?.data?.match === false);
+    const download = await call('GET', `${path}/documents/${id}/download`, { cookie: owner.cookie });
+    const url = download.json?.data?.url;
+    const response = url ? await fetch(url) : null;
+    check('signed download returns the original private file', response?.ok && await response.text() === fileText);
+  }
+}
+
 // 3. Operator.
 const operator = await signIn('operator@cyfai-demo.test', env.DEMO_OPERATOR_PASSWORD);
 check('operator signs in', operator.res.status === 200, `status ${operator.res.status}`);
@@ -93,7 +144,7 @@ check('operator lists deployments', deployments.status === 200 && Array.isArray(
 check('operator lists reviews', (await call('GET', '/api/operator/reviews', { cookie: operator.cookie })).status === 200);
 const register = await call('POST', '/api/operator/deployments', {
   cookie: operator.cookie,
-  body: { deploymentId: randomUUID(), template: 'budget_split', splitRecipients: [0, 1, 2].map((i) => ({ position: i, address: `G${'ABC'[i].repeat(54)}2`, bps: [5000, 3000, 2000][i], label: null })) },
+  body: { orgId: ownerOrg, deploymentId: randomUUID(), template: 'budget_split', splitRecipients: [0, 1, 2].map((i) => ({ position: i, address: `G${'ABC'[i].repeat(54)}2`, bps: [5000, 3000, 2000][i], label: null })) },
 });
 check('registration without a Paiflow token is 503 and writes nothing', register.status === 503 && register.json?.error?.code === 'PAIFLOW_NOT_CONFIGURED', `${register.status} ${register.json?.error?.code}`);
 const after = await call('GET', '/api/operator/deployments', { cookie: operator.cookie });

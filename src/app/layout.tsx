@@ -1,26 +1,10 @@
 import type { Metadata } from "next";
-import { Newsreader, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/jetbrains-mono";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
-
-const interTight = Inter_Tight({
-  variable: "--font-ui",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-code",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   title: "CYFAI - Business approvals and payments",
@@ -37,7 +21,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         suppressHydrationWarning
-        className={`${interTight.variable} ${newsreader.variable} ${jetbrainsMono.variable} antialiased`}
+        className="antialiased"
       >
         <ToastProvider>{children}</ToastProvider>
       </body>

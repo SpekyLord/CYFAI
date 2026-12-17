@@ -42,7 +42,7 @@ export function operatorFixtures(): { deployments: DeploymentRegistryEntryDTO[];
 
 // Mirrors the server's registry rules: Split recipients are distinct and total 10,000 bps.
 export function validateRegistration(
-  input: Omit<DeploymentRegistryEntryDTO, "status" | "registeredAt">,
+  input: Omit<DeploymentRegistryEntryDTO, "status" | "registeredAt" | "graphSnapshotSha256">,
 ): SafeError | null {
   if (input.template !== "budget_split") return null;
   const recipients = input.splitRecipients ?? [];

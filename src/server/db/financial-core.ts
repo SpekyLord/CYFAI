@@ -100,7 +100,7 @@ export type StatusLookup =
   | { kind: 'transport_error'; httpStatus: number | null; code: string };
 
 export type SubmissionOutcome =
-  | { kind: 'response'; status: 'SUCCESS' | 'PENDING' | 'FAILED'; txHash: string; ledger: number | null; errorCode: string | null }
+  | { kind: 'response'; status: 'SUCCESS' | 'PENDING' | 'FAILED' | 'UNKNOWN' | 'REJECTED'; txHash: string; ledger: number | null; errorCode: string | null }
   | { kind: 'transport_error'; httpStatus: number | null; code: string };
 
 export type ReviewResolution =
@@ -154,6 +154,7 @@ function mapAttempt(r: Row): PaymentAttemptRow {
 function mapDeployment(r: Row): DeploymentRegistryEntryDTO {
   return {
     deploymentId: r.id as string,
+    orgId: (r.org_id ?? null) as string | null,
     template: r.template as string,
     network: 'testnet',
     asset: r.input_asset as AssetRef,
@@ -387,8 +388,9 @@ export function createFinancialDb(client: SupabaseClient) {
       },
     ) =>
       mapResult(
-        await rpc<Row>('register_deployment', {
+        await rpc<Row>(i.orgId ? 'register_scoped_deployment' : 'register_deployment', {
           p_operator: i.operatorUserId,
+          ...(i.orgId ? { p_org: i.orgId } : {}),
           p_input: {
             deploymentId: i.deploymentId, template: i.template, asset: i.asset, conditionNodeId: i.conditionNodeId,
             deadlineAt: i.deadlineAt, sellerAddress: i.sellerAddress, buyerAddress: i.buyerAddress,

@@ -1,44 +1,46 @@
-# Three-minute demo script (only what has been proven)
+# Three-minute CYFAI hackathon demo
 
-Everything below was run on **Stellar Testnet** on 25 Oct 2026. Say "Testnet" early and keep the labels honest: **Recorded**, not "fully rehearsed". Do **not** pay again from this plan; it is already paid and verified.
+The December 18, 2026 (PHT) rehearsal completed with CYFAI's local Supabase database, Paiflow and the official Freighter browser extension (Varial). The signed Testnet transaction and all three payouts are verified.
 
-## Before you start (2 minutes)
-- App running: `source ~/tools/use-node22.sh`, then `npm run dev` (http://localhost:3000). Do not use `npm run build` while it runs.
-- Two tabs signed in: **owner** (`owner@cyfai-demo.test`) and, if you want to show approvals, **approver1**. Passwords are in `.env.local` as `DEMO_*_PASSWORD` (never show that file).
-- Freighter on **Test Net**, **Customer** wallet selected (only needed if someone asks to see signing).
-- Open in advance: the plan page `http://localhost:3000/plans/791d24d4-4eb9-4c70-837e-105669671577`, and the Stellar Expert page for the payment: `https://stellar.expert/explorer/testnet/tx/46bf63cdfc88275a156aa13ba8cc9913db9c646d7f6b2bf2b4ddbefeea8c848b`.
-- **Fallback if Wi-Fi or the app fails:** screenshots of the plan page (Distribution verified, 3 of 3) and of the Stellar Expert page. Say plainly that these are screenshots of the recorded run.
+## Prepare
 
-## The story (about 3 minutes)
+- Start the local Supabase stack and application using the [local setup instructions](../supabase/README.md). Adjust the links below if you use a different app port.
+- The owner (`owner@cyfai-demo.test`) signs in and binds the funded Testnet wallet. The two approvers sign in from independent browser profiles or separate sessions. The demo passwords are stored privately in `.env.local`.
+- Open the [verified rehearsal plan](http://localhost:3107/plans/02f222a5-061b-4f51-a180-cb0cce18333f) on the existing local database and the [actual Stellar transaction](https://stellar.expert/explorer/testnet/tx/7dc6d505168b27f6e246abf72c357c0af8ba5ab01530a8c2229f861d955b4d1d). The historical plan is already paid.
+- For a fresh live run, confirm the operator has released the verified deployment for reuse. Create a new plan and obtain all three approvals before reviewing the payment. Have the recorded result ready if the network takes longer than the presentation.
 
-**0:00 The problem (20 s).**
-"A small business approves a budget, then pays money out. Later nobody can prove what was approved or what was really paid. Paiflow moves the money. CYFAI proves what was approved and what was paid. We never hold funds or keys."
+## The story
 
-**0:20 The plan and the approvals (40 s).** Show the plan page, scroll to the approvals.
-"This is one budget plan: 1 XLM split 50 / 30 / 20 across Operations, Payroll and Supplies. Its contents are hashed, and the hash is what each approver signs off on. Three approvers, and every one of them approved this exact version. If anyone edits the plan, the approvals no longer apply and the hash changes."
-- Point at: plan hash, "3 of 3 approvals".
+**0:00–0:20 — The problem.**
 
-**1:00 The payment (50 s).** Show the payment section of the plan page (do not click Pay).
-"Only the authorised signer can pay, and only after full approval. The server refuses earlier. The signer reviews the recipients and signs in their own wallet, Freighter, so the app never holds a key. The app saves the prepared payment before signing and the signed envelope before sending, so a timeout can never cause a second payment."
-- Point at: transaction hash, "Payment confirmed". Open the Stellar Expert tab: "Anyone can check this on the public Testnet explorer."
+Small businesses need to show what spending was approved, who authorized it and whether the intended recipients actually received the money. CYFAI connects those records to Stellar payment evidence.
 
-**1:50 The proof of what was paid (45 s).** Back on the plan page, the three envelopes.
-"A confirmed transaction is not proof of distribution. So we check each envelope on its own against the chain: Operations 5,000,000, Payroll 3,000,000, Supplies 2,000,000 stroops, read from the ledger itself. Only when all three match does the plan say **Distribution verified**. If a payout were wrong, it would say mismatch and go to review, never 'paid'."
-- Point at: "3 of 3 verified", each envelope's verified amount.
+**0:20–1:00 — Budget and approvals.**
 
-**2:35 Documents and honesty (25 s).** Open the Documents page, then the tamper check.
-"Contracts and invoices are hashed. Upload a copy and we tell you whether the bytes match the record. If they differ we say 'does not match', never 'tampered': a different file does not prove tampering, and a matching file does not prove quality."
+Show a 1 XLM plan split across Operations (50%), Payroll (30%) and Supplies (20%). Show the plan hash, three approver decisions and the payment gate. Every approval is attached to the same plan version. A revision requires fresh approvals.
 
-**3:00 Close.**
-"Testnet only, no real money. One recorded end-to-end run: signed binding, approved plan, real split payment, verified payouts. Next: recovery rehearsals and the protected payment."
+**1:00–1:50 — Wallet and payment.**
 
-## If a judge asks
-- **"Is this a blockchain?"** The records are hashes in an application database; the payment and its payouts are on Stellar Testnet. We do not claim our own ledger is public or immutable.
-- **"What if the payment times out?"** We check the original transaction; we never create a replacement.
-- **"Who can see addresses and amounts?"** Organisation members and the operator, through the server; the browser never gets keys, tokens or signed envelopes.
-- **"What isn't done?"** The full recovery rehearsal, the Should/Stretch features (protected payment, receipts), and a second payment flow. Say it before they ask.
+Show the authorized signer and the reviewed amount, recipient shares and fee. For a fresh live run, sign the prepared Testnet transaction with the Freighter extension. CYFAI stores the preparation and signed envelope before submission and checks the original transaction if the outcome is uncertain. For the completed rehearsal, show the transaction hash and open the Stellar explorer.
 
-## Facts to read out only if asked (all verified)
-- Transaction: `46bf63cdfc88275a156aa13ba8cc9913db9c646d7f6b2bf2b4ddbefeea8c848b`, ledger 5377596, status SUCCESS.
-- Chain effects: 1.0000000 XLM debited from the signer; 0.5000000 / 0.3000000 / 0.2000000 XLM credited to the three recipients.
-- Plan: 3 approvers, all approved the same plan hash; payment receipt verified; 3 of 3 envelope payouts verified.
+**1:50–2:35 — Verification.**
+
+Show payment confirmation followed by three individually verified payouts. Compare the approved amounts with the observed on-chain credits of 0.5, 0.3 and 0.2 XLM. The plan reaches verified distribution only after all three match. Download the payment report to show the evidence, approval and audit records together.
+
+**2:35–3:00 — Business workspace.**
+
+Show the Team, Approvals, Documents and Reports screens. Explain that organisations manage their own reviewers, supporting documents and payment history. End with the verified distribution view and the public Stellar transaction link.
+
+## Verified rehearsal facts
+
+- Transaction `7dc6d505168b27f6e246abf72c357c0af8ba5ab01530a8c2229f861d955b4d1d`; Stellar Testnet ledger 6300001; Paiflow status `SUCCESS`.
+- Paid amount 1 XLM. Verified recipient credits 0.5, 0.3 and 0.2 XLM. Actual Testnet network fee 0.0019252 XLM.
+- Three approvals, verified wallet binding, verified transaction receipt, three verified payouts and matching CSV report.
+- An earlier unsigned expired attempt was reconciled after checking both Paiflow and Stellar, with its evidence retained. Verified deployments can be released by the operator for another plan.
+- The rehearsal uses test assets. The application audit chain records actions in Supabase, and the payment evidence is on Stellar.
+
+## Judge questions
+
+- **What if the payment times out?** CYFAI checks the original transaction hash and preserves the attempt. An eligible expired unsigned transaction can be cancelled after the ledger proves its expiry and absence.
+- **Who can see the records?** Authorized organisation members and operators, with server-enforced roles. The wallet keeps its private key.
+- **What remains?** A hosted database and public deployment would make remote review easier. Production financial operation would require separate validation and security assurance.

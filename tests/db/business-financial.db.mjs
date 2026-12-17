@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 const { Client } = createRequire(join(resolve(process.argv[2]), 'package.json'))('pg');
 const env = Object.fromEntries(readFileSync(join(import.meta.dirname, '..', '..', '.env.local'), 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
-const db = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+const db = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: ['127.0.0.1', 'localhost'].includes(new URL(env.SUPABASE_DB_URL).hostname) ? false : { rejectUnauthorized: false } });
 await db.connect();
 
 // ---------- tiny helpers ----------
@@ -376,7 +376,7 @@ test('the ledger and audit chain: hashes are recomputable from stored inputs and
 
 test('append_evidence waits for the chain-tail advisory lock (both DB sessions roll back)', async () => {
   const { Client } = createRequire(join(resolve(process.argv[2]), 'package.json'))('pg');
-  const second = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+  const second = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: ['127.0.0.1', 'localhost'].includes(new URL(env.SUPABASE_DB_URL).hostname) ? false : { rejectUnauthorized: false } });
   let lockHeld = false;
   let secondInTransaction = false;
   let append;

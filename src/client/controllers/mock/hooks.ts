@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { canonicalSha256, type CanonicalValue } from "@/contracts/canonical";
 import { sessionFixture, walletSummaryFixture } from "@/contracts/fixtures";
 import type {
   PaymentScope,
@@ -135,7 +136,8 @@ export function useOperatorConsole(): UseOperatorConsole {
       setError(invalid);
       if (invalid) return;
       await sleep(getFixtureScenario().delayMs);
-      setDeployments((list) => [...list, { ...input, status: "available", registeredAt: new Date().toISOString() }]);
+      const graphSnapshotSha256 = await canonicalSha256(JSON.parse(JSON.stringify(input)) as CanonicalValue);
+      setDeployments((list) => [...list, { ...input, graphSnapshotSha256, status: "available", registeredAt: new Date().toISOString() }]);
     },
     async resolveReview(id, input) {
       const invalid = validateResolution(input);

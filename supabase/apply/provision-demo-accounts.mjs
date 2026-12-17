@@ -12,7 +12,12 @@ const env = Object.fromEntries(readFileSync(join(import.meta.dirname, '..', '..'
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
 const url = env.NEXT_PUBLIC_SUPABASE_URL;
 const key = env.SUPABASE_SERVICE_ROLE_KEY;
-if (!/^https:\/\/ycptnrpuljnuomxqrsqn\.supabase\.co\/?$/.test(url)) { console.error('Refusing: not the dedicated project cyfai-sme-dev.'); process.exit(1); }
+if (!url || !key) throw new Error('Supabase URL and service-role key are required.');
+const target = new URL(url);
+const local = ['localhost', '127.0.0.1'].includes(target.hostname);
+if (!local && process.argv[2] !== target.hostname) {
+  throw new Error('For a hosted demo project, pass its exact hostname to confirm the provisioning target.');
+}
 
 const ACCOUNTS = [
   { key: 'owner', email: 'owner@cyfai-demo.test', name: 'Demo Owner', pw: env.DEMO_OWNER_PASSWORD, org: 'owner', operator: false },

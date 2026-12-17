@@ -101,12 +101,12 @@ function attemptViewOf(r: Row): PaymentAttemptViewDTO {
 // ---------------------------------------------------------------------------
 // Reads
 // ---------------------------------------------------------------------------
-export async function listPlanSummaries(db: SupabaseClient, orgId: string): Promise<BudgetPlanSummaryDTO[]> {
+export async function listPlanSummaries(db: SupabaseClient, orgId: string, viewerUserId?: string): Promise<BudgetPlanSummaryDTO[]> {
   const plans = await rows(db.from('budget_plans').select('*').eq('org_id', orgId).order('created_at', { ascending: false }).limit(100), 'plans');
   if (plans.length === 0) return [];
   const versionIds = plans.map((p) => p.current_version_id as string);
   const versions = await rows(db.from('budget_plan_versions').select('*').in('id', versionIds), 'versions');
-  const approvals = await rows(db.from('budget_approvals').select('version_id, decision').in('version_id', versionIds), 'approvals');
+  const approvals = await rows(db.from('budget_approvals').select('version_id, decision, approver_user_id').in('version_id', versionIds), 'approvals');
   const vById = new Map(versions.map((v) => [v.id as string, v]));
   return plans.map((p) => {
     const v = vById.get(p.current_version_id as string) as Row;
@@ -123,6 +123,7 @@ export async function listPlanSummaries(db: SupabaseClient, orgId: string): Prom
       asset: NATIVE,
       approvals: { approved: mine.filter((a) => a.decision === 'approved').length, required: mine.length },
       updatedAt: p.updated_at as string,
+      requiresMyApproval: state === 'pending_approval' && mine.some((a) => a.approver_user_id === viewerUserId && a.decision === 'pending'),
     };
   });
 }
@@ -207,6 +208,20 @@ export async function getPlanDetail(
     required: approvalRows.length,
   });
 
+  const hashes = ((version.canonical_json as { attachments?: string[] } | null)?.attachments ?? []);
+  const attachmentRows = hashes.length ? await rows(
+    db.from('org_documents').select('id, original_filename, sha256').eq('org_id', orgId).in('sha256', hashes), 'attachments',
+  ) : [];
+  const attachments = hashes.flatMap(sha256 => {
+    const document = attachmentRows.find(row => row.sha256 === sha256);
+    return document ? [{ documentId: document.id as string, filename: document.original_filename as string, sha256 }] : [];
+  });
+
+  const previous = versions.find(v => v.version === Number(version.version) - 1);
+  const previousDecisions = previous ? await rows(
+    db.from('budget_approvals').select('reason').eq('version_id', previous.id).eq('decision', 'rejected'), 'previous approvals',
+  ) : [];
+
   const timeline = await buildTimeline(db, orgId, planId, members);
   const receipt = verifs.find((x) => x.kind === 'payment_receipt');
   const verifiedCount = envelopes.filter((e) => e.payout?.state === 'verified').length;
@@ -226,7 +241,12 @@ export async function getPlanDetail(
     planSha256: version.plan_sha256 as string,
     ledgerBlockId: timeline.find((t) => t.kind === 'plan_create' && t.sha256 === version.plan_sha256)?.ledgerBlockId ?? null,
     deployment: { id: plan.deployment_id as string, network: 'testnet', asset: NATIVE },
-    signer: { displayName: nameOf.get(version.signer_user_id as string) ?? 'Signer', address: version.signer_address as string },
+    signer: { displayName: nameOf.get(version.signer_user_id as string) ?? 'Signer', address: version.signer_address as string, userId: version.signer_user_id as string },
+    attachments,
+    ...(previous ? { previousVersion: {
+      version: previous.version as number, purpose: previous.purpose as string, totalStroops: previous.total_stroops as string,
+      rejectionReasons: previousDecisions.flatMap(d => typeof d.reason === 'string' ? [d.reason] : []),
+    } } : {}),
     envelopes,
     approvalsDetail,
     payment: attemptView,
@@ -274,9 +294,10 @@ export function projectRecipients(list: { position: number; address?: string; re
   return JSON.stringify([...list].sort((a, b) => a.position - b.position).map((e) => [e.position, e.address ?? e.recipientAddress, e.bps]));
 }
 
-async function availableSplitDeployments(db: SupabaseClient): Promise<Row[]> {
+async function availableSplitDeployments(db: SupabaseClient, orgId?: string): Promise<Row[]> {
+  const query = db.from('paiflow_deployments').select('*').eq('template', 'budget_split').eq('status', 'available').eq('network', 'testnet');
   return rows(
-    db.from('paiflow_deployments').select('*').eq('template', 'budget_split').eq('status', 'available').eq('network', 'testnet'),
+    orgId ? query.eq('org_id', orgId) : query,
     'deployments',
   );
 }
@@ -290,8 +311,8 @@ const toSplitDto = (d: Row): SplitDeploymentDTO => ({
 });
 
 /** The one available Split deployment, or NO_SPLIT_DEPLOYMENT / AMBIGUOUS_DEPLOYMENT_MATCH. */
-export async function getSplitDeployment(db: SupabaseClient): Promise<SplitDeploymentDTO> {
-  const list = await availableSplitDeployments(db);
+export async function getSplitDeployment(db: SupabaseClient, orgId?: string): Promise<SplitDeploymentDTO> {
+  const list = await availableSplitDeployments(db, orgId);
   if (list.length === 0) throw new HttpError('NO_SPLIT_DEPLOYMENT');
   if (list.length > 1) throw new HttpError('AMBIGUOUS_DEPLOYMENT_MATCH');
   return toSplitDto(list[0]);
@@ -301,7 +322,7 @@ export async function getSplitDeployment(db: SupabaseClient): Promise<SplitDeplo
 export async function resolvePlanFacts(db: SupabaseClient, orgId: string, input: CreatePlanInput, existingDeploymentId?: string) {
   let deploymentId = existingDeploymentId;
   if (!deploymentId) {
-    const list = await availableSplitDeployments(db);
+    const list = await availableSplitDeployments(db, orgId);
     if (list.length === 0) throw new HttpError('NO_SPLIT_DEPLOYMENT');
     const want = projectRecipients(input.envelopes.map((e) => ({ position: e.position, address: e.recipientAddress, bps: e.bps })));
     const matches = list.filter((d) => projectRecipients(d.split_recipients as { position: number; address: string; bps: number }[]) === want);
@@ -317,7 +338,7 @@ export async function resolvePlanFacts(db: SupabaseClient, orgId: string, input:
   if (input.attachmentDocumentIds?.length) {
     const docs = await rows(db.from('org_documents').select('id, sha256').eq('org_id', orgId).in('id', input.attachmentDocumentIds), 'attachments');
     if (docs.length !== input.attachmentDocumentIds.length) throw new HttpError('VALIDATION', undefined, { fields: { attachmentDocumentIds: 'An attachment does not belong to this organisation.' } });
-    attachmentSha256 = docs.map((d) => d.sha256 as string);
+    attachmentSha256 = [...new Set(docs.map((d) => d.sha256 as string))];
   }
   return { deploymentId, signerAddress: binding.address as string, attachmentSha256 };
 }

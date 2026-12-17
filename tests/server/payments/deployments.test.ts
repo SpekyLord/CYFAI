@@ -12,7 +12,7 @@ const recipients = [
   { position: 1, address: `G${"B".repeat(54)}2`, bps: 3000, label: "Payroll" },
   { position: 2, address: `G${"C".repeat(54)}2`, bps: 2000, label: "Supplies" },
 ];
-const input = { deploymentId: DEPLOYMENT, template: "budget_split", splitRecipients: recipients };
+const input = { orgId: DEPLOYMENT, deploymentId: DEPLOYMENT, template: "budget_split", splitRecipients: recipients };
 const caps = (patch: Record<string, unknown> = {}) =>
   sdk({
     deploymentId: DEPLOYMENT,
@@ -62,7 +62,7 @@ describe("POST /api/operator/deployments", () => {
 
   it("flags a second available Split (CL-11) before calling Paiflow", async () => {
     const h = setup();
-    h.db.listDeployments.mockResolvedValue([{ deploymentId: "00000000-0000-4000-8000-000000000099", template: "budget_split", status: "available" }]);
+    h.db.listDeployments.mockResolvedValue([{ orgId: input.orgId, deploymentId: "00000000-0000-4000-8000-000000000099", template: "budget_split", status: "available" }]);
     const res = await h.register();
     expect(res.body.error.code).toBe("AMBIGUOUS_DEPLOYMENT_MATCH");
     expect(h.sdkCalls()).toBe(0);

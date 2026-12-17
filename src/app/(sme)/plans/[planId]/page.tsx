@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, Check, RefreshCw } from 'lucide-react';
+import { downloadPaymentReport } from '@/lib/payment-report';
+import { ArrowLeft, Check, RefreshCw, Download } from 'lucide-react';
 import type { BudgetPlanDetailDTO } from '@/contracts/dto';
 import type { DashboardState } from '@/contracts/states';
 import { DASHBOARD_LABEL, STATE_COPY } from '@/contracts/state-copy';
@@ -12,6 +13,7 @@ import { usePlanEvidence } from '@/client/controllers';
 import * as data from '@/components/sme/data';
 import { useSession } from '@/components/sme/session';
 import { DashboardBadge } from '@/components/sme/DashboardBadge';
+import { RevisePlan } from '@/components/sme/RevisePlan';
 import { PaymentPanel } from '@/components/sme/PaymentPanel';
 import { PlanTimeline } from '@/components/sme/PlanTimeline';
 import {
@@ -38,6 +40,7 @@ function progressText(plan: BudgetPlanDetailDTO): string {
     case 'mismatch':
     case 'operator_review': return STATE_COPY.mismatch;
     case 'rejected': return 'Changes requested: an approver rejected this version.';
+    case 'cancelled': return 'Cancelled: the unsigned payment expired and was verified absent from Testnet.';
     case 'superseded': return 'Superseded: a newer version of this plan exists.';
   }
 }
@@ -105,6 +108,12 @@ function ApprovalsPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; onChan
         <h2 id="appr-heading" className="text-sm font-semibold text-[#214638]">Approvals</h2>
         <span className="text-xs font-semibold text-[#3d5549]">{plan.approvals.approved} of {plan.approvals.required} approved</span>
       </div>
+      {plan.previousVersion && <div className="mt-3 rounded-lg bg-[#f3f7ee] p-3 text-sm">
+        <p className="font-semibold">Changes since version {plan.previousVersion.version}</p>
+        {plan.previousVersion.purpose !== plan.purpose && <p className="mt-1">Previous purpose: {plan.previousVersion.purpose}</p>}
+        {plan.previousVersion.totalStroops !== plan.totalStroops && <p className="mt-1"><Xlm stroops={plan.previousVersion.totalStroops} /> → <Xlm stroops={plan.totalStroops} /></p>}
+        {plan.previousVersion.rejectionReasons.map((reason, i) => <p key={i} className="mt-1">Previous feedback: {reason}</p>)}
+      </div>}
       <ul className="mt-3 divide-y divide-[#edf0ec]">
         {plan.approvalsDetail.map((a, i) => (
           <li key={i} className="py-2.5 text-sm">
@@ -167,9 +176,9 @@ export default function PlanDetailPage() {
               <h1 className="font-serif text-[32px] font-semibold leading-tight tracking-[-0.04em] text-[#173b30] md:text-[40px]">{plan.purpose}</h1>
               <p className="mt-2 text-sm text-[#52625a]">Total <Xlm stroops={plan.totalStroops} /> · version {plan.version}</p>
             </div>
-            <button type="button" className={btnOutline} onClick={() => void ev.refreshEvidence()} disabled={ev.refreshing}>
+            <div className="flex flex-wrap gap-2"><button type="button" className={btnOutline} onClick={() => downloadPaymentReport(plan)}><Download size={14} aria-hidden /> Download report</button>{plan.allowedActions.includes('refresh_evidence') && <button type="button" className={btnOutline} onClick={() => void ev.refreshEvidence()} disabled={ev.refreshing}>
               <RefreshCw size={14} className={ev.refreshing ? 'animate-spin' : ''} aria-hidden /> {ev.refreshing ? 'Refreshing…' : 'Refresh evidence'}
-            </button>
+            </button>}</div>
           </header>
 
           <section className={`${card} p-5`} aria-labelledby="progress-heading">
@@ -193,6 +202,7 @@ export default function PlanDetailPage() {
                 </dl>
               </section>
 
+              {Boolean(plan.attachments?.length) && <section className={`${card} p-5`}><h2 className="font-semibold text-[#214638]">Supporting documents</h2><ul className="mt-3 space-y-3">{plan.attachments?.map(a => <li key={a.documentId} className="text-sm"><p>{a.filename}</p><HashChip value={a.sha256} kind="sha256" /></li>)}</ul><Link href="/documents" className="mt-3 inline-block text-sm underline">Open document records</Link></section>}
               <section className={`${card} overflow-hidden`} aria-labelledby="env-heading">
                 <h2 id="env-heading" className="border-b border-[#edf0ec] px-5 py-4 text-sm font-semibold text-[#214638]">Envelopes</h2>
                 <div className="overflow-x-auto">
@@ -243,6 +253,7 @@ export default function PlanDetailPage() {
 
             <div className="space-y-6">
               <ApprovalsPanel plan={plan} onChanged={ev.reload} />
+              <RevisePlan key={plan.versionId} plan={plan} onChanged={ev.reload} />
               <PaymentPanel plan={plan} onChanged={ev.reload} />
               <TestnetNote />
             </div>

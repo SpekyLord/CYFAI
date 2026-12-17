@@ -25,7 +25,7 @@ export default function BudgetPlansPage() {
   }, [orgId]);
 
   const verified = plans?.filter((p) => p.dashboardState === 'verified_distribution').length ?? 0;
-  const awaiting = plans?.filter((p) => p.approvals.approved < p.approvals.required).length ?? 0;
+  const awaiting = plans?.filter((p) => p.state === 'pending_approval').length ?? 0;
 
   return (
     <div className="space-y-5">
@@ -53,7 +53,7 @@ export default function BudgetPlansPage() {
 
       <section className={`${panel} p-6 md:p-8`} aria-labelledby="plans-heading" aria-live="polite">
         <h2 id="plans-heading" className="text-[15px] font-medium">Plans</h2>
-        {!org && <p className="py-10 text-center text-sm text-[#5f6f64]">Your account is not a member of an organisation yet.</p>}
+        {!org && <p className="py-10 text-center text-sm text-[#5f6f64]">Create or join an organisation to start managing budgets. <Link href="/organisation" className="underline">Set up your workspace</Link>.</p>}
         {org && error && <div className="mt-4"><ErrorNotice message={error} /></div>}
         {org && !error && plans === null && <Loading label="Loading budget plans…" />}
         {org && plans?.length === 0 && (

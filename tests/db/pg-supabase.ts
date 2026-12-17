@@ -22,7 +22,9 @@ export async function connectPg(): Promise<Pg> {
   const dir = process.env.CYFAI_PG_DIR;
   if (!dir) throw new Error("Set CYFAI_PG_DIR to a directory containing node_modules/pg");
   const { Client } = createRequire(join(resolve(dir), "package.json"))("pg");
-  const client = new Client({ connectionString: readEnvLocal().SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+  const connectionString = readEnvLocal().SUPABASE_DB_URL;
+  const local = ["127.0.0.1", "localhost"].includes(new URL(connectionString).hostname);
+  const client = new Client({ connectionString, ssl: local ? false : { rejectUnauthorized: false } });
   await client.connect();
   return client;
 }

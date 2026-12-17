@@ -30,6 +30,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the approved
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "approved",
   "deployment": {
     "asset": {
@@ -82,8 +83,132 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the approved
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "approved",
+  "timeline": [
+    {
+      "actorRole": "owner",
+      "at": "t1",
+      "auditHash": "0000000000000000000000000000000000000000000000000000000000000384",
+      "kind": "plan_create",
+      "ledgerBlockId": 7,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "summary": "Budget plan created",
+    },
+    {
+      "actorRole": "owner",
+      "at": "t2",
+      "auditHash": "0000000000000000000000000000000000000000000000000000000000000385",
+      "kind": "pay_confirmed",
+      "stellarTxHash": "00000000000000000000000000000000000000000000000000000000000000c8",
+      "summary": "Payment transaction confirmed",
+    },
+  ],
+  "totalStroops": "10000001",
+  "updatedAt": "u",
+  "version": 1,
+  "versionId": "00000000-0000-4000-8000-000000000003",
+  "versions": [
+    {
+      "createdAt": "c",
+      "planSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "superseded": false,
+      "version": 1,
+      "versionId": "00000000-0000-4000-8000-000000000003",
+    },
+  ],
+  "viewerRoles": [
+    "owner",
+    "signer",
+  ],
+}
+`;
+
+exports[`getPlanDetail > matches a browser-safe detail snapshot for the cancelled plan state 1`] = `
+{
+  "allowedActions": [
+    "verify_file",
+  ],
+  "approvals": {
+    "approved": 2,
+    "required": 2,
+  },
+  "approvalsDetail": [
+    {
+      "approverName": "Owner",
+      "decidedAt": "r",
+      "decision": "approved",
+      "isViewer": true,
+      "reason": null,
+    },
+    {
+      "approverName": "Approver",
+      "decidedAt": "r",
+      "decision": "approved",
+      "isViewer": false,
+      "reason": null,
+    },
+  ],
+  "asset": {
+    "kind": "native",
+  },
+  "attachments": [],
+  "dashboardState": "closed",
+  "deployment": {
+    "asset": {
+      "kind": "native",
+    },
+    "id": "dep",
+    "network": "testnet",
+  },
+  "envelopes": [
+    {
+      "bps": 5000,
+      "expectedShareStroops": "5000000",
+      "label": "Ops",
+      "payout": null,
+      "planningPhpCentavos": null,
+      "position": 0,
+      "recipientAddress": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2",
+    },
+    {
+      "bps": 3000,
+      "expectedShareStroops": "3000000",
+      "label": "Pay",
+      "payout": null,
+      "planningPhpCentavos": "500",
+      "position": 1,
+      "recipientAddress": "GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB2",
+    },
+    {
+      "bps": 2000,
+      "expectedShareStroops": "2000001",
+      "label": "Sup",
+      "payout": null,
+      "planningPhpCentavos": null,
+      "position": 2,
+      "recipientAddress": "GCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC2",
+    },
+  ],
+  "ledgerBlockId": 7,
+  "orgId": "00000000-0000-4000-8000-000000000001",
+  "payment": null,
+  "paymentReceipt": null,
+  "payoutsVerified": {
+    "total": 3,
+    "verified": 0,
+  },
+  "planId": "00000000-0000-4000-8000-000000000002",
+  "planSha256": "0000000000000000000000000000000000000000000000000000000000000001",
+  "purpose": "Budget",
+  "serverTime": "2026-10-25T00:00:00.000Z",
+  "signer": {
+    "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
+    "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
+  },
+  "state": "cancelled",
   "timeline": [
     {
       "actorRole": "owner",
@@ -151,6 +276,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the distribu
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "verified_distribution",
   "deployment": {
     "asset": {
@@ -203,6 +329,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the distribu
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "distribution_verified",
   "timeline": [
@@ -273,6 +400,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the draft pl
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "planned",
   "deployment": {
     "asset": {
@@ -325,6 +453,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the draft pl
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "draft",
   "timeline": [
@@ -394,6 +523,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the mismatch
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "needs_review",
   "deployment": {
     "asset": {
@@ -446,6 +576,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the mismatch
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "mismatch",
   "timeline": [
@@ -515,6 +646,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the operator
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "needs_review",
   "deployment": {
     "asset": {
@@ -567,6 +699,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the operator
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "operator_review",
   "timeline": [
@@ -637,6 +770,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the payment_
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "pending",
   "deployment": {
     "asset": {
@@ -689,6 +823,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the payment_
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "payment_confirmed",
   "timeline": [
@@ -759,6 +894,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the payment_
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "pending",
   "deployment": {
     "asset": {
@@ -811,6 +947,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the payment_
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "payment_pending",
   "timeline": [
@@ -882,6 +1019,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the pending_
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "planned",
   "deployment": {
     "asset": {
@@ -934,6 +1072,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the pending_
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "pending_approval",
   "timeline": [
@@ -1004,6 +1143,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the rejected
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "closed",
   "deployment": {
     "asset": {
@@ -1056,6 +1196,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the rejected
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "rejected",
   "timeline": [
@@ -1125,6 +1266,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the supersed
   "asset": {
     "kind": "native",
   },
+  "attachments": [],
   "dashboardState": "closed",
   "deployment": {
     "asset": {
@@ -1177,6 +1319,7 @@ exports[`getPlanDetail > matches a browser-safe detail snapshot for the supersed
   "signer": {
     "address": "GSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS2",
     "displayName": "Owner",
+    "userId": "00000000-0000-4000-8000-000000000010",
   },
   "state": "superseded",
   "timeline": [

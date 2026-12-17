@@ -21,6 +21,7 @@ async function rpcInput(orgId: string, input: CreatePlanInput, deploymentId?: st
     orgId, deploymentId: facts.deploymentId, signerAddress: facts.signerAddress, attachmentSha256: facts.attachmentSha256,
   });
   return {
+    requireOrgScope: true,
     purpose: input.purpose, totalStroops: input.totalStroops, signerUserId: input.signerUserId,
     envelopes: input.envelopes, canonicalText, planSha256,
   };
@@ -34,9 +35,9 @@ export async function createPlan(orgId: string, actorUserId: string, input: Crea
 }
 
 /** POST …/versions. Keeps the plan's own deployment; changed envelopes cannot match it and are refused (D-12). */
-export async function createVersion(orgId: string, planId: string, actorUserId: string, input: CreatePlanInput): Promise<BudgetPlanDetailDTO> {
+export async function createVersion(orgId: string, planId: string, actorUserId: string, input: CreatePlanInput, expectedVersionId: string): Promise<BudgetPlanDetailDTO> {
   const deploymentId = await getPlanDeploymentId(getServiceClient(), orgId, planId);
-  const r = await createPlanVersion(actorUserId, orgId, planId, await rpcInput(orgId, input, deploymentId));
+  const r = await createPlanVersion(actorUserId, orgId, planId, await rpcInput(orgId, input, deploymentId), expectedVersionId);
   if (!r.ok) throw new HttpError(r.code);
   return detailFor(orgId, planId, actorUserId);
 }

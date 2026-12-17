@@ -94,7 +94,7 @@ export interface UseWalletSummary {
 export interface UseOperatorConsole {
   deployments: DeploymentRegistryEntryDTO[];
   reviews: OperatorReviewDTO[];
-  registerDeployment(input: Omit<DeploymentRegistryEntryDTO, 'status' | 'registeredAt'>): Promise<void>;
+  registerDeployment(input: Omit<DeploymentRegistryEntryDTO, 'status' | 'registeredAt' | 'graphSnapshotSha256'>): Promise<void>;
   resolveReview(id: string, input: ResolveReviewRequest): Promise<void>;
   reload(): Promise<void>;
   error: SafeError | null;

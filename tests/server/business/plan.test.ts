@@ -179,7 +179,7 @@ describe('getPlanDetail', () => {
     expect(d.dashboardState).toBe('pending');
     expect(d.viewerRoles).toEqual(['owner', 'signer']);
     expect(d.approvals).toEqual({ approved: 2, required: 2 });
-    expect(d.signer).toEqual({ displayName: 'Owner', address: A('S') });
+    expect(d.signer).toEqual({ displayName: 'Owner', address: A('S'), userId: OWNER });
     expect(d.ledgerBlockId).toBe(7);
     expect(d.envelopes[1].planningPhpCentavos).toBe('500');
   });
@@ -221,7 +221,7 @@ describe('listPlanSummaries / deployment lookups', () => {
     await expect(getSplitDeployment(fakeDb({ paiflow_deployments: [dep('d1'), dep('d2')] }))).rejects.toMatchObject({ code: 'AMBIGUOUS_DEPLOYMENT_MATCH' });
   });
   it('resolvePlanFacts: envelopes that match no deployment are refused; the deployment never comes from input', async () => {
-    const deps = [{ id: 'd1', template: 'budget_split', status: 'available', network: 'testnet', input_asset: { kind: 'native' },
+    const deps = [{ id: 'd1', org_id: ORG, template: 'budget_split', status: 'available', network: 'testnet', input_asset: { kind: 'native' },
       split_recipients: [{ position: 0, address: A('A'), bps: 5000 }, { position: 1, address: A('B'), bps: 3000 }, { position: 2, address: A('C'), bps: 2000 }] }];
     const db = fakeDb({ paiflow_deployments: deps, wallet_bindings: [{ user_id: UID, address: A('S'), revoked_at: null }] });
     const ok = await resolvePlanFacts(db, ORG, parseCreatePlan(valid()));

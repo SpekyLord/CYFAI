@@ -110,6 +110,7 @@ export interface BudgetPlanSummaryDTO {
   asset: AssetRef;
   approvals: { approved: number; required: number };
   updatedAt: IsoUtc;
+  requiresMyApproval?: boolean;
 }
 
 export type ViewerRole = 'owner' | 'approver' | 'member' | 'signer' | 'operator';
@@ -119,7 +120,9 @@ export interface BudgetPlanDetailDTO extends BudgetPlanSummaryDTO {
   planSha256: Sha256Hex;
   ledgerBlockId: number | null;
   deployment: { id: string; network: 'testnet'; asset: AssetRef };
-  signer: { displayName: string; address: GAddress };
+  signer: { displayName: string; address: GAddress; userId?: string };
+  attachments?: { documentId: string; filename: string; sha256: string }[];
+  previousVersion?: { version: number; purpose: string; totalStroops: string; rejectionReasons: string[] };
   envelopes: EnvelopeDTO[];
   approvalsDetail: PlanApprovalDTO[];
   payment: PaymentAttemptViewDTO | null;
@@ -232,6 +235,7 @@ export interface WalletSummaryDTO {
 
 // ---------- MVP: operator ----------
 export interface DeploymentRegistryEntryDTO {
+  orgId?: string | null;
   deploymentId: string;
   template: 'budget_split' | 'commission_escrow' | (string & {});
   network: 'testnet';

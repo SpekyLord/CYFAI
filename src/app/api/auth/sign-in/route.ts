@@ -1,4 +1,4 @@
-import { createAuthClient, loadSession } from '@/server/auth/session';
+import { createAuthClient, ensureProfile, loadSession } from '@/server/auth/session';
 import { asRecord, readJson } from '@/server/http/json';
 import { sameOrigin } from '@/server/http/origin';
 import { limit } from '@/server/http/rate-limit';
@@ -24,7 +24,11 @@ export async function POST(request: Request) {
       throw new HttpError('INTERNAL', 'Sign-in is unavailable right now. Try again shortly.');
     }
     if (error || !data.user) throw new HttpError('UNAUTHENTICATED', 'Invalid email or password.'); // never reveal which part
-    const session = await loadSession(data.user.id);
+    let session = await loadSession(data.user.id);
+    if (!session && typeof data.user.user_metadata?.display_name === 'string') {
+      await ensureProfile(data.user.id, data.user.user_metadata.display_name);
+      session = await loadSession(data.user.id);
+    }
     if (!session) {
       await supabase.auth.signOut();
       throw new HttpError('FORBIDDEN', 'This account is not set up for CYFAI.');

@@ -79,7 +79,7 @@ export interface ApiRoutes {
   'GET /api/orgs/:orgId/documents/:docId/download': Route<undefined, DocumentDownloadResponse>; // F
   'POST /api/orgs/:orgId/verify-file': Route<FormData, VerifyFileResultDTO>; // F
   'GET /api/operator/deployments': Route<undefined, DeploymentRegistryEntryDTO[]>; // C, operator
-  'POST /api/operator/deployments': Route<Omit<DeploymentRegistryEntryDTO, 'status' | 'registeredAt'>, DeploymentRegistryEntryDTO>; // C
+  'POST /api/operator/deployments': Route<Omit<DeploymentRegistryEntryDTO, 'status' | 'registeredAt' | 'graphSnapshotSha256'>, DeploymentRegistryEntryDTO>; // C
   'GET /api/operator/reviews': Route<undefined, OperatorReviewDTO[]>; // C, operator
   'POST /api/operator/reviews/:reviewId': Route<ResolveReviewRequest, OperatorReviewDTO>; // C, operator
   'GET /api/integration/status': Route<undefined, IntegrationStatusResponse>; // C

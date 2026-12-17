@@ -12,19 +12,26 @@ const root = resolve(import.meta.dirname, '..');
 const env = Object.fromEntries(readFileSync(join(root, '..', '.env.local'), 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
 const url = env.SUPABASE_DB_URL;
-const ref = (env.NEXT_PUBLIC_SUPABASE_URL.match(/https:\/\/([a-z0-9]+)\./) || [])[1];
 if (!url || url.includes('PASTE_PASSWORD_HERE')) { console.error('SUPABASE_DB_URL is missing or still has the placeholder.'); process.exit(1); }
-if (!url.includes(`postgres.${ref}`)) { console.error('SUPABASE_DB_URL does not belong to the project in NEXT_PUBLIC_SUPABASE_URL. Refusing.'); process.exit(1); }
+const api = new URL(env.NEXT_PUBLIC_SUPABASE_URL);
+const database = new URL(url);
+const local = ['localhost', '127.0.0.1'].includes(api.hostname);
+const ref = api.hostname.split('.')[0];
+const matching = local
+  ? ['localhost', '127.0.0.1'].includes(database.hostname)
+  : database.hostname === `db.${ref}.supabase.co` || decodeURIComponent(database.username) === `postgres.${ref}`;
+if (!matching) throw new Error('Database URL does not match the configured Supabase project.');
 
 const onlyAt = process.argv.indexOf('--only');
 const ONLY = onlyAt > 0 ? process.argv.slice(onlyAt + 1) : null;
 const ALL = ['migrations/001_initial_schema.sql', 'apply/00_lockdown_inherited_tables.sql',
   'migrations/002_sme_identity_orgs_wallets.sql', 'migrations/003_sme_deployments.sql', 'migrations/004_sme_budget_plans.sql',
   'migrations/005_sme_financial_evidence.sql', 'migrations/006_sme_documents.sql', 'migrations/007_sme_ledger_audit.sql',
-  'migrations/008_sme_business_functions.sql', 'migrations/009_sme_financial_functions.sql'];
+  'migrations/008_sme_business_functions.sql', 'migrations/009_sme_financial_functions.sql', 'migrations/010_service_role_grants.sql',
+  'migrations/011_fix_create_plan_race.sql', 'migrations/012_release_deployment.sql', 'migrations/20261217140715_restrict_service_role_writes.sql', 'migrations/20261217141813_organisation_onboarding.sql', 'migrations/20261217142243_guarded_plan_revision.sql', 'migrations/20261217142509_scope_payment_deployments.sql', 'migrations/20261217142749_enforce_scoped_plan_creation.sql', 'migrations/20261217154908_cancel_expired_unsigned_plan.sql'];
 const ORDER = ONLY ?? ALL;
 
-const client = new Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
+const client = new Client({ connectionString: url, ssl: local ? false : { rejectUnauthorized: false } });
 try { await client.connect(); } catch (e) { console.error('Connection failed:', e.code || e.message); process.exit(1); }
 try {
   const who = (await client.query('select current_database() db, current_user usr')).rows[0];

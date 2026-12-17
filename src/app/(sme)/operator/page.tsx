@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { apiRequest, ApiClientError } from '@/client/http';
 import { useOperatorConsole } from '@/client/controllers';
 import { useSession } from '@/components/sme/session';
 import {
@@ -15,8 +16,8 @@ export default function OperatorPage() {
   const { session } = useSession();
   const op = useOperatorConsole();
 
+  const [deploymentOrgId, setDeploymentOrgId] = useState('');
   const [deploymentId, setDeploymentId] = useState('');
-  const [snapshot, setSnapshot] = useState('');
   const [recipients, setRecipients] = useState([emptyRecipient(), emptyRecipient(), emptyRecipient()]);
   const [formError, setFormError] = useState<string | null>(null);
   const [registering, setRegistering] = useState(false);
@@ -27,6 +28,10 @@ export default function OperatorPage() {
   const [notes, setNotes] = useState('');
   const [txHash, setTxHash] = useState('');
   const [resolveError, setResolveError] = useState<string | null>(null);
+  const [releasePlan, setReleasePlan] = useState('');
+  const [recovering, setRecovering] = useState(false);
+  const [recoveryError, setRecoveryError] = useState<string | null>(null);
+  const [recoveryNotice, setRecoveryNotice] = useState<string | null>(null);
 
   if (!session.isOperator) return <ErrorNotice message="This page is for the operator only." code="OPERATOR_REQUIRED" />;
 
@@ -41,8 +46,8 @@ export default function OperatorPage() {
     if (parsed.reduce((s, r) => s + r.bps, 0) !== 10_000) { setFormError('Shares must total exactly 10,000 basis points.'); return; }
     setRegistering(true);
     await op.registerDeployment({
-      deploymentId: deploymentId.trim(), template: 'budget_split', network: 'testnet', asset: { kind: 'native' },
-      graphSnapshotSha256: snapshot.trim().toLowerCase(), splitRecipients: parsed,
+      deploymentId: deploymentId.trim(), orgId: deploymentOrgId.trim(), template: 'budget_split', network: 'testnet', asset: { kind: 'native' },
+      splitRecipients: parsed,
       conditionNodeId: null, deadlineAt: null, sellerAddress: null, buyerAddress: null,
     });
     setRegistering(false);
@@ -58,6 +63,21 @@ export default function OperatorPage() {
     });
     setResolving(null);
     setOutcome(''); setJustification(''); setNotes(''); setTxHash('');
+  }
+
+  async function recover(path: string, notice: string) {
+    setRecovering(true);
+    setRecoveryError(null);
+    setRecoveryNotice(null);
+    try {
+      await apiRequest(path, { body: {} });
+      setRecoveryNotice(notice);
+      await op.reload();
+    } catch (error) {
+      setRecoveryError(error instanceof ApiClientError ? error.safe.message : 'Could not update deployment.');
+    } finally {
+      setRecovering(false);
+    }
   }
 
   return (
@@ -98,10 +118,10 @@ export default function OperatorPage() {
 
         <form onSubmit={register} className="space-y-4 border-t border-[#edf0ec] p-5" aria-labelledby="regform-heading">
           <h3 id="regform-heading" className="text-sm font-semibold text-[#214638]">Register a Split deployment</h3>
-          <p className="text-xs text-[#52625a]">Template: budget Split, Testnet, native XLM. Enter the recipients in the deployed order. Another person should read the addresses back before you register.</p>
+          <p className="text-xs text-[#52625a]">Template: budget Split, Testnet, native XLM. Enter the recipients in the deployed order. Verify the addresses and shares against the deployed Split. CYFAI records the capability snapshot and its SHA-256 automatically.</p>
           <div className="grid gap-4 sm:grid-cols-2">
+            <div><label htmlFor="dep-org" className={labelCls}>Organisation UUID</label><input id="dep-org" required value={deploymentOrgId} onChange={(e) => setDeploymentOrgId(e.target.value)} className={`${inputCls} mt-2 font-mono`} /></div>
             <div><label htmlFor="dep-id" className={labelCls}>Deployment UUID</label><input id="dep-id" required value={deploymentId} onChange={(e) => setDeploymentId(e.target.value)} className={`${inputCls} mt-2 font-mono`} /></div>
-            <div><label htmlFor="dep-snap" className={labelCls}>Graph snapshot SHA-256</label><input id="dep-snap" required value={snapshot} onChange={(e) => setSnapshot(e.target.value)} className={`${inputCls} mt-2 font-mono`} /></div>
           </div>
           <fieldset className="space-y-3">
             <legend className={labelCls}>Recipients in deployment order</legend>
@@ -118,6 +138,17 @@ export default function OperatorPage() {
         </form>
       </section>
 
+      <section className={`${card} p-5`} aria-labelledby="release-heading">
+        <h2 id="release-heading" className="text-sm font-semibold text-[#214638]">Release a verified deployment</h2>
+        <p className="mt-2 text-xs text-[#52625a]">Make the Split available for another plan after all recipient payouts have been verified.</p>
+        <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); void recover(`/api/operator/plans/${encodeURIComponent(releasePlan.trim())}/release-deployment`, 'Deployment released for reuse.'); }}>
+          <label htmlFor="release-plan" className={labelCls}>Verified plan UUID</label>
+          <input required id="release-plan" value={releasePlan} onChange={(e) => setReleasePlan(e.target.value)} className={inputCls} />
+          <button type="submit" disabled={recovering} className={btnPrimary}>Release deployment</button>
+        </form>
+        <div aria-live="polite" className="mt-3">{recoveryError && <ErrorNotice message={recoveryError} />}{recoveryNotice && <p className="text-sm text-[#214638]">{recoveryNotice}</p>}</div>
+      </section>
+
       <section className={`${card} p-5`} aria-labelledby="rev-heading">
         <h2 id="rev-heading" className="text-sm font-semibold text-[#214638]">Review queue</h2>
         {op.reviews.length === 0 ? <p className="mt-3 text-sm text-[#5f7167]">Nothing to review.</p> : (
@@ -129,6 +160,9 @@ export default function OperatorPage() {
                   <span className="text-xs font-semibold">{r.resolvedAt ? `Resolved: ${r.outcome}` : 'Open'}</span>
                 </div>
                 <p className="mt-1 text-xs text-[#52625a]">{r.reason} · opened {formatPht(r.openedAt)}</p>
+                {!r.resolvedAt && r.scope === 'payment_attempt' && r.reason === 'Prepared payment expired without a signature' && (
+                  <button type="button" disabled={recovering} className={`${btnOutline} mt-2 mr-2`} onClick={() => void recover(`/api/operator/attempts/${r.refId}/cancel-unsigned`, 'Unsigned expired payment cancelled and deployment released.')}>Verify expiry and cancel payment</button>
+                )}
                 {!r.resolvedAt && resolving !== r.reviewId && <button type="button" className={`${btnOutline} mt-2`} onClick={() => setResolving(r.reviewId)}>Resolve…</button>}
                 {resolving === r.reviewId && (
                   <form onSubmit={(e) => void resolve(e, r.reviewId)} className="mt-3 space-y-3 rounded-lg border border-[#edf0ec] p-4">

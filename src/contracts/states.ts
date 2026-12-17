@@ -9,6 +9,7 @@ export const PLAN_STATES = [
   'distribution_verified',
   'rejected',
   'superseded',
+  'cancelled',
   'mismatch',
   'operator_review',
 ] as const;
@@ -35,6 +36,7 @@ const DASHBOARD_BY_PLAN: Record<PlanState, DashboardState> = {
   operator_review: 'needs_review',
   rejected: 'closed',
   superseded: 'closed',
+  cancelled: 'closed',
 };
 
 export function toDashboardState(state: PlanState): DashboardState {

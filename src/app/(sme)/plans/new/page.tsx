@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Info } from 'lucide-react';
-import type { SplitDeploymentDTO } from '@/contracts/dto';
+import type { OrgDocumentDTO, SplitDeploymentDTO } from '@/contracts/dto';
 import { STATE_COPY } from '@/contracts/state-copy';
 import { ApiClientError } from '@/client/http';
 import { toStroops } from '@/lib/amount';
@@ -37,6 +37,9 @@ export default function NewBudgetPlanPage() {
   const { session, org } = useSession();
   const [deployment, setDeployment] = useState<SplitDeploymentDTO | null>(null);
   const [loadError, setLoadError] = useState<UiError | null>(null);
+  const [documents, setDocuments] = useState<OrgDocumentDTO[]>([]);
+  const [attachmentIds, setAttachmentIds] = useState<string[]>([]);
+  const [documentError, setDocumentError] = useState(false);
   const [purpose, setPurpose] = useState('');
   const [amount, setAmount] = useState('');
   const [labels, setLabels] = useState<string[]>([]);
@@ -47,6 +50,7 @@ export default function NewBudgetPlanPage() {
   const orgId = org?.orgId;
   useEffect(() => {
     if (!orgId) return;
+    data.listDocuments(orgId).then(setDocuments, () => setDocumentError(true));
     data.getSplitDeployment(orgId).then(
       (d) => {
         setDeployment(d);
@@ -79,7 +83,7 @@ export default function NewBudgetPlanPage() {
     }
     setBusy(true);
     try {
-      const created = await data.createPlan(org.orgId, { purpose: purpose.trim(), totalStroops, signerUserId: session.userId, envelopes });
+      const created = await data.createPlan(org.orgId, { purpose: purpose.trim(), totalStroops, signerUserId: session.userId, envelopes, attachmentDocumentIds: attachmentIds });
       router.push(`/plans/${created.planId}?created=1`);
     } catch (e) {
       setBusy(false);
@@ -94,6 +98,7 @@ export default function NewBudgetPlanPage() {
       <h1 className="mt-7 font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30] md:text-[40px]">New budget plan</h1>
       <p className="mt-2 text-sm leading-6 text-[#5f7167]">Recipients and shares are fixed by the deployed flow. Changing them needs a new flow and fresh approval.</p>
 
+      {!session.binding && <div className="mt-5"><ErrorNotice message="Bind your wallet before saving a plan." /><Link href="/wallet/bind" className="mt-2 inline-block text-sm underline">Bind wallet</Link></div>}
       {loadError && <div className="mt-6"><ErrorNotice message={loadError.message} code={loadError.code} /></div>}
       {!loadError && !deployment && <Loading label="Loading the prepared Split…" />}
 
@@ -135,6 +140,12 @@ export default function NewBudgetPlanPage() {
             </div>
           </fieldset>
 
+          <fieldset className="space-y-2">
+            <legend className={labelCls}>Supporting documents (optional)</legend>
+            <Link href="/documents" className="text-xs underline">Upload an invoice, receipt or contract</Link>
+            {documentError && <ErrorNotice message="Could not load documents." />}
+            {documents.map(doc => <label key={doc.documentId} className="flex gap-2 text-sm"><input type="checkbox" checked={attachmentIds.includes(doc.documentId)} disabled={!attachmentIds.includes(doc.documentId) && attachmentIds.length >= 10} onChange={e => setAttachmentIds(current => e.target.checked ? [...current, doc.documentId] : current.filter(id => id !== doc.documentId))} />{doc.originalFilename}</label>)}
+          </fieldset>
           <p className="text-xs text-[#52625a]"><span className="font-semibold">Split deployment</span> <span className="break-all font-mono">{deployment.deploymentId}</span></p>
 
           <div aria-live="polite" className="space-y-2">
@@ -143,7 +154,7 @@ export default function NewBudgetPlanPage() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-start gap-2 text-[11px] leading-5 text-[#5f7167]"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />Saving records the plan and its hash. Approvers must then approve it.</p>
-            <button type="submit" disabled={busy} className={btnPrimary}>{busy ? 'Saving…' : 'Save plan'}</button>
+            <button type="submit" disabled={busy || !session.binding} className={btnPrimary}>{busy ? 'Saving…' : 'Save plan'}</button>
           </div>
           <TestnetNote />
         </form>

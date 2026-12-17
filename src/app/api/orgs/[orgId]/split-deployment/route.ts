@@ -11,6 +11,6 @@ export async function GET(_request: Request, ctx: { params: Promise<{ orgId: str
     const { orgId } = await ctx.params;
     const me = await requireOrgRole(orgId, ['owner']);
     limit('request', me.userId);
-    return getSplitDeployment(getServiceClient());
+    return getSplitDeployment(getServiceClient(), me.orgId);
   });
 }
