@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter-tight";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";

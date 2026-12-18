@@ -16,7 +16,7 @@ export default function WalletBindPage() {
       <Link href="/wallet" className={`inline-flex items-center gap-2 rounded text-xs font-medium text-[#5f7167] hover:text-[#245742] ${focusRing}`}><ArrowLeft size={14} aria-hidden /> Back to wallet</Link>
       <div>
         <div className="mb-2"><TestnetChip /></div>
-        <h1 className="font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30]">Bind your wallet</h1>
+        <h1 className="text-[34px] font-light tracking-[-0.02em] text-ink">Bind your wallet</h1>
         <p className="mt-2 text-sm leading-6 text-[#5f7167]">Sign a short message in Freighter to prove you control this Stellar Testnet account. No payment is made and nothing is sent to the network.</p>
       </div>
 

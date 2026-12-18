@@ -60,7 +60,7 @@ export default function SignInPage() {
           <Image src="/cyfai-logo.png" alt="CYFAI" width={128} height={128} priority className="h-24 w-28 object-contain" />
           <TestnetChip />
         </div>
-        <h1 className="font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30]">{creating ? 'Create your account' : 'Sign in'}</h1>
+        <h1 className="text-[34px] font-light tracking-[-0.02em] text-ink">{creating ? 'Create your account' : 'Sign in'}</h1>
         <p className="mt-2 text-sm leading-6 text-[#5f7167]">{creating ? 'Create a workspace or join your team with an invitation code.' : 'Sign in to your business workspace.'}</p>
         {notice && <p role="status" className="mt-3 text-sm text-[#174b3d]">{notice}</p>}
         <form onSubmit={submit} className="mt-6 space-y-5 rounded-xl border border-[#e2e9e2] bg-white p-6">

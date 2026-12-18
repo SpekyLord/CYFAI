@@ -95,7 +95,7 @@ export default function NewBudgetPlanPage() {
   return (
     <div className="mx-auto max-w-[760px]">
       <Link href="/plans" className={`inline-flex items-center gap-2 rounded text-xs font-medium text-[#5f7167] hover:text-[#245742] ${focusRing}`}><ArrowLeft size={14} aria-hidden /> Back to budget plans</Link>
-      <h1 className="mt-7 font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30] md:text-[40px]">New budget plan</h1>
+      <h1 className="mt-7 text-[34px] font-light tracking-[-0.02em] text-ink md:text-[40px]">New budget plan</h1>
       <p className="mt-2 text-sm leading-6 text-[#5f7167]">Recipients and shares are fixed by the deployed flow. Changing them needs a new flow and fresh approval.</p>
 
       {!session.binding && <div className="mt-5"><ErrorNotice message="Bind your wallet before saving a plan." /><Link href="/wallet/bind" className="mt-2 inline-block text-sm underline">Bind wallet</Link></div>}

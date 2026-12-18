@@ -173,7 +173,7 @@ export default function PlanDetailPage() {
           <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
               <div className="mb-2 flex items-center gap-2"><TestnetChip /><DashboardBadge state={plan.dashboardState} /></div>
-              <h1 className="font-serif text-[32px] font-semibold leading-tight tracking-[-0.04em] text-[#173b30] md:text-[40px]">{plan.purpose}</h1>
+              <h1 className="text-[32px] font-light leading-tight tracking-[-0.02em] text-ink md:text-[40px]">{plan.purpose}</h1>
               <p className="mt-2 text-sm text-[#52625a]">Total <Xlm stroops={plan.totalStroops} /> · version {plan.version}</p>
             </div>
             <div className="flex flex-wrap gap-2"><button type="button" className={btnOutline} onClick={() => downloadPaymentReport(plan)}><Download size={14} aria-hidden /> Download report</button>{plan.allowedActions.includes('refresh_evidence') && <button type="button" className={btnOutline} onClick={() => void ev.refreshEvidence()} disabled={ev.refreshing}>

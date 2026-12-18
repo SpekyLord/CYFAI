@@ -3,11 +3,12 @@
 // S-17. Signer-only payment controls. Every financial decision is the server's; this component renders the
 // usePayment() phase and the plan's allowedActions. There is never a "pay again" button.
 
-import { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Loader2, Lock, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertTriangle, Loader2, Lock } from 'lucide-react';
 import type { BudgetPlanDetailDTO } from '@/contracts/dto';
 import { STATE_COPY } from '@/contracts/state-copy';
 import { usePayment } from '@/client/controllers';
+import { Modal } from '@/components/ui/Modal';
 import { ErrorNotice, HashChip, TestnetChip, Xlm, btnDanger, btnOutline, btnPrimary, card, formatPht } from './evidence';
 
 function Countdown({ expiresAt }: { expiresAt: string }) {
@@ -19,22 +20,6 @@ function Countdown({ expiresAt }: { expiresAt: string }) {
   const mm = String(Math.floor(left / 60)).padStart(2, '0');
   const ss = String(left % 60).padStart(2, '0');
   return <span className="font-mono tabular-nums" role="timer">{left === 0 ? 'Expired' : `${mm}:${ss}`}</span>;
-}
-
-function Dialog({ title, onClose, closable, children }: { title: string; onClose: () => void; closable: boolean; children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { ref.current?.focus(); }, []);
-  return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onKeyDown={(e) => { if (e.key === 'Escape' && closable) onClose(); }}>
-      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="dlg-title" className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl bg-white p-6 shadow-xl focus:outline-none">
-        <div className="flex items-start justify-between gap-4">
-          <h2 id="dlg-title" className="font-serif text-2xl font-semibold text-[#173b30]">{title}</h2>
-          {closable && <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-[#5f7167] hover:bg-[#eef3ee]"><X size={18} aria-hidden /></button>}
-        </div>
-        {children}
-      </div>
-    </div>
-  );
 }
 
 export function PaymentPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; onChanged: () => Promise<void> | void }) {
@@ -113,7 +98,7 @@ export function PaymentPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; o
       )}
 
       {confirmResubmit && (
-        <Dialog title="Resubmit the same signed envelope?" onClose={() => setConfirmResubmit(false)} closable>
+        <Modal title="Resubmit the same signed envelope?" onClose={() => setConfirmResubmit(false)} closable>
           <p className="mt-3 text-sm leading-6 text-[#3d5549]">
             This re-sends the identical signed transaction you already signed. It does not create a new payment and nothing new is signed.
             Use it only after checking the original transaction.
@@ -122,11 +107,11 @@ export function PaymentPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; o
             <button type="button" className={btnOutline} onClick={() => setConfirmResubmit(false)}>Cancel</button>
             <button type="button" className={btnDanger} onClick={() => { setConfirmResubmit(false); void pay.resubmitSameEnvelope(); }}>Resubmit same signed envelope</button>
           </div>
-        </Dialog>
+        </Modal>
       )}
 
       {modalOpen && (
-        <Dialog title="Sign payment" onClose={() => { pay.stopChecking(); setOpen(false); }} closable={!inFlight}>
+        <Modal title="Sign payment" onClose={() => { pay.stopChecking(); setOpen(false); }} closable={!inFlight}>
           <div className="mt-2"><TestnetChip /></div>
           <div aria-live="polite" className="mt-4 space-y-4 text-sm text-[#25483a]">
             {pay.phase === 'preparing' && <p className="flex items-center gap-2"><Loader2 size={16} className="animate-spin" aria-hidden /> Preparing the payment…</p>}
@@ -183,7 +168,7 @@ export function PaymentPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; o
               <button type="button" className={btnOutline} onClick={() => setOpen(false)}>Close</button>
             </div>
           )}
-        </Dialog>
+        </Modal>
       )}
     </section>
   );
