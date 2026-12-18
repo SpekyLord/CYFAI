@@ -96,7 +96,7 @@ export function HashChip({ value, kind, explorer = false }: { value: string; kin
     } catch { /* clipboard unavailable */ }
   };
   return (
-    <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 text-xs">
+    <span className="relative inline-flex max-w-full flex-wrap items-center gap-1.5 text-xs">
       <span className="text-[10px] font-semibold uppercase tracking-wide text-muted">{label}</span>
       <span className="font-mono text-ink-soft" title={value}>
         <span aria-hidden>{abbreviate(value)}</span>

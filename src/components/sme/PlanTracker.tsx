@@ -20,7 +20,7 @@ export function PlanTracker({ plan }: { plan: BudgetPlanDetailDTO }) {
   const steps = [
     { label: 'Approvals', hint: `${plan.approvals.approved} of ${plan.approvals.required}` },
     { label: 'Approved', hint: 'Ready to sign' },
-    { label: 'Payment pending', hint: stop === 'unknown' ? 'Outcome unknown' : 'Signed, submitted' },
+    { label: 'Payment pending', hint: stop === 'unknown' ? 'Outcome unknown' : plan.state === 'approved' ? 'Waiting for the signer' : 'Signed, submitted' },
     { label: stop === 'review' ? 'Needs review' : 'Transaction confirmed', hint: stop === 'review' ? 'Evidence mismatch' : 'On Stellar Testnet' },
     { label: 'Payouts verified', hint: `${plan.payoutsVerified.verified} of ${plan.payoutsVerified.total}` },
     { label: 'Distribution verified', hint: 'Verified' },
