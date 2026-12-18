@@ -11,6 +11,7 @@ import { fromStroops } from '@/lib/amount';
 import { DashboardBadge } from '@/components/sme/DashboardBadge';
 import { HashChip, TestnetNote, VerificationBadge, Xlm, formatPht } from '@/components/sme/evidence';
 import { ErrorNotice, Loading } from '@/components/ui/Notice';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { buttonClass, cardClass, cardLimeClass, focusRing } from '@/components/ui/classes';
 
 // S-13. Three separate panels, never summed. Unavailable balance is never shown as 0.
@@ -84,6 +85,7 @@ export default function WalletPage() {
 
   return (
     <div className="space-y-5">
+      <PageHeader eyebrow="Wallet" title="Wallet and payouts" />
       <p className="max-w-[620px] text-sm leading-6 text-muted">Stellar assets and Stellar wallets only. The three panels below are separate and are never added together.</p>
 
       {loading && !data && <Loading label="Loading wallet…" />}

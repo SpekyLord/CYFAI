@@ -93,7 +93,7 @@ export default function OperatorPage() {
       <section className={`${cardClass} overflow-hidden`} aria-labelledby="reg-heading">
         <h2 id="reg-heading" className="border-b border-line px-5 py-4 text-sm font-semibold text-ink-soft">Deployment registry</h2>
         {op.deployments.length === 0 ? <EmptyState icon={Layers} title="No deployments registered" /> : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <caption className="sr-only">Registered deployments</caption>
               <thead className="bg-canvas text-[10px] uppercase tracking-[0.13em] text-muted">

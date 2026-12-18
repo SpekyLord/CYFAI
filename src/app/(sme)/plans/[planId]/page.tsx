@@ -167,7 +167,7 @@ export default function PlanDetailPage() {
               {Boolean(plan.attachments?.length) && <section className={`${cardClass} p-5`}><h2 className="font-semibold text-ink">Supporting documents</h2><ul className="mt-3 space-y-3">{plan.attachments?.map(a => <li key={a.documentId} className="text-sm"><p>{a.filename}</p><HashChip value={a.sha256} kind="sha256" /></li>)}</ul><Link href="/documents" className="mt-3 inline-block text-sm underline">Open document records</Link></section>}
               <section className={`${cardClass} overflow-hidden`} aria-labelledby="env-heading">
                 <h2 id="env-heading" className="border-b border-line px-5 py-4 text-sm font-semibold text-ink">Envelopes</h2>
-                <div className="overflow-x-auto">
+                <div className="relative overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <caption className="sr-only">Envelopes with expected shares and payout verification</caption>
                     <thead className="bg-sunken text-[10px] uppercase tracking-[0.13em] text-muted">

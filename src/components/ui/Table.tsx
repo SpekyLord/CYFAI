@@ -3,7 +3,7 @@ type Slot = { children: React.ReactNode; className?: string };
 /** Wide tables scroll inside their own box on small screens. */
 export function Table({ children, className = '' }: Slot) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+    <div className="relative overflow-x-auto rounded-2xl border border-line bg-surface">
       <table className={`w-full border-collapse text-sm ${className}`.trim()}>{children}</table>
     </div>
   );

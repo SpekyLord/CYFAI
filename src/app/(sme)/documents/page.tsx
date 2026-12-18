@@ -157,7 +157,7 @@ export default function DocumentsPage() {
         {!listError && docs === null && <Loading label="Loading documents…" />}
         {docs?.length === 0 && <EmptyState icon={FolderOpen} title="No documents recorded yet" />}
         {docs && docs.length > 0 && (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[620px] text-left text-sm">
               <caption className="sr-only">Recorded documents with SHA-256</caption>
               <thead className="bg-canvas text-[10px] uppercase tracking-[0.13em] text-muted">
