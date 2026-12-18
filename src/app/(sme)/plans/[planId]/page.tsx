@@ -17,10 +17,9 @@ import { RevisePlan } from '@/components/sme/RevisePlan';
 import { PaymentPanel } from '@/components/sme/PaymentPanel';
 import { PlanTimeline } from '@/components/sme/PlanTimeline';
 import { PlanTracker } from '@/components/sme/PlanTracker';
-import {
-  ErrorNotice, HashChip, Loading, PhpPlanning, TestnetChip, TestnetNote, VerificationBadge, Xlm,
-  btnDanger, btnOutline, btnPrimary, card, focusRing, formatPht, inputCls,
-} from '@/components/sme/evidence';
+import { HashChip, PhpPlanning, TestnetChip, TestnetNote, VerificationBadge, Xlm, formatPht } from '@/components/sme/evidence';
+import { ErrorNotice, Loading } from '@/components/ui/Notice';
+import { buttonClass, cardClass, focusRing, inputClass } from '@/components/ui/classes';
 
 function progressText(plan: BudgetPlanDetailDTO): string {
   const { approved, required } = plan.approvals;
@@ -66,7 +65,7 @@ function ApprovalsPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; onChan
   }
 
   return (
-    <section className={`${card} p-5`} aria-labelledby="appr-heading">
+    <section className={`${cardClass} p-5`} aria-labelledby="appr-heading">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="appr-heading" className="text-sm font-semibold text-ink">Approvals</h2>
         <span className="text-xs font-semibold text-ink-soft">{plan.approvals.approved} of {plan.approvals.required} approved</span>
@@ -95,17 +94,17 @@ function ApprovalsPanel({ plan, onChanged }: { plan: BudgetPlanDetailDTO; onChan
         <div className="mt-4 space-y-3">
           {!rejecting && (
             <div className="flex flex-wrap gap-2">
-              {canApprove && <button type="button" className={btnPrimary} disabled={busy} onClick={() => void decide('approve')}>{busy ? 'Saving…' : 'Approve this version'}</button>}
-              {canReject && <button type="button" className={btnDanger} disabled={busy} onClick={() => setRejecting(true)}>Reject…</button>}
+              {canApprove && <button type="button" className={buttonClass('primary')} disabled={busy} onClick={() => void decide('approve')}>{busy ? 'Saving…' : 'Approve this version'}</button>}
+              {canReject && <button type="button" className={buttonClass('danger')} disabled={busy} onClick={() => setRejecting(true)}>Reject…</button>}
             </div>
           )}
           {rejecting && (
             <div>
               <label htmlFor="reject-reason" className="text-xs font-semibold text-ink-soft">Reason for rejecting (required)</label>
-              <textarea id="reject-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} className={`${inputCls} mt-1.5 h-auto py-2`} />
+              <textarea id="reject-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} className={`${inputClass} mt-1.5 h-auto py-2`} />
               <div className="mt-2 flex gap-2">
-                <button type="button" className={btnDanger} disabled={busy || reason.trim().length === 0} onClick={() => void decide('reject')}>{busy ? 'Saving…' : 'Reject this version'}</button>
-                <button type="button" className={btnOutline} disabled={busy} onClick={() => setRejecting(false)}>Cancel</button>
+                <button type="button" className={buttonClass('danger')} disabled={busy || reason.trim().length === 0} onClick={() => void decide('reject')}>{busy ? 'Saving…' : 'Reject this version'}</button>
+                <button type="button" className={buttonClass('outline')} disabled={busy} onClick={() => setRejecting(false)}>Cancel</button>
               </div>
             </div>
           )}
@@ -139,12 +138,12 @@ export default function PlanDetailPage() {
               <h1 className="text-[32px] font-light leading-tight tracking-[-0.02em] text-ink md:text-[40px]">{plan.purpose}</h1>
               <p className="mt-2 text-sm text-muted">Total <Xlm stroops={plan.totalStroops} /> · version {plan.version}</p>
             </div>
-            <div className="flex flex-wrap gap-2"><button type="button" className={btnOutline} onClick={() => downloadPaymentReport(plan)}><Download size={14} aria-hidden /> Download report</button>{plan.allowedActions.includes('refresh_evidence') && <button type="button" className={btnOutline} onClick={() => void ev.refreshEvidence()} disabled={ev.refreshing}>
+            <div className="flex flex-wrap gap-2"><button type="button" className={buttonClass('outline')} onClick={() => downloadPaymentReport(plan)}><Download size={14} aria-hidden /> Download report</button>{plan.allowedActions.includes('refresh_evidence') && <button type="button" className={buttonClass('outline')} onClick={() => void ev.refreshEvidence()} disabled={ev.refreshing}>
               <RefreshCw size={14} className={ev.refreshing ? 'animate-spin' : ''} aria-hidden /> {ev.refreshing ? 'Refreshing…' : 'Refresh evidence'}
             </button>}</div>
           </header>
 
-          <section className={`${card} p-5`} aria-labelledby="progress-heading">
+          <section className={`${cardClass} p-5`} aria-labelledby="progress-heading">
             <h2 id="progress-heading" className="sr-only">Progress</h2>
             <PlanTracker plan={plan} />
             <p className="mt-4 text-base font-semibold text-ink" role="status" aria-live="polite">{toTrackerStep(plan.state, plan.payment?.state ?? null).stop === 'unknown' ? STATE_COPY.outcomeUnknown : progressText(plan)}</p>
@@ -155,7 +154,7 @@ export default function PlanDetailPage() {
 
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div className="min-w-0 space-y-6">
-              <section className={`${card} p-5`} aria-labelledby="facts-heading">
+              <section className={`${cardClass} p-5`} aria-labelledby="facts-heading">
                 <h2 id="facts-heading" className="text-sm font-semibold text-ink">Plan facts</h2>
                 <dl className="mt-3 space-y-2.5 text-sm">
                   <div><dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">Plan hash</dt><dd className="mt-0.5"><HashChip value={plan.planSha256} kind="sha256" /></dd></div>
@@ -165,8 +164,8 @@ export default function PlanDetailPage() {
                 </dl>
               </section>
 
-              {Boolean(plan.attachments?.length) && <section className={`${card} p-5`}><h2 className="font-semibold text-ink">Supporting documents</h2><ul className="mt-3 space-y-3">{plan.attachments?.map(a => <li key={a.documentId} className="text-sm"><p>{a.filename}</p><HashChip value={a.sha256} kind="sha256" /></li>)}</ul><Link href="/documents" className="mt-3 inline-block text-sm underline">Open document records</Link></section>}
-              <section className={`${card} overflow-hidden`} aria-labelledby="env-heading">
+              {Boolean(plan.attachments?.length) && <section className={`${cardClass} p-5`}><h2 className="font-semibold text-ink">Supporting documents</h2><ul className="mt-3 space-y-3">{plan.attachments?.map(a => <li key={a.documentId} className="text-sm"><p>{a.filename}</p><HashChip value={a.sha256} kind="sha256" /></li>)}</ul><Link href="/documents" className="mt-3 inline-block text-sm underline">Open document records</Link></section>}
+              <section className={`${cardClass} overflow-hidden`} aria-labelledby="env-heading">
                 <h2 id="env-heading" className="border-b border-line px-5 py-4 text-sm font-semibold text-ink">Envelopes</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-sm">
@@ -208,7 +207,7 @@ export default function PlanDetailPage() {
                 )}
               </section>
 
-              <section className={`${card} p-5`} aria-labelledby="tl-heading">
+              <section className={`${cardClass} p-5`} aria-labelledby="tl-heading">
                 <h2 id="tl-heading" className="mb-4 text-sm font-semibold text-ink">Timeline</h2>
                 <PlanTimeline entries={plan.timeline} />
               </section>

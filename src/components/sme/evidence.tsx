@@ -10,24 +10,9 @@ import { EXPLORER_LABEL, HASH_LABELS } from '@/contracts/state-copy';
 import { stellarExpertTxUrl } from '@/lib/explorer';
 import { fromStroops } from '@/lib/amount';
 import { getControllerMode } from '@/client/controllers';
-import { buttonClass, cardClass, cardLimeClass, focusRing, inputClass, labelClass } from '@/components/ui/classes';
+import { focusRing } from '@/components/ui/classes';
 import { StatusBadge } from '@/components/ui/Badge';
 import { VERIFICATION_STATUS } from '@/components/ui/status';
-
-// Old names kept so pages move onto src/components/ui in step 4 without a big-bang rename.
-export { focusRing };
-export { PageHeader } from '@/components/ui/PageHeader';
-export { ErrorNotice, Loading } from '@/components/ui/Notice';
-export const card = cardClass;
-export const panel = cardClass;
-export const panelLime = cardLimeClass;
-export const btnPrimary = buttonClass('primary');
-export const btnPill = buttonClass('primary');
-export const btnPillOutline = buttonClass('outline');
-export const btnOutline = buttonClass('outline');
-export const btnDanger = buttonClass('danger');
-export const inputCls = inputClass;
-export const labelCls = labelClass;
 
 export function FixtureBanner() {
   if (getControllerMode() !== 'fixture') return null;

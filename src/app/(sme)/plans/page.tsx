@@ -2,14 +2,17 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, Plus, FileText } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState';
 import type { BudgetPlanSummaryDTO } from '@/contracts/dto';
 import { ApiClientError } from '@/client/http';
 import * as data from '@/components/sme/data';
 import { useSession } from '@/components/sme/session';
 import { DashboardBadge } from '@/components/sme/DashboardBadge';
 import { TrackerDots } from '@/components/sme/PlanTracker';
-import { ErrorNotice, Loading, TestnetNote, Xlm, btnPill, focusRing, panel, panelLime } from '@/components/sme/evidence';
+import { TestnetNote, Xlm } from '@/components/sme/evidence';
+import { ErrorNotice, Loading } from '@/components/ui/Notice';
+import { buttonClass, cardClass, cardLimeClass, focusRing } from '@/components/ui/classes';
 
 export default function BudgetPlansPage() {
   const { org } = useSession();
@@ -31,18 +34,18 @@ export default function BudgetPlansPage() {
   return (
     <div className="space-y-5">
       <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
-        <section className={`${panel} relative p-6 md:p-8`} aria-labelledby="plans-title">
+        <section className={`${cardClass} relative p-6 md:p-8`} aria-labelledby="plans-title">
           <p className="text-sm text-muted">Budget plans</p>
           <h1 id="plans-title" className="mt-3 text-[40px] font-light leading-none tracking-[-0.04em] md:text-[56px]">
             {plans === null ? '—' : plans.length} <span className="text-xl text-muted">{plans?.length === 1 ? 'plan' : 'plans'}</span>
           </h1>
           <p className="mt-4 max-w-[480px] text-sm leading-6 text-muted">Record a plan, collect approvals, then track each payment envelope.</p>
           {org?.role === 'owner' && (
-            <div className="mt-6"><Link href="/plans/new" className={btnPill}><Plus size={16} aria-hidden /> New budget plan</Link></div>
+            <div className="mt-6"><Link href="/plans/new" className={buttonClass('primary')}><Plus size={16} aria-hidden /> New budget plan</Link></div>
           )}
         </section>
 
-        <section className={`${panelLime} relative overflow-hidden p-6 md:p-8`} aria-label="Plan summary">
+        <section className={`${cardLimeClass} relative overflow-hidden p-6 md:p-8`} aria-label="Plan summary">
           <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -right-8 -top-6 size-48 text-lime-strong" fill="currentColor"><path d="M50 0c4 28 22 46 50 50-28 4-46 22-50 50-4-28-22-46-50-50 28-4 46-22 50-50z" /></svg>
           <dl className="relative grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-white/40 p-4"><dt className="text-xs opacity-80">Verified distribution</dt><dd className="mt-1 text-3xl font-light tabular-nums">{plans ? verified : '—'}</dd></div>
@@ -52,13 +55,13 @@ export default function BudgetPlansPage() {
         </section>
       </div>
 
-      <section className={`${panel} p-6 md:p-8`} aria-labelledby="plans-heading" aria-live="polite">
+      <section className={`${cardClass} p-6 md:p-8`} aria-labelledby="plans-heading" aria-live="polite">
         <h2 id="plans-heading" className="text-[15px] font-medium">Plans</h2>
         {!org && <p className="py-10 text-center text-sm text-muted">Create or join an organisation to start managing budgets. <Link href="/organisation" className="underline">Set up your workspace</Link>.</p>}
         {org && error && <div className="mt-4"><ErrorNotice message={error} /></div>}
         {org && !error && plans === null && <Loading label="Loading budget plans…" />}
         {org && plans?.length === 0 && (
-          <p className="py-10 text-center text-sm text-muted">No budget plans yet.{org.role === 'owner' && ' Create the first one.'}</p>
+          <EmptyState icon={FileText} title="No budget plans yet">{org.role === 'owner' && 'Create the first one.'}</EmptyState>
         )}
         {plans && plans.length > 0 && (
           <ul className="mt-3 divide-y divide-line">

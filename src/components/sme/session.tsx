@@ -57,8 +57,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, [session]);
 
   if (failed) {
-    return <div role="alert" className="p-10 text-center text-sm text-[#7e2f23]">{failed} <button className="underline" onClick={() => void refresh()}>Retry</button></div>;
+    return <div role="alert" className="p-10 text-center text-sm text-bad">{failed} <button className="underline" onClick={() => void refresh()}>Retry</button></div>;
   }
-  if (!session) return <div role="status" aria-live="polite" className="p-10 text-center text-sm text-[#6d7f75]">Loading your workspace…</div>;
+  if (!session) return <div role="status" aria-live="polite" className="p-10 text-center text-sm text-muted">Loading your workspace…</div>;
   return <Ctx.Provider value={{ session, org: session.orgs.find((o) => o.orgId === selectedOrgId) ?? session.orgs[0] ?? null, selectOrg, refresh, signOut }}>{children}</Ctx.Provider>;
 }

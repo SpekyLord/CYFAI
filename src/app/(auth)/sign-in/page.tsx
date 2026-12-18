@@ -5,7 +5,9 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { apiRequest, ApiClientError } from '@/client/http';
 import * as data from '@/components/sme/data';
-import { ErrorNotice, FixtureBanner, TestnetChip, btnPrimary, inputCls, labelCls } from '@/components/sme/evidence';
+import { FixtureBanner, TestnetChip } from '@/components/sme/evidence';
+import { ErrorNotice } from '@/components/ui/Notice';
+import { buttonClass, inputClass, labelClass } from '@/components/ui/classes';
 
 // S-11. Accounts are pre-provisioned; there is no sign-up. Errors are generic on purpose:
 // never reveal whether an account exists.
@@ -53,7 +55,7 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f6f2] text-[#142c27]">
+    <div className="min-h-screen bg-canvas text-ink">
       <FixtureBanner />
       <main id="main" className="mx-auto flex min-h-[80vh] max-w-[420px] flex-col justify-center px-5 py-12">
         <div className="mb-6 flex items-center justify-between">
@@ -61,22 +63,22 @@ export default function SignInPage() {
           <TestnetChip />
         </div>
         <h1 className="text-[34px] font-light tracking-[-0.02em] text-ink">{creating ? 'Create your account' : 'Sign in'}</h1>
-        <p className="mt-2 text-sm leading-6 text-[#5f7167]">{creating ? 'Create a workspace or join your team with an invitation code.' : 'Sign in to your business workspace.'}</p>
-        {notice && <p role="status" className="mt-3 text-sm text-[#174b3d]">{notice}</p>}
-        <form onSubmit={submit} className="mt-6 space-y-5 rounded-xl border border-[#e2e9e2] bg-white p-6">
-          {creating && <div><label htmlFor="name" className={labelCls}>Full name</label><input id="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={`${inputCls} mt-2`} /></div>}
+        <p className="mt-2 text-sm leading-6 text-muted">{creating ? 'Create a workspace or join your team with an invitation code.' : 'Sign in to your business workspace.'}</p>
+        {notice && <p role="status" className="mt-3 text-sm text-ink-soft">{notice}</p>}
+        <form onSubmit={submit} className="mt-6 space-y-5 rounded-xl border border-line bg-white p-6">
+          {creating && <div><label htmlFor="name" className={labelClass}>Full name</label><input id="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={`${inputClass} mt-2`} /></div>}
           <div>
-            <label htmlFor="email" className={labelCls}>Email</label>
-            <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} mt-2`} />
+            <label htmlFor="email" className={labelClass}>Email</label>
+            <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} mt-2`} />
           </div>
           <div>
-            <label htmlFor="password" className={labelCls}>Password</label>
-            <input id="password" type="password" autoComplete={creating ? "new-password" : "current-password"} minLength={creating ? 12 : undefined} required value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputCls} mt-2`} />
+            <label htmlFor="password" className={labelClass}>Password</label>
+            <input id="password" type="password" autoComplete={creating ? "new-password" : "current-password"} minLength={creating ? 12 : undefined} required value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} mt-2`} />
           </div>
           <div aria-live="polite">{error && <ErrorNotice message={error} />}</div>
-          <button type="submit" disabled={busy} className={`${btnPrimary} w-full`}>{busy ? 'Please wait…' : creating ? 'Create account' : 'Sign in'}</button>
+          <button type="submit" disabled={busy} className={`${buttonClass('primary')} w-full`}>{busy ? 'Please wait…' : creating ? 'Create account' : 'Sign in'}</button>
         </form>
-        <button type="button" className="mt-4 text-sm font-semibold text-[#174b3d] underline" disabled={busy} onClick={() => { setCreating(!creating); setError(null); setNotice(''); }}>{creating ? 'Already have an account? Sign in' : 'New to CYFAI? Create an account'}</button>
+        <button type="button" className="mt-4 text-sm font-semibold text-ink-soft underline" disabled={busy} onClick={() => { setCreating(!creating); setError(null); setNotice(''); }}>{creating ? 'Already have an account? Sign in' : 'New to CYFAI? Create an account'}</button>
       </main>
     </div>
   );
