@@ -29,7 +29,7 @@ const PROVES = [
 
 const DOES_NOT_PROVE = [
   'That the money was well spent. A payout proves distribution, not good spending.',
-  'That a document was tampered with. A mismatch only says the file differs.',
+  'Why a file changed. A mismatch says it differs from what was recorded; this alone does not prove tampering.',
   'Anything with real money yet. This runs on Stellar Testnet, a simulation.',
 ];
 
