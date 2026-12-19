@@ -2,8 +2,10 @@
 // Colours come only from the tokens in src/app/globals.css.
 
 export const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+/** Same ring for dark backgrounds, where the brand green would not show. */
+export const focusRingOnDark = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
-export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger' | 'lime';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
@@ -11,6 +13,7 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   outline: 'border border-line-strong bg-surface text-ink hover:bg-sunken',
   ghost: 'text-ink-soft hover:bg-sunken',
   danger: 'border border-bad-line bg-surface text-bad hover:bg-bad-soft',
+  lime: 'bg-lime text-on-lime hover:bg-lime-strong',
 };
 
 const BUTTON_SIZE: Record<ButtonSize, string> = {
@@ -21,7 +24,7 @@ const BUTTON_SIZE: Record<ButtonSize, string> = {
 
 /** One pill shape for every button and button-styled link. */
 export function buttonClass(variant: ButtonVariant = 'primary', size: ButtonSize = 'md') {
-  return `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_VARIANT[variant]} ${BUTTON_SIZE[size]} ${focusRing}`;
+  return `inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${BUTTON_VARIANT[variant]} ${BUTTON_SIZE[size]} ${variant === 'lime' ? focusRingOnDark : focusRing}`;
 }
 
 export const cardClass = 'rounded-2xl border border-line bg-surface';

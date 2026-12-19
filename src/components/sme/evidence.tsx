@@ -23,10 +23,11 @@ export function FixtureBanner() {
   );
 }
 
-export function TestnetChip() {
+export function TestnetChip({ onDark = false }: { onDark?: boolean }) {
+  const look = onDark ? 'border-lime/50 bg-lime/10 text-lime' : 'border-ok-line bg-ok-soft text-ok';
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-ok-line bg-ok-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ok">
-      <span className="size-1.5 rounded-full bg-ok" aria-hidden /> Testnet
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${look}`}>
+      <span className={`size-1.5 rounded-full ${onDark ? 'bg-lime' : 'bg-ok'}`} aria-hidden /> Testnet
     </span>
   );
 }

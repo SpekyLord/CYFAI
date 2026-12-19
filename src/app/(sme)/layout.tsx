@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { Check, ChevronDown, FileText, LayoutDashboard, LogOut, MoreHorizontal, ShieldCheck, WalletCards, Users, ClipboardCheck, ChartNoAxesCombined, type LucideIcon } from 'lucide-react';
 import { SessionProvider, useSession } from '@/components/sme/session';
-import { FixtureBanner } from '@/components/sme/evidence';
+import { FixtureBanner, TestnetChip } from '@/components/sme/evidence';
 import { focusRing } from '@/components/ui/classes';
 
 type NavItem = { href: string; label: string; short: string; icon: LucideIcon; tab: boolean };
@@ -23,14 +23,6 @@ function useDismiss(open: boolean, close: () => void) {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
   }, [open, close]);
   return ref;
-}
-
-function TestnetPill() {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-lime/50 bg-lime/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-lime">
-      <span className="size-1.5 rounded-full bg-lime" aria-hidden /> Testnet
-    </span>
-  );
 }
 
 function AccountMenu() {
@@ -143,7 +135,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2.5 lg:ml-0">
-            <TestnetPill />
+            <TestnetChip onDark />
             <AccountMenu />
           </div>
         </div>
