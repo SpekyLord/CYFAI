@@ -10,7 +10,9 @@ import { ApiClientError } from '@/client/http';
 import { toStroops } from '@/lib/amount';
 import * as data from '@/components/sme/data';
 import { useSession } from '@/components/sme/session';
-import { ErrorNotice, Loading, TestnetNote, btnPrimary, focusRing, inputCls, labelCls } from '@/components/sme/evidence';
+import { TestnetNote } from '@/components/sme/evidence';
+import { ErrorNotice, Loading } from '@/components/ui/Notice';
+import { buttonClass, focusRing, inputClass, labelClass } from '@/components/ui/classes';
 
 // S-15. Recipients, order and bps come from the deployed Split and are read-only.
 // The owner edits only labels and optional PHP planning figures.
@@ -94,44 +96,44 @@ export default function NewBudgetPlanPage() {
 
   return (
     <div className="mx-auto max-w-[760px]">
-      <Link href="/plans" className={`inline-flex items-center gap-2 rounded text-xs font-medium text-[#5f7167] hover:text-[#245742] ${focusRing}`}><ArrowLeft size={14} aria-hidden /> Back to budget plans</Link>
-      <h1 className="mt-7 font-serif text-[34px] font-semibold tracking-[-0.04em] text-[#173b30] md:text-[40px]">New budget plan</h1>
-      <p className="mt-2 text-sm leading-6 text-[#5f7167]">Recipients and shares are fixed by the deployed flow. Changing them needs a new flow and fresh approval.</p>
+      <Link href="/plans" className={`inline-flex items-center gap-2 rounded text-xs font-medium text-muted hover:text-brand ${focusRing}`}><ArrowLeft size={14} aria-hidden /> Back to budget plans</Link>
+      <h1 className="mt-7 text-[34px] font-light tracking-[-0.02em] text-ink md:text-[40px]">New budget plan</h1>
+      <p className="mt-2 text-sm leading-6 text-muted">Recipients and shares are fixed by the deployed flow. Changing them needs a new flow and fresh approval.</p>
 
       {!session.binding && <div className="mt-5"><ErrorNotice message="Bind your wallet before saving a plan." /><Link href="/wallet/bind" className="mt-2 inline-block text-sm underline">Bind wallet</Link></div>}
       {loadError && <div className="mt-6"><ErrorNotice message={loadError.message} code={loadError.code} /></div>}
       {!loadError && !deployment && <Loading label="Loading the prepared Split…" />}
 
       {deployment && (
-        <form onSubmit={submit} className="mt-7 space-y-6 rounded-xl border border-[#e2e9e2] bg-white p-5 md:p-7">
+        <form onSubmit={submit} className="mt-7 space-y-6 rounded-xl border border-line bg-white p-5 md:p-7">
           <div>
-            <label htmlFor="purpose" className={labelCls}>Plan purpose</label>
-            <input id="purpose" required maxLength={200} value={purpose} onChange={(e) => setPurpose(e.target.value)} placeholder="e.g. October operating budget" className={`${inputCls} mt-2`} />
+            <label htmlFor="purpose" className={labelClass}>Plan purpose</label>
+            <input id="purpose" required maxLength={200} value={purpose} onChange={(e) => setPurpose(e.target.value)} placeholder="e.g. October operating budget" className={`${inputClass} mt-2`} />
           </div>
           <div>
-            <label htmlFor="amount" className={labelCls}>Total amount (XLM, Testnet)</label>
-            <input id="amount" inputMode="decimal" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="1" className={`${inputCls} mt-2 font-mono`} />
-            <p className="mt-1.5 text-[11px] text-[#6d7f75]">Up to 7 decimal places. Testnet — simulation, no real money.</p>
+            <label htmlFor="amount" className={labelClass}>Total amount (XLM, Testnet)</label>
+            <input id="amount" inputMode="decimal" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="1" className={`${inputClass} mt-2 font-mono`} />
+            <p className="mt-1.5 text-[11px] text-muted">Up to 7 decimal places. Testnet — simulation, no real money.</p>
           </div>
 
           <fieldset>
-            <legend className={labelCls}>Split envelopes</legend>
-            <p className="mt-1 text-xs text-[#5f7167]">Address, share and order are read-only. You can rename an envelope and add an optional PHP planning figure.</p>
+            <legend className={labelClass}>Split envelopes</legend>
+            <p className="mt-1 text-xs text-muted">Address, share and order are read-only. You can rename an envelope and add an optional PHP planning figure.</p>
             <div className="mt-3 space-y-3">
               {deployment.recipients.map((r, i) => (
-                <div key={r.position} className="rounded-lg border border-[#edf0ec] p-3.5">
+                <div key={r.position} className="rounded-lg border border-line p-3.5">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor={`label-${i}`} className="text-[11px] font-semibold text-[#365548]">Envelope {i + 1} label</label>
-                      <input id={`label-${i}`} required maxLength={80} value={labels[i] ?? ''} onChange={(e) => setLabels((l) => l.map((v, j) => (j === i ? e.target.value : v)))} className={`${inputCls} mt-1.5 h-10`} />
+                      <label htmlFor={`label-${i}`} className="text-[11px] font-semibold text-ink-soft">Envelope {i + 1} label</label>
+                      <input id={`label-${i}`} required maxLength={80} value={labels[i] ?? ''} onChange={(e) => setLabels((l) => l.map((v, j) => (j === i ? e.target.value : v)))} className={`${inputClass} mt-1.5 h-10`} />
                     </div>
                     <div>
-                      <label htmlFor={`php-${i}`} className="text-[11px] font-semibold text-[#365548]">PHP planning figure <span className="font-normal text-[#6d7f75]">(optional)</span></label>
-                      <input id={`php-${i}`} inputMode="decimal" value={php[i] ?? ''} onChange={(e) => setPhp((l) => l.map((v, j) => (j === i ? e.target.value : v)))} placeholder="0.00" aria-describedby={`php-note-${i}`} className={`${inputCls} mt-1.5 h-10 font-mono`} />
-                      <p id={`php-note-${i}`} className="mt-1 text-[10px] text-[#6d7f75]">{STATE_COPY.phpPlanningFigure}</p>
+                      <label htmlFor={`php-${i}`} className="text-[11px] font-semibold text-ink-soft">PHP planning figure <span className="font-normal text-muted">(optional)</span></label>
+                      <input id={`php-${i}`} inputMode="decimal" value={php[i] ?? ''} onChange={(e) => setPhp((l) => l.map((v, j) => (j === i ? e.target.value : v)))} placeholder="0.00" aria-describedby={`php-note-${i}`} className={`${inputClass} mt-1.5 h-10 font-mono`} />
+                      <p id={`php-note-${i}`} className="mt-1 text-[10px] text-muted">{STATE_COPY.phpPlanningFigure}</p>
                     </div>
                   </div>
-                  <dl className="mt-3 space-y-1 text-xs text-[#52625a]">
+                  <dl className="mt-3 space-y-1 text-xs text-muted">
                     <div className="flex gap-1.5"><dt className="font-semibold">Share</dt><dd className="font-mono">{r.bps / 100}% ({r.bps} bps)</dd></div>
                     <div className="flex gap-1.5"><dt className="font-semibold">Address</dt><dd className="break-all font-mono">{r.address}</dd></div>
                   </dl>
@@ -141,20 +143,20 @@ export default function NewBudgetPlanPage() {
           </fieldset>
 
           <fieldset className="space-y-2">
-            <legend className={labelCls}>Supporting documents (optional)</legend>
+            <legend className={labelClass}>Supporting documents (optional)</legend>
             <Link href="/documents" className="text-xs underline">Upload an invoice, receipt or contract</Link>
             {documentError && <ErrorNotice message="Could not load documents." />}
             {documents.map(doc => <label key={doc.documentId} className="flex gap-2 text-sm"><input type="checkbox" checked={attachmentIds.includes(doc.documentId)} disabled={!attachmentIds.includes(doc.documentId) && attachmentIds.length >= 10} onChange={e => setAttachmentIds(current => e.target.checked ? [...current, doc.documentId] : current.filter(id => id !== doc.documentId))} />{doc.originalFilename}</label>)}
           </fieldset>
-          <p className="text-xs text-[#52625a]"><span className="font-semibold">Split deployment</span> <span className="break-all font-mono">{deployment.deploymentId}</span></p>
+          <p className="text-xs text-muted"><span className="font-semibold">Split deployment</span> <span className="break-all font-mono">{deployment.deploymentId}</span></p>
 
           <div aria-live="polite" className="space-y-2">
             {error && <ErrorNotice message={error.message} code={error.code} />}
-            {error?.fields && Object.entries(error.fields).map(([k, v]) => <p key={k} className="text-xs text-[#7e2f23]">{k}: {v}</p>)}
+            {error?.fields && Object.entries(error.fields).map(([k, v]) => <p key={k} className="text-xs text-bad">{k}: {v}</p>)}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-start gap-2 text-[11px] leading-5 text-[#5f7167]"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />Saving records the plan and its hash. Approvers must then approve it.</p>
-            <button type="submit" disabled={busy || !session.binding} className={btnPrimary}>{busy ? 'Saving…' : 'Save plan'}</button>
+            <p className="flex items-start gap-2 text-[11px] leading-5 text-muted"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />Saving records the plan and its hash. Approvers must then approve it.</p>
+            <button type="submit" disabled={busy || !session.binding} className={buttonClass('primary')}>{busy ? 'Saving…' : 'Save plan'}</button>
           </div>
           <TestnetNote />
         </form>

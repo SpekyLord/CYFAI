@@ -43,6 +43,32 @@ export function toDashboardState(state: PlanState): DashboardState {
   return DASHBOARD_BY_PLAN[state];
 }
 
+/** Plan tracker: Approvals · Approved · Payment pending · Transaction confirmed · Payouts verified · Distribution verified. */
+export const TRACKER_STEP_COUNT = 6;
+export type TrackerStop = 'unknown' | 'review' | 'closed' | null;
+
+/**
+ * How many tracker steps are done. A step counts only on server state: never "confirmed" before
+ * payment_confirmed, never "distributed" before distribution_verified. An unknown outcome stops at
+ * payment pending (the only action is checking the original transaction).
+ */
+export function toTrackerStep(plan: PlanState, attempt: PaymentAttemptState | null): { done: number; stop: TrackerStop } {
+  if (attempt === 'unknown' && (plan === 'approved' || plan === 'payment_pending')) return { done: 2, stop: 'unknown' };
+  switch (plan) {
+    case 'draft':
+    case 'pending_approval': return { done: 0, stop: null };
+    case 'approved':
+    case 'payment_pending': return { done: 2, stop: null };
+    case 'payment_confirmed': return { done: 4, stop: null };
+    case 'distribution_verified': return { done: TRACKER_STEP_COUNT, stop: null };
+    case 'mismatch':
+    case 'operator_review': return { done: 3, stop: 'review' };
+    case 'rejected':
+    case 'superseded':
+    case 'cancelled': return { done: 0, stop: 'closed' };
+  }
+}
+
 export const PAYMENT_ATTEMPT_STATES = [
   'preparing',
   'prepare_failed',

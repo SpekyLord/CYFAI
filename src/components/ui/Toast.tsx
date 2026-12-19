@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, createContext, useContext } from 'react';
 import { AlertTriangle, CheckCircle, Info, X, XCircle } from 'lucide-react';
+import { focusRing } from './classes';
 
 type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -22,17 +23,17 @@ export function useToast() {
 }
 
 const icons: Record<ToastType, React.ReactNode> = {
-  success: <CheckCircle size={18} className="text-[var(--ok)]" />,
-  error: <XCircle size={18} className="text-[var(--bad)]" />,
-  warning: <AlertTriangle size={18} className="text-[var(--warn)]" />,
-  info: <Info size={18} className="text-[var(--info)]" />,
+  success: <CheckCircle size={18} className="text-ok" aria-hidden />,
+  error: <XCircle size={18} className="text-bad" aria-hidden />,
+  warning: <AlertTriangle size={18} className="text-warn" aria-hidden />,
+  info: <Info size={18} className="text-info" aria-hidden />,
 };
 
 const colorClasses: Record<ToastType, string> = {
-  success: 'border-[var(--ok-line)] bg-[var(--ok-soft)]',
-  error: 'border-[var(--bad-line)] bg-[var(--bad-soft)]',
-  warning: 'border-[var(--warn-line)] bg-[var(--warn-soft)]',
-  info: 'border-[var(--info-line)] bg-[var(--info-soft)]',
+  success: 'border-ok-line bg-ok-soft',
+  error: 'border-bad-line bg-bad-soft',
+  warning: 'border-warn-line bg-warn-soft',
+  info: 'border-info-line bg-info-soft',
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -73,14 +74,15 @@ function ToastItem({
 
   return (
     <div
-      className={`animate-fade-in flex items-center gap-3 rounded-[var(--r-lg)] border px-4 py-3 shadow-[var(--shadow-3)] ${colorClasses[item.type]}`}
+      role={item.type === 'error' ? 'alert' : 'status'}
+      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-lg ${colorClasses[item.type]}`}
     >
       {icons[item.type]}
-      <p className="flex-1 text-sm text-[var(--text)]">{item.message}</p>
+      <p className="flex-1 text-sm text-ink">{item.message}</p>
       <button
         type="button"
         onClick={() => onDismiss(item.id)}
-        className="text-[var(--text-mute)] hover:text-[var(--text)]"
+        className={`rounded-full p-1 text-muted hover:text-ink ${focusRing}`}
         aria-label="Dismiss notification"
       >
         <X size={14} />
