@@ -33,6 +33,10 @@ flowchart LR
 
 ## Demonstration status
 
+**Live application:** [CYFAI on Netlify](https://cyfai.netlify.app) with hosted Supabase and Stellar Testnet.
+
+On December 20, 2026 (PHT), the hosted application completed a 1 XLM payment through Paiflow. All three approvals and payouts of 0.5, 0.3 and 0.2 XLM were verified. The hosted CSV report matched the chain evidence. Stellar ledger 6350358 confirmed the transaction with a fee of 0.0160496 test XLM. [View the verified transaction](https://stellar.expert/explorer/testnet/tx/b636a9910c365e39bbd16e64ce737aec2c3198cd3456b718f69e8e4480d6d911).
+
 On December 17, 2026, CYFAI completed a real Stellar Testnet payment using its local Supabase database and Paiflow SDK 0.3.0. Three approvers approved a 1 XLM plan, an independent ephemeral Testnet wallet signed the prepared transaction, and CYFAI verified all three recipient payouts (0.5, 0.3 and 0.2 XLM). Paiflow reported success and Stellar confirmed ledger 6299808. The signed-payment rehearsal exercised the same CYFAI API used by the Freighter UI. [View the verified transaction on Stellar Testnet](https://stellar.expert/explorer/testnet/tx/5a63691e2cfad4fdf57c845360942575b5a07a061b940f09fa9a12d40743071e).
 
 On December 18, 2026 (PHT), the browser rehearsal also passed with the official Freighter extension, now named Varial. CYFAI verified wallet ownership, recorded a 1 XLM plan through the website, collected all three approvals, and submitted the transaction signed by the extension. The three recipient payouts and the payment evidence report were verified. Stellar confirmed ledger 6300001, with an actual Testnet fee of 0.0019252 XLM. [View the Freighter-signed transaction](https://stellar.expert/explorer/testnet/tx/7dc6d505168b27f6e246abf72c357c0af8ba5ab01530a8c2229f861d955b4d1d).

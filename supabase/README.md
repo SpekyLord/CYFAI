@@ -26,6 +26,8 @@ node supabase/apply/provision-demo-accounts.mjs <project-ref>.supabase.co
 
 The Netlify build configuration uses `npm run build`, the `.next` publish directory and Node 22.22.2. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PAIFLOW_BASE_URL`, `PAIFLOW_API_TOKEN`, and `CYFAI_RECONCILER=0` as environment variables for the deployed app. Keep private values in the host's secrets configuration. The hosted demo account passwords and database connection string are used by local provisioning scripts and need no deployment variables.
 
+The live application is deployed at [cyfai.netlify.app](https://cyfai.netlify.app). The December 20 hosted rehearsal passed all 18 migrations, RLS on 28 tables, private document storage, authentication and a verified 1 XLM Testnet split. [View the transaction](https://stellar.expert/explorer/testnet/tx/b636a9910c365e39bbd16e64ce737aec2c3198cd3456b718f69e8e4480d6d911).
+
 After deployment, test only the designated CYFAI origin with the explicit Testnet flags. This exercises the hosted application through its authenticated APIs and releases the Split after a verified distribution.
 
 ```powershell

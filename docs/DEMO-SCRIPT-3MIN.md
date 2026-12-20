@@ -1,5 +1,7 @@
 # Three-minute CYFAI hackathon demo
 
+**Live demo:** [CYFAI](https://cyfai.netlify.app) and the [verified hosted plan](https://cyfai.netlify.app/plans/ec325f31-97eb-4aa0-9e4f-96de41e6b37f). The December 20 hosted rehearsal verified all three recipient payouts, the CSV report and Stellar ledger 6350358. [View the hosted transaction](https://stellar.expert/explorer/testnet/tx/b636a9910c365e39bbd16e64ce737aec2c3198cd3456b718f69e8e4480d6d911).
+
 The December 18, 2026 (PHT) rehearsal completed with CYFAI's local Supabase database, Paiflow and the official Freighter browser extension (Varial). The signed Testnet transaction and all three payouts are verified.
 
 ## Prepare
@@ -43,4 +45,4 @@ Show the Team, Approvals, Documents and Reports screens. Explain that organisati
 
 - **What if the payment times out?** CYFAI checks the original transaction hash and preserves the attempt. An eligible expired unsigned transaction can be cancelled after the ledger proves its expiry and absence.
 - **Who can see the records?** Authorized organisation members and operators, with server-enforced roles. The wallet keeps its private key.
-- **What remains?** A hosted database and public deployment would make remote review easier. Production financial operation would require separate validation and security assurance.
+- **What remains?** Hosted Supabase and Netlify support remote review. Production financial operation would require separate validation and security assurance.
