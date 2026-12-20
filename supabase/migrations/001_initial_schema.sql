@@ -2,14 +2,13 @@
 -- Version: 001
 -- Description: Creates all tables for the CYFAI platform
 
--- Enable UUID extension
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-- PostgreSQL 17 provides gen_random_uuid() without an extension.
 
 -- =====================================================
 -- Table 1: users
 -- =====================================================
 CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email VARCHAR(255) NOT NULL UNIQUE,
   name VARCHAR(255) NOT NULL,
   role VARCHAR(50) NOT NULL CHECK (role IN ('super_admin', 'admin', 'user')),
@@ -24,7 +23,7 @@ CREATE INDEX idx_users_email ON users(email);
 -- Table 2: documents
 -- =====================================================
 CREATE TABLE documents (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title VARCHAR(500) NOT NULL,
   category VARCHAR(50) NOT NULL CHECK (category IN ('ordinance', 'budget', 'resolution', 'contract', 'permit', 'other')),
   description TEXT,
@@ -64,7 +63,7 @@ CREATE INDEX idx_blockchain_timestamp ON blockchain(timestamp DESC);
 -- Table 4: approvals
 -- =====================================================
 CREATE TABLE approvals (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   document_id UUID NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
   admin_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   status VARCHAR(50) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
@@ -82,7 +81,7 @@ CREATE INDEX idx_approvals_status ON approvals(status);
 -- Table 5: transactions (Audit Trail)
 -- =====================================================
 CREATE TABLE transactions (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   action_type VARCHAR(50) NOT NULL CHECK (action_type IN ('upload', 'approve', 'reject', 'publish', 'verify', 'access')),
   description TEXT NOT NULL,
   document_id UUID REFERENCES documents(id) ON DELETE SET NULL,
@@ -102,7 +101,7 @@ CREATE INDEX idx_transactions_tx_hash ON transactions(tx_hash);
 -- Table 6: budget_data
 -- =====================================================
 CREATE TABLE budget_data (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   fiscal_year INTEGER NOT NULL,
   category VARCHAR(255) NOT NULL,
   allocated_amount DECIMAL(15, 2) NOT NULL,
