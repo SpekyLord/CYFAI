@@ -2,11 +2,15 @@ import fs from 'node:fs';
 import { Asset, Keypair, Networks, Transaction, TransactionBuilder } from '@stellar/stellar-sdk';
 import { Paiflow } from '@paiflow/sdk';
 
-const env = Object.fromEntries(fs.readFileSync('.env.local', 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#') && l.includes('=')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
+const env = Object.fromEntries(fs.readFileSync(process.env.CYFAI_ENV_FILE ?? '.env.local', 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#') && l.includes('=')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
 const base = process.argv[2] ?? 'http://localhost:3107';
 const deploymentId = process.argv[3];
-if (!process.argv.includes('--execute-testnet') || !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(base) || env.NEXT_PUBLIC_SUPABASE_URL !== 'http://127.0.0.1:55321' || !/^[a-f0-9-]{36}$/.test(deploymentId ?? '') || env.PAIFLOW_BASE_URL !== 'https://beta.app.paiflow.xyz') {
-  throw new Error('Requires the dedicated local CYFAI database, trusted Paiflow beta origin, explicit deployment ID and --execute-testnet.');
+const hosted = process.argv.includes('--hosted-testnet');
+const targetMatches = hosted
+  ? /^https:\/\/[a-z0-9.-]+$/.test(base) && base === env.CYFAI_HOSTED_ORIGIN && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(env.NEXT_PUBLIC_SUPABASE_URL ?? '')
+  : /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(base) && env.NEXT_PUBLIC_SUPABASE_URL === 'http://127.0.0.1:55321';
+if (!process.argv.includes('--execute-testnet') || !targetMatches || !/^[a-f0-9-]{36}$/.test(deploymentId ?? '') || env.PAIFLOW_BASE_URL !== 'https://beta.app.paiflow.xyz') {
+  throw new Error('Requires the dedicated CYFAI database, trusted Paiflow beta origin, explicit deployment ID and --execute-testnet. Hosted tests additionally require --hosted-testnet and CYFAI_HOSTED_ORIGIN to match the target.');
 }
 if (!/^(pfk|pfd)_[a-f0-9]{64}$/.test(env.PAIFLOW_API_TOKEN ?? '')) throw new Error('Configure the Paiflow SDK credential first.');
 function check(condition, name) {
@@ -16,7 +20,7 @@ function check(condition, name) {
 async function call(path, cookie = '', body) {
   const headers = { origin: base, cookie };
   if (body !== undefined) headers['content-type'] = 'application/json';
-  const res = await fetch(base + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(60000) });
+  const res = await fetch(base + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(60000), redirect: 'error' });
   const json = await res.json();
   return { status: res.status, data: json.data, code: json.error?.code, cookie: res.headers.getSetCookie().map(c => c.split(';')[0]).join('; ') };
 }
@@ -105,4 +109,5 @@ check(current.envelopes.every((e,i) => e.payout?.state === 'verified' && e.payou
 console.log('Stellar transaction: https://stellar.expert/explorer/testnet/tx/' + review.originalTxHash);
 const unbind = await call('/api/wallet/unbind', owner.cookie, {});
 check(unbind.status === 200, 'Completed test wallet unbound; signer key is not retained');
-console.log('Complete real Testnet payment verified in local CYFAI database.');
+success(await call('/api/operator/plans/' + plan.planId + '/release-deployment', operator.cookie, {}), 'Release verified deployment for the next demo');
+console.log('Complete real Testnet payment verified in CYFAI database.');

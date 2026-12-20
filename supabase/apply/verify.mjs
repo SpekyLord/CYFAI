@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 const { Client } = createRequire(join(resolve(process.argv[2]), 'package.json'))('pg');
-const env = Object.fromEntries(readFileSync(join(import.meta.dirname, '..', '..', '.env.local'), 'utf8').split(/\r?\n/)
+const envFile = process.env.CYFAI_ENV_FILE ?? join(import.meta.dirname, '..', '..', '.env.local');
+const env = Object.fromEntries(readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
 const c = new Client({ connectionString: env.SUPABASE_DB_URL, ssl: ['127.0.0.1', 'localhost'].includes(new URL(env.SUPABASE_DB_URL).hostname) ? false : { rejectUnauthorized: false } });
 await c.connect();

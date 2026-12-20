@@ -72,6 +72,8 @@ export default function DocumentsPage() {
       setListError(errText(e, 'Could not load documents.'));
     }
   }, [orgId]);
+  // State is updated only after the asynchronous request settles.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [load]);
 
   const tooBig = (f: File | null) => f !== null && f.size > MAX_UPLOAD_BYTES;

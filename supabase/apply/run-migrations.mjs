@@ -9,7 +9,8 @@ import { join, resolve } from 'node:path';
 const require = createRequire(join(resolve(process.argv[2]), 'package.json'));
 const { Client } = require('pg');
 const root = resolve(import.meta.dirname, '..');
-const env = Object.fromEntries(readFileSync(join(root, '..', '.env.local'), 'utf8').split(/\r?\n/)
+const envFile = process.env.CYFAI_ENV_FILE ?? join(root, '..', '.env.local');
+const env = Object.fromEntries(readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#') && l.includes('=')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim()]; }));
 const url = env.SUPABASE_DB_URL;
 if (!url || url.includes('PASTE_PASSWORD_HERE')) { console.error('SUPABASE_DB_URL is missing or still has the placeholder.'); process.exit(1); }

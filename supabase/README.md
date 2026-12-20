@@ -11,7 +11,29 @@ npm run dev
 
 Local API: http://127.0.0.1:55321. PostgreSQL: port 55322. The app is at http://localhost:3000. Demo accounts are `owner@cyfai-demo.test`, `approver1@cyfai-demo.test`, `approver2@cyfai-demo.test`, and `operator@cyfai-demo.test`. Their individual passwords are stored in `.env.local`. The setup script backs up a previous hosted configuration once and keeps existing local passwords on repeat runs.
 
-For a new hosted project, apply all migrations in order (the CLI can push migrations after linking), replace the Supabase URL, public key, service-role key and database connection string in `.env.local`, and provision demo accounts with `node supabase/apply/provision-demo-accounts.mjs <project-ref>.supabase.co` if desired. Restart the application. Keep the service-role key and database password private. Configure Paiflow separately to enable actual Stellar Testnet payments.
+## Hosted Supabase and Netlify
+
+Create a dedicated hosted Supabase project. Keep local configuration in `.env.local` and use a separate, gitignored `.env.hosted.local` file for the hosted URL, public key, service-role key, Paiflow configuration and separate demo account passwords. Add its database connection string if using the direct migration scripts. `CYFAI_HOSTED_ORIGIN` must be the deployed HTTPS origin for the hosted payment rehearsal.
+
+From the repository root, inspect the remote migration plan before applying it. Replace `<project-ref>` with the dedicated project reference.
+
+```powershell
+npm exec --yes --package=supabase@3.7.0 -- supabase db push --remote=<project-ref> --dry-run
+npm exec --yes --package=supabase@3.7.0 -- supabase db push --remote=<project-ref> --yes
+$env:CYFAI_ENV_FILE = '.env.hosted.local'
+node supabase/apply/provision-demo-accounts.mjs <project-ref>.supabase.co
+```
+
+The Netlify build configuration uses `npm run build`, the `.next` publish directory and Node 22.22.2. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PAIFLOW_BASE_URL`, `PAIFLOW_API_TOKEN`, and `CYFAI_RECONCILER=0` as environment variables for the deployed app. Keep private values in the host's secrets configuration. The hosted demo account passwords and database connection string are used by local provisioning scripts and need no deployment variables.
+
+After deployment, test only the designated CYFAI origin with the explicit Testnet flags. This exercises the hosted application through its authenticated APIs and releases the Split after a verified distribution.
+
+```powershell
+$env:CYFAI_ENV_FILE = '.env.hosted.local'
+node tests/live/stellar-payout.live.mjs https://<deployment-host> <deployment-uuid> --execute-testnet --hosted-testnet
+```
+
+Run the Freighter browser demo against the deployed HTTPS origin with a newly bound, funded Testnet wallet before recording the final video.
 
 For a local database test, install the standalone `pg` package with `npm install --prefix ../cyfai-pg pg@8`, then set `$env:CYFAI_PG_DIR='../cyfai-pg'` and run `npm run test:db`. Run `node supabase/apply/verify.mjs ../cyfai-pg` to inspect permissions and storage.
 
